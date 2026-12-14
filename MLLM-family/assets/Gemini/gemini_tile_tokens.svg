@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="600" viewBox="0 0 980 600" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, Helvetica, Arial, sans-serif">
+<defs>
+  <marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,3 L0,6 z" fill="#555"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="white"/>
+
+<text x="40" y="34" font-size="16" fill="#222" font-weight="bold">Gemini 的固定 258 token tile 计费</text>
+<text x="40" y="56" font-size="12" fill="#555">token 数只在 tile 数变化时跳变，与 patch 计数家族的连续增长不同</text>
+
+<text x="40" y="94" font-size="14" fill="#2F5D8A" font-weight="bold">A  tile 划分与 token 数</text>
+<text x="40" y="116" font-size="12" fill="#555">宽高均不超过 384 px 计 258 token；更大图像按 768×768 切块，每块 258 token</text>
+
+<rect x="40" y="136" width="160" height="160" fill="#EEF2F7" stroke="#222" stroke-width="1.4"/>
+<text x="120" y="212" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">384 × 384</text>
+<text x="120" y="232" font-size="12" fill="#222" text-anchor="middle">1 块 = 258 token</text>
+
+<line x1="216" y1="216" x2="252" y2="216" stroke="#555" stroke-width="1.6" marker-end="url(#arr)"/>
+
+<rect x="260" y="136" width="320" height="160" fill="#FFFFFF" stroke="#222" stroke-width="1.4"/>
+<rect x="260" y="136" width="160" height="160" fill="#EEF2F7" stroke="#4C78A8" stroke-width="1.2"/>
+<rect x="420" y="136" width="160" height="160" fill="#F6EEDF" stroke="#4C78A8" stroke-width="1.2"/>
+<text x="340" y="212" font-size="12" fill="#222" text-anchor="middle">768²</text>
+<text x="340" y="230" font-size="12" fill="#222" text-anchor="middle">258 token</text>
+<text x="500" y="212" font-size="12" fill="#222" text-anchor="middle">768²</text>
+<text x="500" y="230" font-size="12" fill="#222" text-anchor="middle">258 token</text>
+<text x="420" y="320" font-size="12" fill="#555" text-anchor="middle">1,536 × 768：2 块 = 516 token</text>
+
+<line x1="596" y1="216" x2="632" y2="216" stroke="#555" stroke-width="1.6" marker-end="url(#arr)"/>
+
+<rect x="640" y="136" width="300" height="160" fill="#FFFFFF" stroke="#222" stroke-width="1.4"/>
+<rect x="640" y="136" width="150" height="80" fill="#EEF2F7" stroke="#4C78A8" stroke-width="1.2"/>
+<rect x="790" y="136" width="150" height="80" fill="#F6EEDF" stroke="#4C78A8" stroke-width="1.2"/>
+<rect x="640" y="216" width="150" height="80" fill="#F6EEDF" stroke="#4C78A8" stroke-width="1.2"/>
+<rect x="790" y="216" width="150" height="80" fill="#EEF2F7" stroke="#4C78A8" stroke-width="1.2"/>
+<text x="790" y="320" font-size="12" fill="#555" text-anchor="middle">1,024 × 1,024：4 块 = 1,032 token</text>
+
+<line x1="40" y1="356" x2="940" y2="356" stroke="#BBB" stroke-width="1"/>
+
+<text x="40" y="388" font-size="14" fill="#2F5D8A" font-weight="bold">B  与 patch 计数家族的对照</text>
+
+<text x="40" y="416" font-size="12" fill="#555">同尺寸图像在各家族下的 token 数与随尺寸变化的形态</text>
+<text x="40" y="434" font-size="12" fill="#555">（Claude 与 GPT 取各自最新档的计费口径）</text>
+<line x1="40" y1="444" x2="940" y2="444" stroke="#DDD" stroke-width="1"/>
+
+<text x="40" y="470" font-size="12" fill="#222" font-weight="bold">256 × 256</text>
+<text x="300" y="470" font-size="12" fill="#222">Claude：100 token</text>
+<text x="500" y="470" font-size="12" fill="#222">GPT：77 token</text>
+<text x="700" y="470" font-size="12" fill="#222">Gemini：258 token</text>
+
+<text x="40" y="498" font-size="12" fill="#222" font-weight="bold">1,024 × 1,024</text>
+<text x="300" y="498" font-size="12" fill="#222">Claude：1,369 token</text>
+<text x="500" y="498" font-size="12" fill="#222">GPT：1,229 token</text>
+<text x="700" y="498" font-size="12" fill="#222">Gemini：1,032 token</text>
+
+<text x="40" y="526" font-size="12" fill="#222" font-weight="bold">2,048 × 2,048</text>
+<text x="300" y="526" font-size="12" fill="#222">Claude：4,761 token（缩放到 1,932²）</text>
+<text x="500" y="526" font-size="12" fill="#222">GPT：3,000 token（触 2,500 patch 预算）</text>
+<text x="700" y="526" font-size="12" fill="#222">Gemini：2,322 token（9 块）</text>
+
+<text x="40" y="560" font-size="12" fill="#222" font-weight="bold">2,049 × 2,048</text>
+<text x="300" y="560" font-size="12" fill="#222">Claude：4,761 不变（仍触顶）</text>
+<text x="500" y="560" font-size="12" fill="#222">GPT：3,000 不变（仍触预算）</text>
+<text x="700" y="560" font-size="12" fill="#222">Gemini：2,322 不变（tile 数未变）</text>
+
+<text x="40" y="588" font-size="11" fill="#999">Claude 与 GPT 的 token 数随宽高逐 28/32 px 变化至触顶；Gemini 仅在任一维跨越 768 px 的整数倍时增加 258 token</text>
+</svg>

@@ -1,0 +1,168 @@
+@use "./variables.scss" as *;
+
+// put your custom CSS here!
+:root, :root[saved-theme] {
+ --bodyFont: "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+ --headerFont: var(--bodyFont);
+ --codeFont: var(--atlas-font, "Crimson Pro"), "Songti SC", serif;
+}
+body {font-family:var(--bodyFont)}
+.page-title a {font-size:19px;letter-spacing:-.5px}
+.page-title a:before {content:"◈"; margin-right:7px;color:var(--secondary)}
+article {padding-bottom:5rem; line-height:1.85}
+article p, article li {line-height:1.85}
+article h1 {font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.04em; margin-top:.5rem}
+article h2 {font-size:1.45rem; margin-top:2.3rem; padding-bottom:.5rem;border-bottom:1px solid var(--lightgray)}
+article img {max-width:100%;height:auto;cursor:zoom-in;display:block;margin:1.5rem auto;background:white;border-radius:8px}
+article .el-table,article .el-pre,article mjx-container[display=true] {overflow-x:auto;max-width:100%}
+article table {font-size:.93rem;min-width:100%}
+article th {background:var(--highlight)}
+article td {min-width:6em}
+article tr:nth-child(even) {background:color-mix(in srgb,var(--secondary) 3%, transparent)}
+article .callout {border-radius:10px}
+body[data-slug="index"] article {
+ h1 {font: 600 clamp(32px,4vw,56px)/1.1 "Avenir Next",sans-serif;letter-spacing:-.05em}
+ .el-h1:before {content:"RESEARCH NOTES    /    MLLM FAMILY";color:var(--secondary);font-size:11px;font-weight:650;letter-spacing:.14em}
+ .el-p p {font: 18px/1.65 "Avenir Next",sans-serif; color:var(--darkgray)}
+ h2 {font-size:19px;border:0;margin:2rem 0 .6rem}
+ ul {padding:0;margin:0;list-style:none}
+ li {list-style:none;position:relative;display:grid;grid-template-columns: 12rem 1fr;align-items:center;padding:.82rem .5rem; border-bottom:1px solid var(--lightgray);font-size:14px;line-height:1.6;margin:0}
+ li:first-child {border-top:1px solid var(--lightgray)}
+ li:hover {background:var(--highlight)}
+ li a.internal {font-size:16px;background:none;padding:0;position:static}
+ li a:after {content:"";position:absolute;inset:0}
+ .list-bullet {display:none}
+}
+@media(min-width:801px){
+ .page #quartz-body .sidebar {padding:3.2rem 1.45rem 1rem}
+ .page #quartz-body .page-header {margin-top:3rem}
+ .page #quartz-body .sidebar.left {border-right:1px solid var(--lightgray);margin-right:1.5rem}
+ .nav-file-title {padding:.36rem .45rem!important;font-size:14px}
+}
+@media(min-width:1201px){.page #quartz-body {grid-template-columns:290px minmax(0,1fr) 0px}}
+@media(max-width:1000px){body[data-slug="index"] article li {display:block} body[data-slug="index"] article li a {display:block}}
+@media(max-width:800px){.page-title a {font-size:15px}.page-title a:before{display:none} article {font-size:15px}}
+.atlas-viewer {background:white;border:0;padding:1rem;border-radius:.6rem;max-width:92vw;max-height:88vh;overflow:auto}
+.atlas-viewer::backdrop {background:#101b20c9}
+.atlas-viewer img {display:block;max-width:88vw;max-height:82vh;cursor:zoom-in;margin:auto}
+.atlas-viewer.zoomed img {max-width:none;max-height:none;width:160vw;cursor:zoom-out}
+.atlas-viewer button {position:fixed;right:1rem;top:1rem;border:none;border-radius:50%;height:38px;width:38px;background:white;color:#183334;font-size:25px;cursor:pointer}
+.page {max-width:1340px;margin:auto}
+.page #quartz-body .right.sidebar {display:none}
+.page #quartz-body .center {box-sizing:border-box}
+@media(min-width:801px){
+.page #quartz-body .center {padding:0 3vw 0 1vw}
+.page #quartz-body .sidebar.left {margin-right:0;padding-inline:1.25rem}
+.toc .toc-content a {font-size:14px;line-height:1.8}
+}
+body:not([data-slug=index]) article :is(p,li,td,th) {font-family:Charter,"Songti SC",serif}
+body:not([data-slug=index]) article p {font-size:18px;line-height:1.9}
+article h1 {letter-spacing:-.015em}
+.props {font:14px/1.7 var(--bodyFont);margin:1rem 0 1.4rem;border-block:1px solid var(--lightgray);padding:10px 0}
+.props summary {cursor:pointer;color:var(--secondary);font-weight:600}
+.props summary span {color:var(--darkgray);font-weight:400;margin-left:1.25em;display:inline-block}
+.props summary span:last-child:before {content:'更新于 '}
+.props dl {display:grid;grid-template-columns: minmax(95px,16%) 1fr;gap:6px 10px;overflow-wrap:anywhere}
+.props dt {color:var(--secondary)}
+.props dd {margin:0}
+.versions {margin:2rem 0;--axis:9rem}
+.versions header {font-weight:650;color:var(--dark);font-size:19px;margin-bottom:1rem}
+.versions ol {margin:0;padding:0;list-style:none}
+body article .versions ol li {display:grid;grid-template-columns:var(--axis) minmax(0,1fr);margin:0;line-height:1.55;font:15px/1.6 var(--bodyFont);list-style:none}
+.versions time {font-size:14px;font-variant-numeric:tabular-nums;padding-right:12px;color:var(--secondary)}
+.versions li div {border-left:1px solid var(--lightgray);padding:0 0 16px 22px;position:relative;overflow-wrap:anywhere}
+.versions li div:before {content:"";width:8px;height:8px;border-radius:50%;background:var(--secondary);position:absolute;left:-4.5px;top:7px;box-shadow:0 0 0 4px var(--light)}
+.versions b {color:var(--dark)}
+@media(max-width:800px){
+.versions {--axis:6.2rem}
+.sidebar.left .toc {flex:none!important;overflow:visible!important}
+.sidebar.left .toc .toc-content {display:none}
+.sidebar.left .toc.shown .toc-content {display:block!important;position:fixed;top:60px;left:0;width:min(320px,90vw);max-height:72vh;height:auto!important;background:var(--light);padding:16px;box-shadow:0 8px 25px #0002;overflow:auto;opacity:1;visibility:visible}
+.sidebar.left .toc-header h3 {font-size:14px}
+.sidebar.left .toc-header svg {display:none}
+.props summary span:last-child {display:none}
+}
+@media(max-width:800px){
+ .sidebar.left .toc-header {margin-left:6px}
+ article {overflow-wrap:anywhere}
+ article .el-p {min-width:0}
+}
+body:not([data-slug=index]) article :is(p,li,td,th),.atlas-sample {font-family:var(--atlas-font,"Crimson Pro"),"Songti SC",serif}
+html[data-atlas]:not([data-atlas=blue],[data-atlas=mist],[data-atlas=folio],[data-atlas=lagoon],[data-atlas=lilac]) {
+ article .callout[data-callout=abstract] {--color:var(--secondary);--bg:var(--highlight);--border:var(--lightgray);background:var(--highlight);border-color:var(--lightgray)}
+ .callout[data-callout=abstract] .callout-title {color:var(--secondary)}
+ .callout[data-callout=abstract] .callout-title svg {stroke:var(--secondary)}
+}
+html:is([data-atlas=wine],[data-atlas=umber]) article :is(h1,h2,h3) {font-family:var(--atlas-font),"Songti SC",serif;letter-spacing:0}
+html[data-atlas=graphite] article .callout {border-radius:0;border-left:3px solid var(--dark)}
+#atlas-switch,#atlas-panel {font:14px/1.5 var(--bodyFont);color:var(--dark)}
+#atlas-switch {position:fixed;bottom:18px;right:18px;z-index:5}
+#atlas-switch button {font:inherit;color:var(--secondary);border:1px solid var(--lightgray);background:var(--light);border-radius:8px;cursor:pointer;padding:7px 11px}
+#atlas-switch button:hover,#atlas-switch button[aria-pressed=true] {background:var(--highlight);border-color:var(--secondary)}
+#atlas-switch .atlas-open,#atlas-panel {box-shadow:0 6px 24px #1c23351a;background:var(--light)}
+#atlas-panel {position:fixed;inset:auto 16px 68px auto;margin:0;padding:18px;border:1px solid var(--lightgray);border-radius:16px;width:min(348px,calc(100vw - 32px));max-height:calc(100dvh - 88px);box-sizing:border-box;overflow:auto}
+#atlas-panel .choices {display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}
+#atlas-panel .choices button {padding:8px 4px;font-size:13px;color:var(--dark)}
+#atlas-panel button[data-typeface] {font-size:16px}
+#atlas-panel i {display:inline-block;width:14px;height:14px;border:1px solid var(--lightgray);border-radius:50%;vertical-align:middle;margin-right:6px}
+#atlas-panel .atlas-row {display:flex;align-items:center;justify-content:space-between}
+#atlas-panel button[data-reset] {font-size:12px;padding:2px 6px;border:0}
+.atlas-sample {padding:12px 0;border-block:1px solid var(--lightgray);margin:14px 0;font-size:17px;line-height:1.6}
+
+
+
+
+html[data-atlas=mist]:not([saved-theme=dark]) {
+ --atlas-note:#E5E3FD; --atlas-table:#D1E5E6; --atlas-select:#D8E4F3; --atlas-mark:#F4D3FC;
+ --atlas-link:#345595;
+}
+html[data-atlas=mist][saved-theme=dark] {
+ --atlas-note:#302e49;--atlas-table:#253b40;--atlas-select:#293951;--atlas-mark:#553356;--atlas-link:#b6ceff;
+}
+html:is([data-atlas=mist],[data-atlas=folio],[data-atlas=lagoon],[data-atlas=lilac]) {
+ .page-title a,article a,.versions time,.props summary,.toc a.in-view {color:var(--atlas-link)}
+ article .callout[data-callout=abstract] {background:var(--atlas-note);border:0;border-left:3px solid var(--secondary);border-radius:3px 10px 10px 3px}
+ article .callout[data-callout=abstract] .callout-title {color:var(--atlas-link)}
+ article table th {background:var(--atlas-table)}
+ article mark.text-highlight {background:var(--atlas-mark);color:var(--dark);padding:0 2px}
+ .toc a.in-view,article a.internal,#atlas-panel button[aria-pressed=true],body[data-slug=index] article li:hover {background:var(--atlas-select)}
+ .versions li div:before {background:var(--secondary)}
+ .versions li div {border-color:var(--atlas-select)}
+
+}
+#atlas-panel button[data-palette=mist] i {width:35px;background:linear-gradient(90deg,#F4D3FC 20%,#E5E3FD 20% 40%,#D1E5E6 40% 60%,#D8E4F3 60% 80%,#4F71BE 80%)!important;border-radius:4px}
+@font-face{font-family:"Newsreader";src:url("./atlas-fonts/newsreader.woff2");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+2010-2027;}
+@font-face{font-family:"Crimson Pro";src:url("./atlas-fonts/crimson-pro.woff2");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+2010-2027;}
+@font-face{font-family:"EB Garamond";src:url("./atlas-fonts/eb-garamond.woff2");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+2010-2027;}
+
+#atlas-panel .choices button:disabled {opacity:.55;cursor:default}
+#atlas-panel .choices button:disabled:after {content:'未安装';font:11px var(--bodyFont);display:block}
+
+body:not([data-slug=index]) article :is(p,li,td,th) :is(strong,b,em,mark,a,time,sup,sub,span:not(.formula)) {font-family:inherit}
+body:not([data-slug=index]) article .versions ol li {font-family:var(--atlas-font,"Crimson Pro"),"Songti SC",serif}
+html[data-atlas=folio] {
+ --atlas-note:#D8E4F3;--atlas-table:#4F71BE;--atlas-select:#D8E4F3;--atlas-mark:#E5E3FD;--atlas-link:#294d92;
+ article table th {color:white}
+ article .callout[data-callout=abstract] {border-radius:0}
+ article h2 {border-bottom:2px solid var(--atlas-table)}
+}
+html[data-atlas=lagoon]{
+ --atlas-note:#D1E5E6;--atlas-table:#D8E4F3;--atlas-select:#D1E5E6;--atlas-mark:#D1E5E6;--atlas-link:#2c5268;
+ .versions li div:before {background:#4F71BE}
+ article .callout[data-callout=abstract] {border-left:none;border-radius:14px}
+}
+html[data-atlas=lilac]{
+ --atlas-note:#E5E3FD;--atlas-table:#E5E3FD;--atlas-select:#E5E3FD;--atlas-mark:#F4D3FC;--atlas-link:#51448c;
+ article .callout[data-callout=abstract] {background:linear-gradient(110deg,var(--atlas-note),color-mix(in srgb,var(--atlas-mark) 48%,var(--light)));border:0}
+ .versions li div:before {background:#4F71BE;box-shadow:0 0 0 4px var(--atlas-note)}
+}
+html:is([data-atlas=folio],[data-atlas=lagoon],[data-atlas=lilac]) {
+ @media(min-width:801px){.sidebar.left {background:color-mix(in srgb,var(--atlas-select) 38%,var(--light))}}
+ .callout[data-callout=abstract] .callout-title svg {stroke:var(--atlas-link)}
+ &[saved-theme=dark]{--atlas-note:color-mix(in srgb,var(--secondary) 16%,var(--light));--atlas-table:var(--atlas-note);--atlas-select:var(--atlas-note);--atlas-mark:color-mix(in srgb,var(--secondary) 34%,var(--light));--atlas-link:var(--secondary)}
+}
+#atlas-panel button:is([data-palette=folio],[data-palette=lagoon],[data-palette=lilac]) i {width:35px;border-radius:4px;background:linear-gradient(90deg,var(--swatches))!important}
+[data-palette=folio]{--swatches:#4F71BE 33%,#D8E4F3 33% 67%,#fff 67%}
+[data-palette=lagoon]{--swatches:#D1E5E6 40%,#D8E4F3 40% 78%,#4F71BE 78%}
+[data-palette=lilac]{--swatches:#E5E3FD 40%,#F4D3FC 40% 78%,#4F71BE 78%}
+article :is(pre,code), article code span {font-family:var(--codeFont);font-variant-ligatures:none}

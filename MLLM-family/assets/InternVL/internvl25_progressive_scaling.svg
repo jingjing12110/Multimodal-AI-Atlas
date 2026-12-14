@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="470" viewBox="0 0 1120 470" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Noto Serif CJK SC, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="30" font-size="15" text-anchor="start" fill="#222" font-weight="bold">InternVL 2.0 / 2.5：三阶段训练与 progressive scaling</text>
+<text x="40" y="52" font-size="11" text-anchor="start" fill="#555" font-weight="normal">蓝 = 冻结，橙 = 可训练。动态分辨率自 Stage 1 起启用，各阶段 context 均为 16,384。</text>
+
+<!-- (a) -->
+<text x="40" y="82" font-size="12" text-anchor="start" fill="#555" font-weight="bold">(a) 单模型训练流水线</text>
+
+<!-- Stage 1 -->
+<rect x="40" y="96" width="300" height="150" fill="#FAFAFA" stroke="#DDD" stroke-width="1"/>
+<text x="190" y="116" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Stage 1　MLP warmup</text>
+<text x="190" y="132" font-size="10.5" text-anchor="middle" fill="#888">lr 2e-4，仅训 MLP</text>
+<rect x="70" y="142" width="240" height="24" fill="#EEF2F7" stroke="#222" stroke-width="1" rx="3"/>
+<text x="190" y="159" font-size="11" text-anchor="middle" fill="#222">InternViT（冻结）</text>
+<rect x="70" y="172" width="240" height="24" fill="#F6EBD9" stroke="#F58518" stroke-width="1.2" rx="3"/>
+<text x="190" y="189" font-size="11" text-anchor="middle" fill="#222">MLP projector</text>
+<rect x="70" y="202" width="240" height="24" fill="#EEF2F7" stroke="#222" stroke-width="1" rx="3"/>
+<text x="190" y="219" font-size="11" text-anchor="middle" fill="#222">LLM（冻结）</text>
+
+<!-- Stage 1.5 -->
+<rect x="404" y="96" width="300" height="150" fill="#FAFAFA" stroke="#DDD" stroke-width="1"/>
+<text x="554" y="116" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Stage 1.5　ViT 增量学习（可选）</text>
+<text x="554" y="132" font-size="10.5" text-anchor="middle" fill="#888">lr 1e-5，仅 8B 与 26B 配置执行</text>
+<rect x="434" y="142" width="240" height="24" fill="#F6EBD9" stroke="#F58518" stroke-width="1.2" rx="3"/>
+<text x="554" y="159" font-size="11" text-anchor="middle" fill="#222">InternViT</text>
+<rect x="434" y="172" width="240" height="24" fill="#F6EBD9" stroke="#F58518" stroke-width="1.2" rx="3"/>
+<text x="554" y="189" font-size="11" text-anchor="middle" fill="#222">MLP projector</text>
+<rect x="434" y="202" width="240" height="24" fill="#EEF2F7" stroke="#222" stroke-width="1" rx="3"/>
+<text x="554" y="219" font-size="11" text-anchor="middle" fill="#222">LLM（冻结）</text>
+
+<!-- Stage 2 -->
+<rect x="768" y="96" width="312" height="150" fill="#FAFAFA" stroke="#DDD" stroke-width="1"/>
+<text x="924" y="116" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Stage 2　全参数 instruction tuning</text>
+<text x="924" y="132" font-size="10.5" text-anchor="middle" fill="#888">lr 2e-5（26B 及以上）/ 4e-5（8B 及以下）</text>
+<rect x="798" y="142" width="252" height="24" fill="#F6EBD9" stroke="#F58518" stroke-width="1.2" rx="3"/>
+<text x="924" y="159" font-size="11" text-anchor="middle" fill="#222">InternViT</text>
+<rect x="798" y="172" width="252" height="24" fill="#F6EBD9" stroke="#F58518" stroke-width="1.2" rx="3"/>
+<text x="924" y="189" font-size="11" text-anchor="middle" fill="#222">MLP projector</text>
+<rect x="798" y="202" width="252" height="24" fill="#F6EBD9" stroke="#F58518" stroke-width="1.2" rx="3"/>
+<text x="924" y="219" font-size="11" text-anchor="middle" fill="#222">LLM</text>
+
+<polyline points="340,150 404,150" fill="none" stroke="#222" stroke-width="1.5" stroke-dasharray="4 3"/><polygon points="404,150 395,145 395,155" fill="#222"/>
+<polyline points="704,150 768,150" fill="none" stroke="#222" stroke-width="1.5" stroke-dasharray="4 3"/><polygon points="768,150 759,145 759,155" fill="#222"/>
+
+<!-- loss label -->
+<text x="190" y="272" font-size="10.5" text-anchor="middle" fill="#555">NTP loss</text>
+<text x="554" y="272" font-size="10.5" text-anchor="middle" fill="#555">NTP loss</text>
+<text x="924" y="272" font-size="10.5" text-anchor="middle" fill="#555">NTP loss + square averaging 重加权</text>
+
+<line x1="40" y1="292" x2="1080" y2="292" stroke="#EEE"/>
+
+<!-- (b) -->
+<text x="40" y="314" font-size="12" text-anchor="start" fill="#555" font-weight="bold">(b) progressive scaling：① 处训得的 ViT 与 MLP 直接迁入更大 LLM 的同类阶段</text>
+
+<rect x="40" y="326" width="300" height="112" fill="#FAFAFA" stroke="#DDD" stroke-width="1"/>
+<text x="190" y="346" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Stage 1　MLP warmup</text>
+<text x="190" y="362" font-size="10.5" text-anchor="middle" fill="#888">复用 (a) 的 ViT 与 MLP 权重</text>
+<rect x="70" y="370" width="240" height="22" fill="#EEF2F7" stroke="#222" stroke-width="1" rx="3"/>
+<text x="190" y="386" font-size="11" text-anchor="middle" fill="#222">InternViT + MLP</text>
+<rect x="70" y="398" width="240" height="22" fill="#EEF2F7" stroke="#222" stroke-width="1" rx="3"/>
+<text x="190" y="414" font-size="11" text-anchor="middle" fill="#222">Larger LLM（冻结）</text>
+
+<rect x="404" y="326" width="300" height="112" fill="#FAFAFA" stroke="#DDD" stroke-width="1"/>
+<text x="554" y="346" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Stage 2　全参数 instruction tuning</text>
+<text x="554" y="362" font-size="10.5" text-anchor="middle" fill="#888">全部参数更新</text>
+<rect x="434" y="370" width="240" height="22" fill="#F6EBD9" stroke="#F58518" stroke-width="1.2" rx="3"/>
+<text x="554" y="386" font-size="11" text-anchor="middle" fill="#222">InternViT + MLP</text>
+<rect x="434" y="398" width="240" height="22" fill="#F6EBD9" stroke="#F58518" stroke-width="1.2" rx="3"/>
+<text x="554" y="414" font-size="11" text-anchor="middle" fill="#222">Larger LLM</text>
+
+<polyline points="340,381 404,381" fill="none" stroke="#222" stroke-width="1.5" stroke-dasharray="4 3"/><polygon points="404,381 395,376 395,386" fill="#222"/>
+
+<!-- shared weights arrow -->
+<circle cx="690" cy="72" r="10" fill="#E45756"/>
+<text x="690" y="76" font-size="11" text-anchor="middle" fill="#FFF" font-weight="bold">1</text>
+<circle cx="700" cy="340" r="10" fill="#E45756"/>
+<text x="700" y="344" font-size="11" text-anchor="middle" fill="#FFF" font-weight="bold">1</text>
+<text x="748" y="300" font-size="10.5" text-anchor="start" fill="#E45756" font-weight="bold">同一 ViT 仅训一次</text>
+<text x="748" y="315" font-size="10.5" text-anchor="start" fill="#E45756">跨 LLM 规模复用</text>
+
+<text x="748" y="360" font-size="10.5" text-anchor="start" fill="#555">78B 模型累计训练量约 120B token</text>
+<text x="748" y="376" font-size="10.5" text-anchor="start" fill="#555">更换 LLM 时可跳过 Stage 1.5</text>
+<text x="748" y="392" font-size="10.5" text-anchor="start" fill="#555">依据：ViT 与较小 LLM 联合训练所得</text>
+<text x="748" y="407" font-size="10.5" text-anchor="start" fill="#555">视觉特征同样适用于更大的 LLM</text>
+
+<text x="40" y="462" font-size="11" text-anchor="start" fill="#888">据 InternVL 2.5 论文 Figure 4 重绘；学习率、context 与阶段范围取自本文 §2.1 表格。</text>
+</svg>

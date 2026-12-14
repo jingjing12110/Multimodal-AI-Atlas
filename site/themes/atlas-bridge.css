@@ -1,0 +1,59 @@
+html[data-atlas=community] body {--light:var(--background-primary);--dark:var(--text-normal);--darkgray:var(--text-normal);--secondary:var(--link-color);--lightgray:var(--background-modifier-border);--atlas-body:var(--atlas-font,Palatino),"Songti SC",serif}
+html[data-atlas=community] body:not([data-slug=index]) article :is(p,li,td,th,code,pre,code span){font-family:var(--atlas-body)}
+html[data-atlas=community] body:not([data-slug=index]) article p {font-size:18px;line-height:1.9}
+html[data-atlas=community] .versions ol li {display:grid;grid-template-columns:var(--axis) minmax(0,1fr);margin:0;padding:0;list-style:none}
+html[data-atlas=community] .versions ol li::marker {content:""}
+html[data-atlas=community] .versions ol {padding:0}
+html[data-atlas=community] .versions li div {position:relative;border-left:1px solid var(--lightgray);padding:0 0 16px 22px}
+html[data-atlas=community] .versions li div:before {content:"";position:absolute;width:8px;height:8px;top:7px;left:-4.5px;background:var(--link-color);border-radius:50%}
+html[data-atlas=community] .props dl {display:grid;grid-template-columns:minmax(95px,16%) 1fr}
+html[data-atlas=community] .props dd {margin:0}
+html[data-atlas=community] .toc a {line-height:1.85}
+html[data-atlas=community] .toc a.in-view {color:var(--link-color)}
+html[data-atlas=community] article img {max-width:100%;height:auto}
+html[data-atlas=community] :is(.el-table,mjx-container[display=true]) {overflow-x:auto;max-width:100%}
+html[data-design=things] .sidebar.left,html[data-design=latte] .sidebar.left {background:var(--background-secondary)}
+html[data-design=things] .toc a.in-view {border-radius:6px;background:var(--background-modifier-hover)}
+html[data-design=latte] article h1 {color:rgb(var(--ctp-mauve))}
+html[data-design=latte] article h2 {color:rgb(var(--ctp-blue))}
+html[data-atlas=community] #atlas-panel {background:var(--background-primary);color:var(--text-normal)}
+html[data-atlas=community] #atlas-panel button[aria-pressed=true] {outline:1px solid var(--text-accent)}
+#atlas-panel [hidden] {display:none!important}
+#atlas-panel .designs {margin:6px 0 14px}
+#atlas-panel .designs button {font-weight:600}
+html[data-design=things]:not([saved-theme=dark]) article strong {color:#ba3158}
+html[data-design=things]:not([saved-theme=dark]) :is(.versions time,.props summary,.toc a.in-view,.page-title a,.atlas-open) {color:#3158a1}
+html[data-atlas=community] body[data-slug=index] article li {display:grid;grid-template-columns:12rem minmax(0,1fr);list-style:none;padding:.82rem .5rem;border-bottom:1px solid var(--lightgray)}
+html[data-atlas=community] body[data-slug=index] article ul {padding:0}
+@media(max-width:1000px){html[data-atlas=community] body[data-slug=index] article li {display:block}}
+
+/* Atlas five-colour palette for Catppuccin. */
+html[data-design=latte] body {
+ --pink:#F4D3FC; --violet:#E5E3FD; --aqua:#D1E5E6; --steel:#D8E4F3; --blue:#4F71BE;
+ --ctp-base:250,250,252; --ctp-mantle:243,245,249; --ctp-text:53,59,74;
+ --ctp-blue:79,113,190; --ctp-mauve:79,113,190; --ctp-lavender:79,113,190;
+ --ctp-teal:209,229,230; --ctp-sapphire:216,228,243; --ctp-pink:244,211,252;
+ --text-normal:rgb(var(--ctp-text));--background-primary:rgb(var(--ctp-base));--background-secondary:rgb(var(--ctp-mantle));
+ --heading:var(--blue); --link-color:color-mix(in srgb,var(--blue) 62%,var(--text-normal)); --text-accent:var(--link-color);
+ --panel:var(--violet);--table:var(--aqua);--selection:var(--steel);--marker:var(--pink);
+}
+html[data-design=latte][saved-theme=dark] body {
+ --ctp-base:31,33,43;--ctp-mantle:26,28,37;--ctp-text:212,214,223;
+ --heading:var(--steel);--link-color:var(--violet);
+ --panel:color-mix(in srgb,var(--violet) 13%,var(--background-primary));
+ --table:color-mix(in srgb,var(--aqua) 18%,var(--background-primary));
+ --selection:color-mix(in srgb,var(--steel) 18%,var(--background-primary));
+ --marker:color-mix(in srgb,var(--pink) 25%,var(--background-primary));
+}
+html[data-design=latte] article :is(h1,h2){color:var(--heading)}
+html[data-design=latte] :is(.versions time,.props summary,.toc a.in-view,.page-title a,.atlas-open,article a,.callout-title,article h3,article h4) {color:var(--link-color)}
+html[data-design=latte] article :is(strong,b) {color:var(--text-normal)}
+html[data-design=latte] article .callout:is([data-callout=abstract],[data-callout=summary],.abstract) {background:var(--panel)!important;border-color:transparent}
+html[data-design=latte] article mark.text-highlight {background:var(--marker);color:var(--text-normal)}
+html[data-design=latte] article .callout-title svg {stroke:var(--link-color)}
+html[data-design=latte] article table th {background:var(--table);color:var(--text-normal)}
+html[data-design=latte] :is(.toc a.in-view,#atlas-panel button[aria-pressed=true],article a.internal:hover) {background:var(--selection);border-radius:4px}
+html[data-design=latte] .versions li div {border-color:var(--selection)}
+html[data-design=latte] .versions li div:before {background:var(--blue);box-shadow:0 0 0 3px var(--selection)}
+html[data-design=latte] .versions li:nth-child(3n+2) div:before {box-shadow:0 0 0 3px var(--panel)}
+html[data-design=latte] .versions li:nth-child(3n) div:before {box-shadow:0 0 0 3px var(--table)}

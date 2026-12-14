@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="370" viewBox="0 0 880 370" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Noto Serif CJK SC, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="440.0" y="24" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Molmo 主线与派生分支的底座关系</text>
+<text x="440.0" y="46" font-size="12" text-anchor="middle" fill="#555" font-weight="normal">MolmoWeb 2 不含 Molmo 的 encoder 与 connector，只延续 MolmoWeb 的数据与生成管线</text>
+<rect x="44" y="72" width="168" height="56" fill="#EEF2F7" stroke="#222" stroke-width="1.2" rx="6"/>
+<text x="128.0" y="96" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold">Molmo</text>
+<text x="128.0" y="115" font-size="9.5" text-anchor="middle" fill="#666" font-weight="normal">2024-09</text>
+<rect x="252" y="72" width="168" height="56" fill="#EEF2F7" stroke="#222" stroke-width="1.2" rx="6"/>
+<text x="336.0" y="96" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold">Molmo 2</text>
+<text x="336.0" y="115" font-size="9.5" text-anchor="middle" fill="#666" font-weight="normal">2025-12</text>
+<rect x="460" y="72" width="168" height="56" fill="#EEF2F7" stroke="#222" stroke-width="1.2" rx="6"/>
+<text x="544.0" y="96" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold">Molmo 3</text>
+<text x="544.0" y="115" font-size="9.5" text-anchor="middle" fill="#666" font-weight="normal">2026-12</text>
+<line x1="212" y1="100.0" x2="245" y2="100.0" stroke="#222" stroke-width="1.3"/>
+<polygon points="252,100.0 244,96.5 244,103.5" fill="#222"/>
+<line x1="420" y1="100.0" x2="453" y2="100.0" stroke="#222" stroke-width="1.3"/>
+<polygon points="460,100.0 452,96.5 452,103.5" fill="#222"/>
+<line x1="676" y1="84" x2="702" y2="84" stroke="#222" stroke-width="1.3"/>
+<polygon points="706,84 698,80.5 698,87.5" fill="#222"/>
+<text x="714" y="88" font-size="9.5" text-anchor="start" fill="#666" font-weight="normal">权重来源或全参数微调</text>
+<line x1="676" y1="108" x2="706" y2="108" stroke="#999" stroke-width="1.3" stroke-dasharray="5,4"/>
+<text x="714" y="112" font-size="9.5" text-anchor="start" fill="#666" font-weight="normal">仅延续数据与生成管线</text>
+<rect x="44" y="184" width="168" height="56" fill="#F6EEDF" stroke="#222" stroke-width="1.2" rx="6"/>
+<text x="128.0" y="208" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold">MolmoAct</text>
+<text x="128.0" y="227" font-size="9.5" text-anchor="middle" fill="#666" font-weight="normal">2025-08 · Molmo 架构与 caption</text>
+<rect x="252" y="184" width="168" height="56" fill="#F6EEDF" stroke="#222" stroke-width="1.2" rx="6"/>
+<text x="336.0" y="208" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold">MolmoAct2</text>
+<text x="336.0" y="227" font-size="9.5" text-anchor="middle" fill="#666" font-weight="normal">2026-05 · Molmo2-ER</text>
+<rect x="460" y="184" width="168" height="56" fill="#F6EEDF" stroke="#222" stroke-width="1.2" rx="6"/>
+<text x="544.0" y="208" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold">MolmoWeb</text>
+<text x="544.0" y="227" font-size="9.5" text-anchor="middle" fill="#666" font-weight="normal">2026-03 · Molmo 2 单图 ckpt</text>
+<rect x="668" y="184" width="168" height="56" fill="#F6EEDF" stroke="#222" stroke-width="1.2" rx="6"/>
+<text x="752.0" y="208" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold">MolmoMotion</text>
+<text x="752.0" y="227" font-size="9.5" text-anchor="middle" fill="#666" font-weight="normal">2026-06 · Molmo2-4B-Pretrain</text>
+<line x1="128.0" y1="128" x2="128.0" y2="183" stroke="#222" stroke-width="1.3"/>
+<polygon points="128.0,184 124.5,176 131.5,176" fill="#222"/>
+<path d="M 336.0 128 L 336.0 158 L 752.0 158" fill="none" stroke="#222" stroke-width="1.3"/>
+<line x1="336.0" y1="158" x2="336.0" y2="183" stroke="#222" stroke-width="1.3"/>
+<polygon points="336.0,184 332.5,176 339.5,176" fill="#222"/>
+<line x1="544.0" y1="158" x2="544.0" y2="183" stroke="#222" stroke-width="1.3"/>
+<polygon points="544.0,184 540.5,176 547.5,176" fill="#222"/>
+<line x1="752.0" y1="158" x2="752.0" y2="183" stroke="#222" stroke-width="1.3"/>
+<polygon points="752.0,184 748.5,176 755.5,176" fill="#222"/>
+<rect x="460" y="274" width="168" height="56" fill="#FCE9D6" stroke="#222" stroke-width="1.2" rx="6" stroke-dasharray="5,4"/>
+<text x="544.0" y="298" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold">MolmoWeb 2</text>
+<text x="544.0" y="317" font-size="9.5" text-anchor="middle" fill="#666" font-weight="normal">2026-12 · Qwen3.5 全参数微调</text>
+<line x1="544.0" y1="240" x2="544.0" y2="273" stroke="#999" stroke-width="1.3" stroke-dasharray="5,4"/>
+<polygon points="544.0,274 540.5,266 547.5,266" fill="#999"/>
+<rect x="44" y="344" width="20" height="13" fill="#EEF2F7" stroke="#222" stroke-width="1" rx="3"/>
+<text x="70" y="355" font-size="10.5" text-anchor="start" fill="#222" font-weight="normal">主线</text>
+<rect x="164" y="344" width="20" height="13" fill="#F6EEDF" stroke="#222" stroke-width="1" rx="3"/>
+<text x="190" y="355" font-size="10.5" text-anchor="start" fill="#222" font-weight="normal">衍生自 Molmo 的变体</text>
+<rect x="392" y="344" width="20" height="13" fill="#FCE9D6" stroke="#BBB" stroke-width="1" rx="3" stroke-dasharray="5,4"/>
+<text x="418" y="355" font-size="10.5" text-anchor="start" fill="#222" font-weight="normal">无 Molmo 主干的例外</text>
+</svg>

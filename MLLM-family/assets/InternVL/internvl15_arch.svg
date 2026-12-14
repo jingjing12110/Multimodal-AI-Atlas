@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="412" viewBox="0 0 750 412" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="375" y="26" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">InternVL 1.5：ViT-MLP-LLM 三段结构</text>
+<text x="375" y="46" font-size="11" text-anchor="middle" fill="#555">Stage 1 仅训练 InternViT 与 MLP；Stage 2 解冻全部 26B 参数，故各模块在 1.5 中均可训练</text>
+
+<!-- pipeline -->
+<rect x="40" y="66" width="360" height="44" fill="#F6EBD9" stroke="#222" stroke-width="1.2" rx="5"/>
+<text x="220" y="84" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold">InternLM2-20B chat</text>
+<text x="220" y="100" font-size="10.5" text-anchor="middle" fill="#555">LLM decoder，1D RoPE</text>
+
+<rect x="40" y="126" width="360" height="44" fill="#F6EBD9" stroke="#222" stroke-width="1.2" rx="5"/>
+<text x="220" y="144" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold">2 层 MLP projector</text>
+<text x="220" y="160" font-size="10.5" text-anchor="middle" fill="#555">16×16×4C → 256×d_LLM；2.0 至 3.5 沿用</text>
+
+<rect x="40" y="186" width="360" height="50" fill="#F6EBD9" stroke="#222" stroke-width="1.2" rx="5"/>
+<text x="220" y="204" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold">2×2 pixel unshuffle</text>
+<text x="220" y="220" font-size="10.5" text-anchor="middle" fill="#555">32×32×C → 16×16×4C → 256 token，每 token 28×28 像素</text>
+
+<rect x="40" y="252" width="360" height="50" fill="#F6EBD9" stroke="#222" stroke-width="1.2" rx="5"/>
+<text x="220" y="270" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold">InternViT-6B-448px-V1.5</text>
+<text x="220" y="286" font-size="10.5" text-anchor="middle" fill="#555">45 层，5.5B（V1.2 起去掉末 3 层），patch 14</text>
+
+<rect x="40" y="318" width="360" height="44" fill="#EEF2F7" stroke="#222" stroke-width="1.2" rx="5"/>
+<text x="220" y="336" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold">dynamic 448 tiling</text>
+<text x="220" y="352" font-size="10.5" text-anchor="middle" fill="#555">预处理，1–12 个 448² tile，多于 1 个时加 thumbnail</text>
+
+<polyline points="220,318 220,302" fill="none" stroke="#222" stroke-width="1.6"/><polygon points="220,302 215,311 225,311" fill="#222"/>
+<polyline points="220,252 220,236" fill="none" stroke="#222" stroke-width="1.6"/><polygon points="220,236 215,245 225,245" fill="#222"/>
+<polyline points="220,186 220,170" fill="none" stroke="#222" stroke-width="1.6"/><polygon points="220,170 215,179 225,179" fill="#222"/>
+<polyline points="220,126 220,110" fill="none" stroke="#222" stroke-width="1.6"/><polygon points="220,110 215,119 225,119" fill="#222"/>
+
+<!-- input image -->
+<rect x="470" y="308" width="150" height="64" fill="#DDE5EE" stroke="#222" stroke-width="1.2"/>
+<text x="545" y="334" font-size="11" text-anchor="middle" fill="#222">输入图像</text>
+<text x="545" y="352" font-size="10.5" text-anchor="middle" fill="#555">如 800×1300</text>
+<polyline points="470,340 401,340" fill="none" stroke="#222" stroke-width="1.6"/><polygon points="401,340 410,335 410,345" fill="#222"/>
+
+<!-- text tokens -->
+<rect x="470" y="64" width="230" height="62" fill="#FFF" stroke="#222" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="585" y="84" font-size="11.5" text-anchor="middle" fill="#222">文本 token</text>
+<text x="585" y="102" font-size="10.5" text-anchor="middle" fill="#555">InternLM2 tokenizer 编码</text>
+<text x="585" y="119" font-size="10.5" text-anchor="middle" fill="#555">与 visual token 拼接后送入 LLM</text>
+
+<polyline points="470,94 401,94" fill="none" stroke="#222" stroke-width="1.6" stroke-dasharray="5 3"/><polygon points="401,94 410,89 410,99" fill="#222"/>
+
+<!-- notes -->
+<text x="470" y="170" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold">版本沿革</text>
+<text x="470" y="194" font-size="11" text-anchor="start" fill="#555">1.5 与 3.5 报告称该操作为 pixel shuffle</text>
+<text x="470" y="216" font-size="11" text-anchor="start" fill="#555">2.5 与 3.0 称 pixel unshuffle，操作相同</text>
+<text x="470" y="238" font-size="11" text-anchor="start" fill="#555">2.0 至 3.5 沿用此三段结构</text>
+<text x="470" y="260" font-size="11" text-anchor="start" fill="#555">3.0 起 LLM 位置编码改为 V2PE</text>
+
+<line x1="40" y1="386" x2="710" y2="386" stroke="#DDD" stroke-width="1"/>
+<text x="40" y="402" font-size="11" text-anchor="start" fill="#888">据 InternVL 1.5 论文 Figure 3 重绘；层数、参数量与 LLM 规格取自本页架构表与正文。</text>
+</svg>

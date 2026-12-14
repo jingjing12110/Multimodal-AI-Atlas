@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Noto Serif CJK SC, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="500.0" y="30.0" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">encoder、connector 与 LLM backbone 的取值分布</text>
+<text x="500.0" y="50.0" font-size="12" text-anchor="middle" fill="#555" font-weight="normal">每条折线是一个模型，依次取其三个槽位的取值；折线在同一档汇聚即表示该槽位趋同。</text>
+<line x1="159.5" y1="128.0" x2="171.5" y2="128.0" stroke="#9FB3C8" stroke-width="1.2"/>
+<line x1="159.5" y1="213.5" x2="171.5" y2="213.5" stroke="#9FB3C8" stroke-width="1.2"/>
+<line x1="159.5" y1="299.0" x2="171.5" y2="299.0" stroke="#9FB3C8" stroke-width="1.2"/>
+<line x1="159.5" y1="384.5" x2="171.5" y2="384.5" stroke="#9FB3C8" stroke-width="1.2"/>
+<line x1="159.5" y1="470.0" x2="171.5" y2="470.0" stroke="#9FB3C8" stroke-width="1.2"/>
+<text x="165.5" y="96.0" font-size="13" text-anchor="middle" fill="#555" font-weight="bold">encoder</text>
+<line x1="165.5" y1="120.0" x2="165.5" y2="478.0" stroke="#D5D9DF" stroke-width="1.0"/>
+<line x1="532.3" y1="128.0" x2="544.3" y2="128.0" stroke="#9FB3C8" stroke-width="1.2"/>
+<line x1="532.3" y1="213.5" x2="544.3" y2="213.5" stroke="#9FB3C8" stroke-width="1.2"/>
+<line x1="532.3" y1="299.0" x2="544.3" y2="299.0" stroke="#9FB3C8" stroke-width="1.2"/>
+<line x1="532.3" y1="384.5" x2="544.3" y2="384.5" stroke="#9FB3C8" stroke-width="1.2"/>
+<line x1="532.3" y1="470.0" x2="544.3" y2="470.0" stroke="#9FB3C8" stroke-width="1.2"/>
+<text x="538.3" y="96.0" font-size="13" text-anchor="middle" fill="#555" font-weight="bold">connector</text>
+<line x1="538.3" y1="120.0" x2="538.3" y2="478.0" stroke="#D5D9DF" stroke-width="1.0"/>
+<line x1="905.1" y1="128.0" x2="917.1" y2="128.0" stroke="#9FB3C8" stroke-width="1.2"/>
+<line x1="905.1" y1="213.5" x2="917.1" y2="213.5" stroke="#9FB3C8" stroke-width="1.2"/>
+<line x1="905.1" y1="299.0" x2="917.1" y2="299.0" stroke="#9FB3C8" stroke-width="1.2"/>
+<line x1="905.1" y1="384.5" x2="917.1" y2="384.5" stroke="#9FB3C8" stroke-width="1.2"/>
+<line x1="905.1" y1="470.0" x2="917.1" y2="470.0" stroke="#9FB3C8" stroke-width="1.2"/>
+<text x="911.1" y="96.0" font-size="13" text-anchor="middle" fill="#555" font-weight="bold">LLM backbone</text>
+<line x1="911.1" y1="120.0" x2="911.1" y2="478.0" stroke="#D5D9DF" stroke-width="1.0"/>
+<path d="M165.5 128.0 L538.3 213.5 L911.1 128.0" fill="none" stroke="#4C78A8" stroke-width="2" stroke-linejoin="round" opacity="0.9"/>
+<circle cx="165.5" cy="128.0" r="3.4" fill="#4C78A8" stroke="white" stroke-width="1"/>
+<circle cx="538.3" cy="213.5" r="3.4" fill="#4C78A8" stroke="white" stroke-width="1"/>
+<circle cx="911.1" cy="128.0" r="3.4" fill="#4C78A8" stroke="white" stroke-width="1"/>
+<path d="M165.5 470.0 L538.3 299.0 L911.1 213.5" fill="none" stroke="#4C78A8" stroke-width="2" stroke-linejoin="round" opacity="0.9"/>
+<circle cx="165.5" cy="470.0" r="3.4" fill="#4C78A8" stroke="white" stroke-width="1"/>
+<circle cx="538.3" cy="299.0" r="3.4" fill="#4C78A8" stroke="white" stroke-width="1"/>
+<circle cx="911.1" cy="213.5" r="3.4" fill="#4C78A8" stroke="white" stroke-width="1"/>
+<path d="M165.5 384.5 L538.3 299.0 L911.1 213.5" fill="none" stroke="#54A24B" stroke-width="2" stroke-linejoin="round" opacity="0.9"/>
+<circle cx="165.5" cy="384.5" r="3.4" fill="#54A24B" stroke="white" stroke-width="1"/>
+<circle cx="538.3" cy="299.0" r="3.4" fill="#54A24B" stroke="white" stroke-width="1"/>
+<circle cx="911.1" cy="213.5" r="3.4" fill="#54A24B" stroke="white" stroke-width="1"/>
+<path d="M165.5 299.0 L538.3 299.0 L911.1 213.5" fill="none" stroke="#54A24B" stroke-width="2" stroke-linejoin="round" opacity="0.9"/>
+<circle cx="165.5" cy="299.0" r="3.4" fill="#54A24B" stroke="white" stroke-width="1"/>
+<circle cx="538.3" cy="299.0" r="3.4" fill="#54A24B" stroke="white" stroke-width="1"/>
+<circle cx="911.1" cy="213.5" r="3.4" fill="#54A24B" stroke="white" stroke-width="1"/>
+<path d="M165.5 384.5 L538.3 299.0 L911.1 299.0" fill="none" stroke="#B279A2" stroke-width="2" stroke-linejoin="round" opacity="0.9"/>
+<circle cx="165.5" cy="384.5" r="3.4" fill="#B279A2" stroke="white" stroke-width="1"/>
+<circle cx="538.3" cy="299.0" r="3.4" fill="#B279A2" stroke="white" stroke-width="1"/>
+<circle cx="911.1" cy="299.0" r="3.4" fill="#B279A2" stroke="white" stroke-width="1"/>
+<path d="M165.5 384.5 L538.3 299.0 L911.1 213.5" fill="none" stroke="#B279A2" stroke-width="2" stroke-linejoin="round" opacity="0.9"/>
+<circle cx="165.5" cy="384.5" r="3.4" fill="#B279A2" stroke="white" stroke-width="1"/>
+<circle cx="538.3" cy="299.0" r="3.4" fill="#B279A2" stroke="white" stroke-width="1"/>
+<circle cx="911.1" cy="213.5" r="3.4" fill="#B279A2" stroke="white" stroke-width="1"/>
+<path d="M165.5 299.0 L538.3 470.0 L911.1 213.5" fill="none" stroke="#E45756" stroke-width="2" stroke-linejoin="round" opacity="0.9"/>
+<circle cx="165.5" cy="299.0" r="3.4" fill="#E45756" stroke="white" stroke-width="1"/>
+<circle cx="538.3" cy="470.0" r="3.4" fill="#E45756" stroke="white" stroke-width="1"/>
+<circle cx="911.1" cy="213.5" r="3.4" fill="#E45756" stroke="white" stroke-width="1"/>
+<path d="M165.5 128.0 L538.3 384.5 L911.1 384.5" fill="none" stroke="#F58518" stroke-width="2" stroke-linejoin="round" opacity="0.9"/>
+<circle cx="165.5" cy="128.0" r="3.4" fill="#F58518" stroke="white" stroke-width="1"/>
+<circle cx="538.3" cy="384.5" r="3.4" fill="#F58518" stroke="white" stroke-width="1"/>
+<circle cx="911.1" cy="384.5" r="3.4" fill="#F58518" stroke="white" stroke-width="1"/>
+<path d="M165.5 299.0 L538.3 384.5 L911.1 213.5" fill="none" stroke="#F58518" stroke-width="2" stroke-linejoin="round" opacity="0.9"/>
+<circle cx="165.5" cy="299.0" r="3.4" fill="#F58518" stroke="white" stroke-width="1"/>
+<circle cx="538.3" cy="384.5" r="3.4" fill="#F58518" stroke="white" stroke-width="1"/>
+<circle cx="911.1" cy="213.5" r="3.4" fill="#F58518" stroke="white" stroke-width="1"/>
+<path d="M165.5 213.5 L538.3 128.0 L911.1 470.0" fill="none" stroke="#EECA3B" stroke-width="2" stroke-linejoin="round" opacity="0.9"/>
+<circle cx="165.5" cy="213.5" r="3.4" fill="#EECA3B" stroke="white" stroke-width="1"/>
+<circle cx="538.3" cy="128.0" r="3.4" fill="#EECA3B" stroke="white" stroke-width="1"/>
+<circle cx="911.1" cy="470.0" r="3.4" fill="#EECA3B" stroke="white" stroke-width="1"/>
+<path d="M165.5 384.5 L538.3 470.0 L911.1 470.0" fill="none" stroke="#EECA3B" stroke-width="2" stroke-linejoin="round" opacity="0.9"/>
+<circle cx="165.5" cy="384.5" r="3.4" fill="#EECA3B" stroke="white" stroke-width="1"/>
+<circle cx="538.3" cy="470.0" r="3.4" fill="#EECA3B" stroke="white" stroke-width="1"/>
+<circle cx="911.1" cy="470.0" r="3.4" fill="#EECA3B" stroke="white" stroke-width="1"/>
+<rect x="87.3" y="118.0" width="69.2" height="17" fill="white"/>
+<text x="153.5" y="132.0" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">CLIP ViT-L</text>
+<rect x="112.6" y="203.5" width="43.9" height="17" fill="white"/>
+<text x="153.5" y="217.5" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">SigLIP</text>
+<rect x="106.2" y="289.0" width="50.3" height="17" fill="white"/>
+<text x="153.5" y="303.0" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">SigLIP2</text>
+<rect x="102.2" y="374.5" width="54.3" height="17" fill="white"/>
+<text x="153.5" y="388.5" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">自训 ViT</text>
+<rect x="43.0" y="460.0" width="113.5" height="17" fill="white"/>
+<text x="153.5" y="474.0" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">OneVision-Encoder</text>
+<rect x="477.3" y="118.0" width="52.0" height="17" fill="white"/>
+<text x="526.3" y="132.0" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">单层线性</text>
+<rect x="473.9" y="203.5" width="55.4" height="17" fill="white"/>
+<text x="526.3" y="217.5" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">2 层 MLP</text>
+<rect x="428.4" y="289.0" width="100.9" height="17" fill="white"/>
+<text x="526.3" y="303.0" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">2×2 merge + MLP</text>
+<rect x="427.9" y="374.5" width="101.4" height="17" fill="white"/>
+<text x="526.3" y="388.5" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">注意力池化 + MLP</text>
+<rect x="477.3" y="460.0" width="52.0" height="17" fill="white"/>
+<text x="526.3" y="474.0" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">池化压缩</text>
+<rect x="858.1" y="118.0" width="43.9" height="17" fill="white"/>
+<text x="899.1" y="132.0" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">Vicuna</text>
+<rect x="853.0" y="203.5" width="49.1" height="17" fill="white"/>
+<text x="899.1" y="217.5" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">Qwen 系</text>
+<rect x="845.5" y="289.0" width="56.6" height="17" fill="white"/>
+<text x="899.1" y="303.0" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">InternLM</text>
+<rect x="870.8" y="374.5" width="31.3" height="17" fill="white"/>
+<text x="899.1" y="388.5" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">OLMo</text>
+<rect x="864.5" y="460.0" width="37.6" height="17" fill="white"/>
+<text x="899.1" y="474.0" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">Gemma</text>
+<line x1="46.0" y1="522.0" x2="76.0" y2="522.0" stroke="#4C78A8" stroke-width="2.8"/>
+<text x="84.0" y="526.0" font-size="12" text-anchor="start" fill="#555" font-weight="normal">LLaVA</text>
+<line x1="226.0" y1="522.0" x2="256.0" y2="522.0" stroke="#54A24B" stroke-width="2.8"/>
+<text x="264.0" y="526.0" font-size="12" text-anchor="start" fill="#555" font-weight="normal">Qwen</text>
+<line x1="406.0" y1="522.0" x2="436.0" y2="522.0" stroke="#B279A2" stroke-width="2.8"/>
+<text x="444.0" y="526.0" font-size="12" text-anchor="start" fill="#555" font-weight="normal">InternVL</text>
+<line x1="46.0" y1="546.0" x2="76.0" y2="546.0" stroke="#E45756" stroke-width="2.8"/>
+<text x="84.0" y="550.0" font-size="12" text-anchor="start" fill="#555" font-weight="normal">MiniCPM</text>
+<line x1="226.0" y1="546.0" x2="256.0" y2="546.0" stroke="#F58518" stroke-width="2.8"/>
+<text x="264.0" y="550.0" font-size="12" text-anchor="start" fill="#555" font-weight="normal">Molmo</text>
+<line x1="406.0" y1="546.0" x2="436.0" y2="546.0" stroke="#EECA3B" stroke-width="2.8"/>
+<text x="444.0" y="550.0" font-size="12" text-anchor="start" fill="#555" font-weight="normal">Gemma</text>
+<text x="46.0" y="574.0" font-size="11" text-anchor="start" fill="#666" font-weight="normal">汇聚最明显的是 connector：11 个模型中 5 个取 2×2 merge 加 MLP。</text>
+<text x="46.0" y="594.0" font-size="11" text-anchor="start" fill="#666" font-weight="normal">LLM backbone 同样向 Qwen 系集中，11 个中 6 个取 Qwen2.5、Qwen3 或 Qwen3.5。</text>
+<text x="46.0" y="614.0" font-size="11" text-anchor="start" fill="#666" font-weight="normal">encoder 一列反而分散：SigLIP2 占 3 个，自训 ViT 占 4 个，不存在单一收敛点。</text>
+<text x="46.0" y="634.0" font-size="11" text-anchor="start" fill="#666" font-weight="normal">归并说明：MiniCPM-V 4.7 的 window merger、Gemma 4 的 3×3 平均池化机理不同，同归入池化压缩；InternVL 2.5 的 backbone 另有 Qwen2.5 配置。</text>
+</svg>

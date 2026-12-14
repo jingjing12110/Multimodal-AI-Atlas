@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="884" height="494" viewBox="0 0 884 494" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,3 L0,6 z" fill="#555"/></marker>
+<pattern id="win" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#CFE0F2"/><path d="M0,8 L8,0" stroke="#9DBEDC" stroke-width="1"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="442" y="28" font-size="17" text-anchor="middle" fill="#222" font-weight="bold">Gemma 3 的 5:1 局部/全局注意力与 KV 缓存</text>
+<text x="442" y="48" font-size="12" text-anchor="middle" fill="#555">每 6 层为 5 层滑窗（窗口 1,024）加 1 层全局，首层为局部层</text>
+
+<text x="22" y="76" font-size="13" font-weight="bold" fill="#2F5D8A">层间排布</text>
+<g font-size="12.5" text-anchor="middle">
+<rect x="22" y="86" width="82" height="30" rx="4" fill="#CFE0F2" stroke="#4C78A8" stroke-width="1.2"/><text x="63" y="106" fill="#222">L1</text>
+<rect x="117" y="86" width="82" height="30" rx="4" fill="#CFE0F2" stroke="#4C78A8" stroke-width="1.2"/><text x="158" y="106" fill="#222">L2</text>
+<rect x="212" y="86" width="82" height="30" rx="4" fill="#CFE0F2" stroke="#4C78A8" stroke-width="1.2"/><text x="253" y="106" fill="#222">L3</text>
+<rect x="307" y="86" width="82" height="30" rx="4" fill="#CFE0F2" stroke="#4C78A8" stroke-width="1.2"/><text x="348" y="106" fill="#222">L4</text>
+<rect x="402" y="86" width="82" height="30" rx="4" fill="#CFE0F2" stroke="#4C78A8" stroke-width="1.2"/><text x="443" y="106" fill="#222">L5</text>
+<rect x="497" y="86" width="82" height="30" rx="4" fill="#F6DCA8" stroke="#8A6D1A" stroke-width="1.4"/><text x="538" y="106" fill="#222" font-weight="bold">G</text>
+<rect x="609" y="86" width="82" height="30" rx="4" fill="#CFE0F2" stroke="#4C78A8" stroke-width="1.2"/><text x="650" y="106" fill="#222">L1</text>
+<rect x="704" y="86" width="82" height="30" rx="4" fill="#CFE0F2" stroke="#4C78A8" stroke-width="1.2"/><text x="745" y="106" fill="#222">L2</text>
+<text x="800" y="106" fill="#555" text-anchor="start" font-size="12">…</text>
+</g>
+<path d="M22,122 L22,130 L579,130 L579,122" fill="none" stroke="#8A6D1A" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="300" y="146" font-size="11.5" text-anchor="middle" fill="#8A6D1A">每 6 层一组：5 个局部层 L + 1 个全局层 G</text>
+
+<text x="22" y="176" font-size="13" font-weight="bold" fill="#2F5D8A">KV 缓存量（每 6 层）</text>
+<rect x="22" y="186" width="410" height="54" rx="6" fill="#F7F7F7" stroke="#888" stroke-width="1.4"/>
+<text x="227" y="207" font-size="12" text-anchor="middle" fill="#222">全局注意力（基线）</text>
+<text x="227" y="228" font-size="13" text-anchor="middle" fill="#222">每 6 层 6L</text>
+<line x1="434" y1="213" x2="450" y2="213" stroke="#555" stroke-width="1.6" marker-end="url(#a2)"/>
+<rect x="452" y="186" width="410" height="54" rx="6" fill="#EAF2FA" stroke="#4C78A8" stroke-width="1.4"/>
+<text x="657" y="207" font-size="12" text-anchor="middle" fill="#222">Gemma 3：5 层滑窗 + 1 层全局</text>
+<text x="657" y="228" font-size="13" text-anchor="middle" fill="#222">5·min(L, w) + L，w = 1,024</text>
+<text x="442" y="258" font-size="11.5" text-anchor="middle" fill="#555">L 远超 w 时，5 个局部层各只缓存窗口内 w 个位置，全局层仍缓存全部 L 个</text>
+
+<text x="22" y="288" font-size="13" font-weight="bold" fill="#2F5D8A">序列上的覆盖范围</text>
+<text x="196" y="288" font-size="11.5" fill="#555">示意 w = 8，L = 40</text>
+<text x="22" y="322" font-size="11.5" font-weight="bold" fill="#222">局部层</text>
+<rect x="96" y="307" width="766" height="22" rx="3" fill="#F0F0F0" stroke="#CCC" stroke-width="1"/>
+<rect x="708.8" y="307" width="153.2" height="22" rx="3" fill="url(#win)" stroke="#4C78A8" stroke-width="1.4"/>
+<line x1="708.8" y1="300" x2="708.8" y2="336" stroke="#4C78A8" stroke-width="1.2"/>
+<line x1="862" y1="300" x2="862" y2="336" stroke="#4C78A8" stroke-width="1.2"/>
+<text x="785" y="323" font-size="11" text-anchor="middle" fill="#254B6E" font-weight="bold">w = 8</text>
+<text x="479" y="352" font-size="11" text-anchor="middle" fill="#555">最近 8 个位置落在窗口内，缓存量与 L 无关</text>
+
+<text x="22" y="380" font-size="11.5" font-weight="bold" fill="#222">全局层</text>
+<rect x="96" y="365" width="766" height="22" rx="3" fill="#F6DCA8" stroke="#8A6D1A" stroke-width="1.4"/>
+<text x="479" y="381" font-size="11" text-anchor="middle" fill="#5C4810" font-weight="bold">全部 L = 40 个位置</text>
+<text x="479" y="410" font-size="11" text-anchor="middle" fill="#555">缓存全序列 KV，长度随 L 线性增长</text>
+
+<rect x="22" y="424" width="840" height="52" rx="6" fill="#FBF7EC" stroke="#8A6D1A" stroke-width="1.2"/>
+<text x="36" y="444" font-size="11.5" fill="#333">Gemma 4 在此骨架上再加三项：全局层只旋转 p = 0.25 的维度（pp-RoPE）；26B-A4B 与 31B 在全局层令 V = K，</text>
+<text x="36" y="464" font-size="11.5" fill="#333">E2B/E4B 改用比例 20/35、18/42 的 KV 跨层共享（Gemma 3n 已引入）；三项合计至多降低全局 KV 37.5%</text>
+</svg>

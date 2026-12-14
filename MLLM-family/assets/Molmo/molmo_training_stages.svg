@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="748" height="322" viewBox="0 0 748 322" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Noto Serif CJK SC, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="374.0" y="26.0" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">三代训练阶段与阶段规模（主线均无 RL）</text>
+<text x="374.0" y="46.0" font-size="10.5" text-anchor="middle" fill="#555" font-weight="normal">三代共用三列阶段位；虚线空槽表示该代没有这一阶段。方框三行依次为阶段名、数据构成、步数与序列设置</text>
+<text x="194.0" y="70.0" font-size="10" text-anchor="middle" fill="#666" font-weight="normal">图像预训练</text>
+<text x="410.0" y="70.0" font-size="10" text-anchor="middle" fill="#666" font-weight="normal">联合阶段（SFT）</text>
+<text x="626.0" y="70.0" font-size="10" text-anchor="middle" fill="#666" font-weight="normal">长上下文阶段</text>
+<text x="84.0" y="110.0" font-size="12" text-anchor="end" fill="#222" font-weight="bold">Molmo</text>
+<rect x="96.0" y="78.0" width="196.0" height="56.0" fill="#EEF2F7" stroke="#222" stroke-width="1.1" rx="4"/>
+<text x="194.0" y="95.0" font-size="10.5" text-anchor="middle" fill="#222" font-weight="bold">Pre-training</text>
+<text x="194.0" y="110.0" font-size="8.5" text-anchor="middle" fill="#333" font-weight="normal">PixMo-Cap 单套，全参数</text>
+<text x="194.0" y="124.0" font-size="8.5" text-anchor="middle" fill="#4C78A8" font-weight="normal">22.3k 步 · batch 128</text>
+<rect x="312.0" y="78.0" width="196.0" height="56.0" fill="#F6EEDF" stroke="#222" stroke-width="1.1" rx="4"/>
+<line x1="301.0" y1="106.0" x2="304.0" y2="106.0" stroke="#222" stroke-width="1.2"/>
+<polygon points="309.0,106.0 304.0,103.2 304.0,108.8" fill="#222"/>
+<text x="410.0" y="95.0" font-size="10.5" text-anchor="middle" fill="#222" font-weight="bold">混合 SFT</text>
+<text x="410.0" y="110.0" font-size="8.5" text-anchor="middle" fill="#333" font-weight="normal">PixMo 七套 + 16 个学术集</text>
+<text x="410.0" y="124.0" font-size="8.5" text-anchor="middle" fill="#4C78A8" font-weight="normal">20k–32k 步 · batch 256</text>
+<rect x="528.0" y="78.0" width="196.0" height="56.0" fill="white" stroke="#BBB" stroke-width="1.0" rx="4" stroke-dasharray="4,3"/>
+<text x="626.0" y="109.5" font-size="9.5" text-anchor="middle" fill="#AAA" font-weight="normal">无此阶段</text>
+<text x="84.0" y="181.0" font-size="12" text-anchor="end" fill="#222" font-weight="bold">Molmo 2</text>
+<rect x="96.0" y="149.0" width="196.0" height="56.0" fill="#EEF2F7" stroke="#222" stroke-width="1.1" rx="4"/>
+<text x="194.0" y="166.0" font-size="10.5" text-anchor="middle" fill="#222" font-weight="bold">图像预训练</text>
+<text x="194.0" y="181.0" font-size="8.5" text-anchor="middle" fill="#333" font-weight="normal">caption 60 / pointing 30 / 文本 10</text>
+<text x="194.0" y="195.0" font-size="8.5" text-anchor="middle" fill="#4C78A8" font-weight="normal">32k 步 · batch 128</text>
+<rect x="312.0" y="149.0" width="196.0" height="56.0" fill="#F6EEDF" stroke="#222" stroke-width="1.1" rx="4"/>
+<line x1="301.0" y1="177.0" x2="304.0" y2="177.0" stroke="#222" stroke-width="1.2"/>
+<polygon points="309.0,177.0 304.0,174.2 304.0,179.8" fill="#222"/>
+<text x="410.0" y="166.0" font-size="10.5" text-anchor="middle" fill="#222" font-weight="bold">联合 SFT</text>
+<text x="410.0" y="181.0" font-size="8.5" text-anchor="middle" fill="#333" font-weight="normal">图像 + 视频 + 多图</text>
+<text x="410.0" y="195.0" font-size="8.5" text-anchor="middle" fill="#4C78A8" font-weight="normal">30k 步 · seq 16,384</text>
+<rect x="528.0" y="149.0" width="196.0" height="56.0" fill="#FCE9D6" stroke="#222" stroke-width="1.1" rx="4"/>
+<line x1="517.0" y1="177.0" x2="520.0" y2="177.0" stroke="#222" stroke-width="1.2"/>
+<polygon points="525.0,177.0 520.0,174.2 520.0,179.8" fill="#222"/>
+<text x="626.0" y="166.0" font-size="10.5" text-anchor="middle" fill="#222" font-weight="bold">长上下文 SFT</text>
+<text x="626.0" y="181.0" font-size="8.5" text-anchor="middle" fill="#333" font-weight="normal">帧上限 384</text>
+<text x="626.0" y="195.0" font-size="8.5" text-anchor="middle" fill="#4C78A8" font-weight="normal">2k 步 · seq 36,864</text>
+<text x="84.0" y="252.0" font-size="12" text-anchor="end" fill="#222" font-weight="bold">Molmo 3</text>
+<rect x="96.0" y="220.0" width="196.0" height="56.0" fill="#EEF2F7" stroke="#222" stroke-width="1.1" rx="4"/>
+<text x="194.0" y="237.0" font-size="10.5" text-anchor="middle" fill="#222" font-weight="bold">图像阶段 Stage 1</text>
+<text x="194.0" y="252.0" font-size="8.5" text-anchor="middle" fill="#333" font-weight="normal">9 类技能，caption 27.7% / 内参 21.0%</text>
+<text x="194.0" y="266.0" font-size="8.5" text-anchor="middle" fill="#4C78A8" font-weight="normal">32,322 步 · seq 4,096</text>
+<rect x="312.0" y="220.0" width="196.0" height="56.0" fill="#F6EEDF" stroke="#222" stroke-width="1.1" rx="4"/>
+<line x1="301.0" y1="248.0" x2="304.0" y2="248.0" stroke="#222" stroke-width="1.2"/>
+<polygon points="309.0,248.0 304.0,245.2 304.0,250.8" fill="#222"/>
+<text x="410.0" y="237.0" font-size="10.5" text-anchor="middle" fill="#222" font-weight="bold">联合阶段 Stage 2</text>
+<text x="410.0" y="252.0" font-size="8.5" text-anchor="middle" fill="#333" font-weight="normal">视频 + 多图 + 新几何，8 图或 128 帧</text>
+<text x="410.0" y="266.0" font-size="8.5" text-anchor="middle" fill="#4C78A8" font-weight="normal">57,437 步 · seq 16,384</text>
+<rect x="528.0" y="220.0" width="196.0" height="56.0" fill="white" stroke="#BBB" stroke-width="1.0" rx="4" stroke-dasharray="4,3"/>
+<text x="626.0" y="251.5" font-size="9.5" text-anchor="middle" fill="#AAA" font-weight="normal">无此阶段</text>
+<text x="26.0" y="292.0" font-size="8.5" text-anchor="start" fill="#555" font-weight="normal">Molmo 的序列长度 2,304 出自正文，预训练与微调两步同设；Molmo 3 在 D.13 明确省去长上下文阶段以控制算力。</text>
+<rect x="26.0" y="301.0" width="16.0" height="10.0" fill="#EEF2F7" stroke="#222" stroke-width="0.9" rx="2"/>
+<text x="47.0" y="310.0" font-size="8.5" text-anchor="start" fill="#555" font-weight="normal">预训练</text>
+<rect x="176.0" y="301.0" width="16.0" height="10.0" fill="#F6EEDF" stroke="#222" stroke-width="0.9" rx="2"/>
+<text x="197.0" y="310.0" font-size="8.5" text-anchor="start" fill="#555" font-weight="normal">SFT / 联合阶段</text>
+<rect x="326.0" y="301.0" width="16.0" height="10.0" fill="#FCE9D6" stroke="#222" stroke-width="0.9" rx="2"/>
+<text x="347.0" y="310.0" font-size="8.5" text-anchor="start" fill="#555" font-weight="normal">长上下文</text>
+<rect x="476.0" y="301.0" width="16.0" height="10.0" fill="white" stroke="#BBB" stroke-width="0.9" rx="2" stroke-dasharray="4,3"/>
+<text x="497.0" y="310.0" font-size="8.5" text-anchor="start" fill="#555" font-weight="normal">无此阶段</text>
+</svg>

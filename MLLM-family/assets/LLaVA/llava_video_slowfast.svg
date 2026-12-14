@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="312" viewBox="0 0 840 312" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, Helvetica, Arial, DejaVu Sans, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+
+<!-- title -->
+<text x="420" y="26" font-size="16" fill="#222" font-weight="bold" text-anchor="middle">LLaVA-Video 的 SlowFast 帧间 token 分配</text>
+
+<!-- (a) -->
+<text x="36" y="54" font-size="13" fill="#222" font-weight="bold">(a) 按步长 s 把 T 帧分为两组</text>
+<text x="216" y="54" font-size="11" fill="#888">（下图取 12 帧、s = 3 示意）</text>
+<g stroke="#222" stroke-width="1">
+  <rect x="36" y="64" width="24" height="24" fill="#F6EBD9"/>
+  <rect x="64" y="64" width="24" height="24" fill="#EEF2F7"/>
+  <rect x="92" y="64" width="24" height="24" fill="#EEF2F7"/>
+  <rect x="120" y="64" width="24" height="24" fill="#F6EBD9"/>
+  <rect x="148" y="64" width="24" height="24" fill="#EEF2F7"/>
+  <rect x="176" y="64" width="24" height="24" fill="#EEF2F7"/>
+  <rect x="204" y="64" width="24" height="24" fill="#F6EBD9"/>
+  <rect x="232" y="64" width="24" height="24" fill="#EEF2F7"/>
+  <rect x="260" y="64" width="24" height="24" fill="#EEF2F7"/>
+  <rect x="288" y="64" width="24" height="24" fill="#F6EBD9"/>
+  <rect x="316" y="64" width="24" height="24" fill="#EEF2F7"/>
+  <rect x="344" y="64" width="24" height="24" fill="#EEF2F7"/>
+</g>
+<text x="36" y="102" font-size="10.5" fill="#888">帧 1</text>
+<text x="368" y="102" font-size="10.5" fill="#888" text-anchor="end">帧 T</text>
+<rect x="152" y="110" width="12" height="12" fill="#F6EBD9" stroke="#222" stroke-width="1"/>
+<text x="170" y="121" font-size="11" fill="#555">slow：每 s 帧取 1 帧</text>
+<rect x="286" y="110" width="12" height="12" fill="#EEF2F7" stroke="#222" stroke-width="1"/>
+<text x="304" y="121" font-size="11" fill="#555">fast：其余帧</text>
+
+<rect x="36" y="134" width="404" height="46" fill="#FDF7EE" stroke="#C8A96B" stroke-width="1.2" rx="4"/>
+<text x="50" y="153" font-size="11.5" fill="#222" font-weight="bold">slow 组：⌊T/s⌋ 帧，p×p 池化</text>
+<text x="50" y="171" font-size="11" fill="#555">每帧保留 ⌊M/p²⌋ token，时间分辨率高</text>
+<rect x="36" y="188" width="404" height="46" fill="#F4F8FC" stroke="#7E9CC0" stroke-width="1.2" rx="4"/>
+<text x="50" y="207" font-size="11.5" fill="#222" font-weight="bold">fast 组：T − ⌊T/s⌋ 帧，2p×2p 池化</text>
+<text x="50" y="225" font-size="11" fill="#555">每帧保留 ⌊M/4p²⌋ token，覆盖剩余帧</text>
+
+<line x1="468" y1="46" x2="468" y2="242" stroke="#DDD" stroke-width="1"/>
+
+<!-- (b) -->
+<text x="492" y="54" font-size="13" fill="#222" font-weight="bold">(b) token 总数与设置</text>
+<text x="492" y="84" font-size="12" fill="#222">#tokens = ⌊T/s⌋ · ⌊M/p²⌋ + (T − ⌊T/s⌋) · ⌊M/4p²⌋</text>
+<text x="492" y="112" font-size="11.5" fill="#555">T 帧数　M 每帧 token 数</text>
+<text x="492" y="130" font-size="11.5" fill="#555">s 慢帧步长　p 慢帧池化率</text>
+<text x="492" y="148" font-size="11.5" fill="#555">fast 帧池化率为 2p</text>
+<text x="492" y="176" font-size="11.5" fill="#555">s = 1 时退化为单组，即各帧等额分配；</text>
+<text x="492" y="194" font-size="11.5" fill="#555">s &gt; 1 时 slow 帧 token 多、fast 帧 token 少。</text>
+
+<line x1="36" y1="256" x2="804" y2="256" stroke="#DDD" stroke-width="1"/>
+<text x="36" y="278" font-size="11.5" fill="#888">论文设置：T = 64、M = 729、p = 2；7B 取 s = 1（退化为单组），72B 取 s = 3。</text>
+<text x="36" y="296" font-size="11.5" fill="#888">显存约束下，该表示可容纳的帧数至多为等额分配时的 3 倍。</text>
+</svg>

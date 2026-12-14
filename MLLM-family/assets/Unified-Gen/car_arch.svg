@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 332" width="1180" height="332" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5a6570"/>
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b06a3b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1180" height="332" fill="#ffffff"/>
+  <text x="590.0" y="24" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="600">连续自回归　主干读取已有图文，视觉 output head 生成下一个向量并写回序列</text>
+  <text x="30" y="54" font-size="10.5" fill="#8a9099" font-weight="600">① 图像变为连续向量</text>
+  <text x="250" y="54" font-size="10.5" fill="#8a9099" font-weight="600">② 一条序列，两种监督位置</text>
+  <text x="636" y="54" font-size="10.5" fill="#8a9099" font-weight="600">③ 图文主干</text>
+  <text x="856" y="54" font-size="10.5" fill="#8a9099" font-weight="600">④ 逐位置生成连续向量</text>
+  <rect x="30" y="80" width="140" height="79" rx="5" fill="#e8f0fb" stroke="#4c78a8"/>
+  <text x="100.0" y="95" font-size="9.4" text-anchor="middle" fill="#2b333b" font-weight="600">视觉接口 Enc_η</text>
+  <text x="100.0" y="109" font-size="7.8" text-anchor="middle" fill="#3d5568">VAE 潜变量</text>
+  <text x="100.0" y="121" font-size="7.8" text-anchor="middle" fill="#3d5568">量化前的连续特征</text>
+  <text x="100.0" y="133" font-size="7.8" text-anchor="middle" fill="#3d5568">语义编码器特征</text>
+  <text x="100.0" y="145" font-size="7.8" text-anchor="middle" fill="#3d5568">可训练的 tokenizer</text>
+  <text x="20" y="222" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">理解读同一表示，或另接语义编码器</text>
+  <line x1="173" y1="118" x2="326" y2="118" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
+  <text x="200" y="104" font-size="7" fill="#3d5568" text-anchor="middle" font-weight="400">训练与</text>
+  <text x="200" y="114" font-size="7" fill="#3d5568" text-anchor="middle" font-weight="400">理解时</text>
+  <text x="244" y="100" font-size="8.2" fill="#3d5568" text-anchor="end" font-weight="600">生成</text>
+  <rect x="250" y="84" width="28" height="24" rx="0" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
+  <text x="264.0" y="100" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">写</text>
+  <rect x="280" y="84" width="28" height="24" rx="0" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
+  <text x="294.0" y="100" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">一</text>
+  <rect x="310" y="84" width="28" height="24" rx="0" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
+  <text x="324.0" y="100" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">只</text>
+  <rect x="340" y="84" width="28" height="24" rx="0" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
+  <text x="354.0" y="100" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">猫</text>
+  <rect x="370" y="84" width="28" height="24" rx="0" fill="#eef2f6" stroke="#8f9aa6" stroke-width="1"/>
+  <text x="384.0" y="100" font-size="6.8" fill="#2b333b" text-anchor="middle" font-weight="400">&lt;boi&gt;</text>
+  <rect x="400" y="84" width="28" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
+  <rect x="404" y="91.5" width="3" height="9" fill="#b06a3b" rx="0.5"/>
+  <rect x="408.6" y="88.5" width="3" height="15" fill="#b06a3b" rx="0.5"/>
+  <rect x="413.20000000000005" y="93.0" width="3" height="6" fill="#b06a3b" rx="0.5"/>
+  <rect x="417.80000000000007" y="87.5" width="3" height="17" fill="#b06a3b" rx="0.5"/>
+  <rect x="422.4000000000001" y="90.5" width="3" height="11" fill="#b06a3b" rx="0.5"/>
+  <rect x="430" y="84" width="28" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
+  <rect x="434" y="89.0" width="3" height="14" fill="#b06a3b" rx="0.5"/>
+  <rect x="438.6" y="92.5" width="3" height="7" fill="#b06a3b" rx="0.5"/>
+  <rect x="443.20000000000005" y="88.0" width="3" height="16" fill="#b06a3b" rx="0.5"/>
+  <rect x="447.80000000000007" y="91.5" width="3" height="9" fill="#b06a3b" rx="0.5"/>
+  <rect x="452.4000000000001" y="89.5" width="3" height="13" fill="#b06a3b" rx="0.5"/>
+  <rect x="460" y="84" width="28" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
+  <rect x="464" y="90.5" width="3" height="11" fill="#b06a3b" rx="0.5"/>
+  <rect x="468.6" y="87.5" width="3" height="17" fill="#b06a3b" rx="0.5"/>
+  <rect x="473.20000000000005" y="92.0" width="3" height="8" fill="#b06a3b" rx="0.5"/>
+  <rect x="477.80000000000007" y="89.0" width="3" height="14" fill="#b06a3b" rx="0.5"/>
+  <rect x="482.4000000000001" y="93.0" width="3" height="6" fill="#b06a3b" rx="0.5"/>
+  <rect x="490" y="84" width="28" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
+  <text x="504.0" y="100" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">…</text>
+  <rect x="520" y="84" width="28" height="24" rx="0" fill="#ffffff" stroke="#b06a3b" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="534.0" y="100" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">?</text>
+  <text x="244" y="140" font-size="8.2" fill="#3d5568" text-anchor="end" font-weight="600">理解</text>
+  <rect x="250" y="124" width="28" height="24" rx="0" fill="#eef2f6" stroke="#8f9aa6" stroke-width="1"/>
+  <text x="264.0" y="140" font-size="6.8" fill="#2b333b" text-anchor="middle" font-weight="400">&lt;boi&gt;</text>
+  <rect x="280" y="124" width="28" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
+  <rect x="284" y="131.5" width="3" height="9" fill="#b06a3b" rx="0.5"/>
+  <rect x="288.6" y="128.5" width="3" height="15" fill="#b06a3b" rx="0.5"/>
+  <rect x="293.20000000000005" y="133.0" width="3" height="6" fill="#b06a3b" rx="0.5"/>
+  <rect x="297.80000000000007" y="127.5" width="3" height="17" fill="#b06a3b" rx="0.5"/>
+  <rect x="302.4000000000001" y="130.5" width="3" height="11" fill="#b06a3b" rx="0.5"/>
+  <rect x="310" y="124" width="28" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
+  <rect x="314" y="129.0" width="3" height="14" fill="#b06a3b" rx="0.5"/>
+  <rect x="318.6" y="132.5" width="3" height="7" fill="#b06a3b" rx="0.5"/>
+  <rect x="323.20000000000005" y="128.0" width="3" height="16" fill="#b06a3b" rx="0.5"/>
+  <rect x="327.80000000000007" y="131.5" width="3" height="9" fill="#b06a3b" rx="0.5"/>
+  <rect x="332.4000000000001" y="129.5" width="3" height="13" fill="#b06a3b" rx="0.5"/>
+  <rect x="340" y="124" width="28" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
+  <rect x="344" y="130.5" width="3" height="11" fill="#b06a3b" rx="0.5"/>
+  <rect x="348.6" y="127.5" width="3" height="17" fill="#b06a3b" rx="0.5"/>
+  <rect x="353.20000000000005" y="132.0" width="3" height="8" fill="#b06a3b" rx="0.5"/>
+  <rect x="357.80000000000007" y="129.0" width="3" height="14" fill="#b06a3b" rx="0.5"/>
+  <rect x="362.4000000000001" y="133.0" width="3" height="6" fill="#b06a3b" rx="0.5"/>
+  <rect x="370" y="124" width="28" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
+  <text x="384.0" y="140" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">…</text>
+  <rect x="400" y="124" width="28" height="24" rx="0" fill="#eef2f6" stroke="#8f9aa6" stroke-width="1"/>
+  <text x="414.0" y="140" font-size="6.8" fill="#2b333b" text-anchor="middle" font-weight="400">&lt;eoi&gt;</text>
+  <rect x="430" y="124" width="28" height="24" rx="0" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
+  <text x="444.0" y="140" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">这</text>
+  <rect x="460" y="124" width="28" height="24" rx="0" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
+  <text x="474.0" y="140" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">是</text>
+  <rect x="490" y="124" width="28" height="24" rx="0" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
+  <text x="504.0" y="140" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">什</text>
+  <rect x="520" y="124" width="28" height="24" rx="0" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
+  <text x="534.0" y="140" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">么</text>
+  <rect x="550" y="124" width="28" height="24" rx="0" fill="#ffffff" stroke="#4c78a8" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="564.0" y="140" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">?</text>
+  <text x="250" y="166" font-size="8" fill="#3d5568" text-anchor="start" font-weight="400">生成时预测下一视觉向量　理解时预测下一文本 token</text>
+  <rect x="250" y="176" width="328" height="18" rx="0" fill="#ffffff" stroke="#c3ccd4" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="414" y="189" font-size="7.6" fill="#3d5568" text-anchor="middle" font-weight="400">连续向量不占词表条目，图像起止标记可加入词表</text>
+  <line x1="586" y1="122" x2="632" y2="122" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
+  <rect x="636" y="80" width="180" height="84" rx="5" fill="#f4f7f4" stroke="#54a24b" stroke-width="1"/>
+  <text x="726" y="104" font-size="9.4" fill="#2b333b" text-anchor="middle" font-weight="600">主干 F_θ</text>
+  <text x="726" y="128" font-size="8.2" fill="#2b333b" text-anchor="middle" font-weight="400">目标序列因果可见</text>
+  <text x="726" y="140" font-size="8.2" fill="#2b333b" text-anchor="middle" font-weight="400">输入前缀可双向可见</text>
+  <text x="726" y="152" font-size="8.2" fill="#2b333b" text-anchor="middle" font-weight="400">前缀末位预测首个向量</text>
+  <text x="636" y="222" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">单个向量去噪时固定主干状态</text>
+  <text x="636" y="236" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">向量确定后再更新上下文</text>
+  <line x1="820" y1="122" x2="852" y2="122" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
+  <rect x="856" y="84" width="224" height="76" rx="5" fill="#fbeee4" stroke="#f58518" stroke-width="1"/>
+  <text x="968" y="102" font-size="9.0" fill="#2b333b" text-anchor="middle" font-weight="600">视觉 output head h_ξ</text>
+  <text x="968" y="120" font-size="8.2" fill="#2b333b" text-anchor="middle" font-weight="400">diffusion head　预测噪声</text>
+  <text x="968" y="134" font-size="8.2" fill="#2b333b" text-anchor="middle" font-weight="400">flow matching head　回归速度</text>
+  <text x="968" y="148" font-size="8.2" fill="#2b333b" text-anchor="middle" font-weight="400">迭代至数据端</text>
+  <text x="856" y="180" font-size="8" fill="#3d5568" text-anchor="start" font-weight="400">regression head　一次前向给出预测向量</text>
+  <line x1="1082" y1="122" x2="1094" y2="122" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
+  <rect x="1098" y="110" width="28" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
+  <rect x="1102" y="115.5" width="3" height="13" fill="#b06a3b" rx="0.5"/>
+  <rect x="1106.6" y="118.5" width="3" height="7" fill="#b06a3b" rx="0.5"/>
+  <rect x="1111.1999999999998" y="114.0" width="3" height="16" fill="#b06a3b" rx="0.5"/>
+  <rect x="1115.7999999999997" y="117.5" width="3" height="9" fill="#b06a3b" rx="0.5"/>
+  <rect x="1120.3999999999996" y="116.0" width="3" height="12" fill="#b06a3b" rx="0.5"/>
+  <text x="1126" y="126" font-size="8.2" fill="#2b333b" text-anchor="start" font-weight="400">下一向量</text>
+  <path d="M 1111 110 L 1111 70 L 534.0 70 L 534.0 82" fill="none" stroke="#b06a3b" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#ab)"/>
+  <text x="500" y="65" font-size="8" fill="#7a5a3b" text-anchor="middle" font-weight="400">每次生成一个向量并写回，共 N 个位置</text>
+  <line x1="20" y1="258" x2="1160" y2="258" stroke="#e1e5ea" stroke-width="1"/>
+  <text x="20" y="300" font-size="8.2" fill="#3d5568" text-anchor="start" font-weight="400">图像段生成完毕后</text>
+  <rect x="140" y="284" width="11" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
+  <rect x="155" y="284" width="11" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
+  <rect x="170" y="284" width="11" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
+  <rect x="185" y="284" width="11" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
+  <rect x="200" y="284" width="11" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
+  <rect x="215" y="284" width="11" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
+  <rect x="230" y="284" width="11" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
+  <rect x="245" y="284" width="11" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
+  <line x1="262" y1="296" x2="292" y2="296" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
+  <rect x="296" y="280" width="86" height="32" rx="5" fill="#ffffff" stroke="#8f9aa6" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="339" y="300" font-size="8.6" fill="#2b333b" text-anchor="middle" font-weight="600">解码器 D</text>
+  <line x1="384" y1="296" x2="414" y2="296" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
+  <rect x="418" y="276" width="40" height="40" rx="0" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
+  <text x="470" y="300" font-size="8.2" fill="#3d5568" text-anchor="start" font-weight="400">由配套解码器或扩散模型还原像素</text>
+  <text x="700" y="282" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">潜变量按空间次序还原为网格</text>
+  <text x="700" y="296" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">语义特征可作为扩散解码器的条件</text>
+</svg>

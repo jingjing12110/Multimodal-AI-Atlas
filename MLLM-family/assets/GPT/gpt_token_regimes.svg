@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, Helvetica, Arial, sans-serif">
+<defs>
+  <marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,3 L0,6 z" fill="#555"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="white"/>
+
+<text x="40" y="34" font-size="16" fill="#222" font-weight="bold">GPT 图像输入的两种 token 计费契约</text>
+<text x="40" y="56" font-size="12" fill="#555">tile 制按 512² 方块计数，patch 制按 32×32 覆盖计数并乘模型乘数</text>
+
+<text x="40" y="94" font-size="14" fill="#2F5D8A" font-weight="bold">A  tile 制（GPT-4V 至 GPT-5.1）</text>
+
+<text x="40" y="122" font-size="12" fill="#555">① 等比缩放到 2048² 以内</text>
+<text x="40" y="142" font-size="12" fill="#555">② 短边超过 768 px 时压到 768 px，另一维向下取整</text>
+<text x="40" y="162" font-size="12" fill="#555">③ 统计覆盖所需的 512 px 方块数</text>
+<text x="40" y="182" font-size="12" fill="#555">④ base token + 每 tile token × 方块数</text>
+
+<rect x="40" y="200" width="240" height="180" fill="#EEF2F7" stroke="#222" stroke-width="1.4"/>
+<rect x="40" y="200" width="120" height="90" fill="#FFFFFF" stroke="#4C78A8" stroke-width="1.2"/>
+<rect x="160" y="200" width="120" height="90" fill="#FFFFFF" stroke="#4C78A8" stroke-width="1.2"/>
+<rect x="40" y="290" width="120" height="90" fill="#FFFFFF" stroke="#4C78A8" stroke-width="1.2"/>
+<rect x="160" y="290" width="120" height="90" fill="#FFFFFF" stroke="#4C78A8" stroke-width="1.2"/>
+<text x="100" y="250" font-size="12" fill="#222" text-anchor="middle">512²</text>
+<text x="220" y="250" font-size="12" fill="#222" text-anchor="middle">512²</text>
+<text x="100" y="340" font-size="12" fill="#222" text-anchor="middle">512²</text>
+<text x="220" y="340" font-size="12" fill="#222" text-anchor="middle">512²</text>
+<text x="160" y="404" font-size="12" fill="#555" text-anchor="middle">2×2 = 4 个 tile</text>
+
+<text x="308" y="216" font-size="13" fill="#222" font-weight="bold">模型特定的常数</text>
+<text x="308" y="240" font-size="12" fill="#555">GPT-4o / GPT-4.1：85 + 170 × tile</text>
+<text x="308" y="260" font-size="12" fill="#555">o1 / o3：75 + 150 × tile</text>
+<text x="308" y="280" font-size="12" fill="#555">GPT-5 / GPT-5.1：70 + 140 × tile</text>
+<text x="308" y="300" font-size="12" fill="#555">GPT-4o-mini：2,833 + 5,667 × tile</text>
+<text x="308" y="328" font-size="12" fill="#555">detail: low 只计 base token</text>
+
+<line x1="40" y1="432" x2="940" y2="432" stroke="#BBB" stroke-width="1"/>
+
+<text x="40" y="464" font-size="14" fill="#2F5D8A" font-weight="bold">B  patch 制（GPT-5.2 及之后）</text>
+
+<text x="40" y="492" font-size="12" fill="#555">① 按 detail 的长边上限等比缩放 → ② 取 ⌈W/32⌉⌈H/32⌉ 个 patch → ③ 超预算则按二次缩放因子压到预算内 → ④ patch 数 × 1.2 向上取整</text>
+
+<rect x="40" y="508" width="176" height="40" rx="5" fill="#F6EEDF" stroke="#B85C0F" stroke-width="1.4"/>
+<text x="128" y="533" font-size="12" fill="#222" text-anchor="middle">1,024² → 1,024 patch</text>
+<line x1="222" y1="528" x2="252" y2="528" stroke="#555" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="258" y="508" width="150" height="40" rx="5" fill="#F6EEDF" stroke="#B85C0F" stroke-width="1.4"/>
+<text x="333" y="533" font-size="12" fill="#222" text-anchor="middle">× 1.2 = 1,229</text>
+<line x1="414" y1="528" x2="444" y2="528" stroke="#555" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="450" y="508" width="200" height="40" rx="5" fill="#F6EEDF" stroke="#B85C0F" stroke-width="1.4"/>
+<text x="550" y="533" font-size="12" fill="#222" text-anchor="middle">2,048² → 2,500 patch 预算</text>
+<line x1="656" y1="528" x2="686" y2="528" stroke="#555" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="692" y="508" width="150" height="40" rx="5" fill="#F6EEDF" stroke="#B85C0F" stroke-width="1.4"/>
+<text x="767" y="533" font-size="12" fill="#222" text-anchor="middle">→ 3,000 token</text>
+</svg>

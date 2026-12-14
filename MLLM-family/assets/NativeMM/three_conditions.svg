@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="332" viewBox="0 0 1000 332" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="500.0" y="30" font-size="17" text-anchor="middle" fill="#222" font-weight="bold">三个条件的八种组合与代表模型</text>
+<rect x="32.0" y="50" width="301.3333333333333" height="40" rx="6" fill="#F7F7F7" stroke="#D5D9DF"/>
+<circle cx="56.0" cy="70" r="11" fill="#B85C0F"/>
+<text x="56.0" y="74.5" font-size="13" text-anchor="middle" fill="white" font-weight="bold">A</text>
+<text x="76.0" y="74.5" font-size="13" fill="#222" font-weight="bold">输入映射 φ</text>
+<text x="159.6" y="74.5" font-size="12.5" fill="#555">不含语义预训练的权重</text>
+<rect x="349.3333333333333" y="50" width="301.3333333333333" height="40" rx="6" fill="#F7F7F7" stroke="#D5D9DF"/>
+<circle cx="373.3333333333333" cy="70" r="11" fill="#B85C0F"/>
+<text x="373.3333333333333" y="74.5" font-size="13" text-anchor="middle" fill="white" font-weight="bold">T</text>
+<text x="393.3333333333333" y="74.5" font-size="13" fill="#222" font-weight="bold">主干 θ</text>
+<text x="450.9333333333333" y="74.5" font-size="12.5" fill="#555">随机初始化，首步即含多模态</text>
+<rect x="666.6666666666666" y="50" width="301.3333333333333" height="40" rx="6" fill="#F7F7F7" stroke="#D5D9DF"/>
+<circle cx="690.6666666666666" cy="70" r="11" fill="#B85C0F"/>
+<text x="690.6666666666666" y="74.5" font-size="13" text-anchor="middle" fill="white" font-weight="bold">O</text>
+<text x="710.6666666666666" y="74.5" font-size="13" fill="#222" font-weight="bold">输出端 ψ</text>
+<text x="781.2666666666667" y="74.5" font-size="12.5" fill="#555">同训产生非文本单元</text>
+<text x="84.0" y="120" font-size="13" text-anchor="middle" fill="#2F5D8A" font-weight="bold">满足三项</text>
+<rect x="32" y="132" width="104" height="156" rx="6" fill="#FDF0E3" stroke="#B85C0F" stroke-width="1.4"/>
+<circle cx="58.0" cy="156" r="10" fill="#B85C0F"/>
+<text x="58.0" y="160.5" font-size="12" text-anchor="middle" fill="white" font-weight="bold">A</text>
+<circle cx="84.0" cy="156" r="10" fill="#B85C0F"/>
+<text x="84.0" y="160.5" font-size="12" text-anchor="middle" fill="white" font-weight="bold">T</text>
+<circle cx="110.0" cy="156" r="10" fill="#B85C0F"/>
+<text x="110.0" y="160.5" font-size="12" text-anchor="middle" fill="white" font-weight="bold">O</text>
+<text x="84.0" y="194" font-size="13.5" text-anchor="middle" fill="#222" font-weight="bold">A + T + O</text>
+<line x1="46" y1="206" x2="122" y2="206" stroke="#D5D9DF"/>
+<text x="84.0" y="226" font-size="12" text-anchor="middle" fill="#555">Chameleon</text>
+<text x="84.0" y="243" font-size="12" text-anchor="middle" fill="#555">Emu3</text>
+<text x="84.0" y="260" font-size="12" text-anchor="middle" fill="#555">Transfusion</text>
+<line x1="148.0" y1="106" x2="148.0" y2="288" stroke="#D5D9DF" stroke-width="1"/>
+<text x="324.0" y="120" font-size="13" text-anchor="middle" fill="#2F5D8A" font-weight="bold">满足两项</text>
+<rect x="160" y="132" width="104" height="156" rx="6" fill="#FFFFFF" stroke="#B9C0C8" stroke-width="1.4"/>
+<circle cx="186.0" cy="156" r="10" fill="#B85C0F"/>
+<text x="186.0" y="160.5" font-size="12" text-anchor="middle" fill="white" font-weight="bold">A</text>
+<circle cx="212.0" cy="156" r="10" fill="#B85C0F"/>
+<text x="212.0" y="160.5" font-size="12" text-anchor="middle" fill="white" font-weight="bold">T</text>
+<circle cx="238.0" cy="156" r="9.3" fill="white" stroke="#9AA3AD" stroke-width="1.4"/>
+<text x="238.0" y="160.5" font-size="12" text-anchor="middle" fill="#9AA3AD">O</text>
+<text x="212.0" y="194" font-size="13.5" text-anchor="middle" fill="#222" font-weight="bold">A + T</text>
+<line x1="174" y1="206" x2="250" y2="206" stroke="#D5D9DF"/>
+<text x="212.0" y="226" font-size="12" text-anchor="middle" fill="#555">Gemma 4 12B</text>
+<rect x="272" y="132" width="104" height="156" rx="6" fill="#FFFFFF" stroke="#B9C0C8" stroke-width="1.4"/>
+<circle cx="298.0" cy="156" r="10" fill="#B85C0F"/>
+<text x="298.0" y="160.5" font-size="12" text-anchor="middle" fill="white" font-weight="bold">A</text>
+<circle cx="324.0" cy="156" r="9.3" fill="white" stroke="#9AA3AD" stroke-width="1.4"/>
+<text x="324.0" y="160.5" font-size="12" text-anchor="middle" fill="#9AA3AD">T</text>
+<circle cx="350.0" cy="156" r="10" fill="#B85C0F"/>
+<text x="350.0" y="160.5" font-size="12" text-anchor="middle" fill="white" font-weight="bold">O</text>
+<text x="324.0" y="194" font-size="13.5" text-anchor="middle" fill="#222" font-weight="bold">A + O</text>
+<line x1="286" y1="206" x2="362" y2="206" stroke="#D5D9DF"/>
+<text x="324.0" y="226" font-size="12" text-anchor="middle" fill="#555">Show-o</text>
+<text x="324.0" y="243" font-size="12" text-anchor="middle" fill="#555">LMFusion</text>
+<text x="324.0" y="260" font-size="12" text-anchor="middle" fill="#555">PixelUMM</text>
+<rect x="384" y="132" width="104" height="156" rx="6" fill="#FFFFFF" stroke="#B9C0C8" stroke-width="1.4"/>
+<circle cx="410.0" cy="156" r="9.3" fill="white" stroke="#9AA3AD" stroke-width="1.4"/>
+<text x="410.0" y="160.5" font-size="12" text-anchor="middle" fill="#9AA3AD">A</text>
+<circle cx="436.0" cy="156" r="10" fill="#B85C0F"/>
+<text x="436.0" y="160.5" font-size="12" text-anchor="middle" fill="white" font-weight="bold">T</text>
+<circle cx="462.0" cy="156" r="10" fill="#B85C0F"/>
+<text x="462.0" y="160.5" font-size="12" text-anchor="middle" fill="white" font-weight="bold">O</text>
+<text x="436.0" y="194" font-size="13.5" text-anchor="middle" fill="#222" font-weight="bold">T + O</text>
+<line x1="398" y1="206" x2="474" y2="206" stroke="#D5D9DF"/>
+<text x="436.0" y="226" font-size="12" text-anchor="middle" fill="#555">Gemini 1.0</text>
+<text x="436.0" y="243" font-size="12" text-anchor="middle" fill="#555">Unified-IO 2</text>
+<text x="436.0" y="260" font-size="12" text-anchor="middle" fill="#555">JUICE</text>
+<text x="436.0" y="277" font-size="12" text-anchor="middle" fill="#555">LongCat-Next</text>
+<line x1="500.0" y1="106" x2="500.0" y2="288" stroke="#D5D9DF" stroke-width="1"/>
+<text x="676.0" y="120" font-size="13" text-anchor="middle" fill="#2F5D8A" font-weight="bold">满足一项</text>
+<rect x="512" y="132" width="104" height="156" rx="6" fill="#FFFFFF" stroke="#B9C0C8" stroke-width="1.4"/>
+<circle cx="538.0" cy="156" r="10" fill="#B85C0F"/>
+<text x="538.0" y="160.5" font-size="12" text-anchor="middle" fill="white" font-weight="bold">A</text>
+<circle cx="564.0" cy="156" r="9.3" fill="white" stroke="#9AA3AD" stroke-width="1.4"/>
+<text x="564.0" y="160.5" font-size="12" text-anchor="middle" fill="#9AA3AD">T</text>
+<circle cx="590.0" cy="156" r="9.3" fill="white" stroke="#9AA3AD" stroke-width="1.4"/>
+<text x="590.0" y="160.5" font-size="12" text-anchor="middle" fill="#9AA3AD">O</text>
+<text x="564.0" y="194" font-size="13.5" text-anchor="middle" fill="#222" font-weight="bold">仅 A</text>
+<line x1="526" y1="206" x2="602" y2="206" stroke="#D5D9DF"/>
+<text x="564.0" y="226" font-size="12" text-anchor="middle" fill="#555">EVE</text>
+<text x="564.0" y="243" font-size="12" text-anchor="middle" fill="#555">SOLO</text>
+<text x="564.0" y="260" font-size="12" text-anchor="middle" fill="#555">NEO</text>
+<rect x="624" y="132" width="104" height="156" rx="6" fill="#FFFFFF" stroke="#B9C0C8" stroke-width="1.4"/>
+<circle cx="650.0" cy="156" r="9.3" fill="white" stroke="#9AA3AD" stroke-width="1.4"/>
+<text x="650.0" y="160.5" font-size="12" text-anchor="middle" fill="#9AA3AD">A</text>
+<circle cx="676.0" cy="156" r="10" fill="#B85C0F"/>
+<text x="676.0" y="160.5" font-size="12" text-anchor="middle" fill="white" font-weight="bold">T</text>
+<circle cx="702.0" cy="156" r="9.3" fill="white" stroke="#9AA3AD" stroke-width="1.4"/>
+<text x="702.0" y="160.5" font-size="12" text-anchor="middle" fill="#9AA3AD">O</text>
+<text x="676.0" y="194" font-size="13.5" text-anchor="middle" fill="#222" font-weight="bold">仅 T</text>
+<line x1="638" y1="206" x2="714" y2="206" stroke="#D5D9DF"/>
+<text x="676.0" y="226" font-size="12" text-anchor="middle" fill="#555">MiniMax-M4</text>
+<text x="676.0" y="243" font-size="12" text-anchor="middle" fill="#555">Youtu-VL 2.0</text>
+<rect x="736" y="132" width="104" height="156" rx="6" fill="#FFFFFF" stroke="#B9C0C8" stroke-width="1.4"/>
+<circle cx="762.0" cy="156" r="9.3" fill="white" stroke="#9AA3AD" stroke-width="1.4"/>
+<text x="762.0" y="160.5" font-size="12" text-anchor="middle" fill="#9AA3AD">A</text>
+<circle cx="788.0" cy="156" r="9.3" fill="white" stroke="#9AA3AD" stroke-width="1.4"/>
+<text x="788.0" y="160.5" font-size="12" text-anchor="middle" fill="#9AA3AD">T</text>
+<circle cx="814.0" cy="156" r="10" fill="#B85C0F"/>
+<text x="814.0" y="160.5" font-size="12" text-anchor="middle" fill="white" font-weight="bold">O</text>
+<text x="788.0" y="194" font-size="13.5" text-anchor="middle" fill="#222" font-weight="bold">仅 O</text>
+<line x1="750" y1="206" x2="826" y2="206" stroke="#D5D9DF"/>
+<text x="788.0" y="226" font-size="12" text-anchor="middle" fill="#555">Janus-Pro</text>
+<text x="788.0" y="243" font-size="12" text-anchor="middle" fill="#555">BAGEL</text>
+<text x="788.0" y="260" font-size="12" text-anchor="middle" fill="#555">VILA-U</text>
+<line x1="852.0" y1="106" x2="852.0" y2="288" stroke="#D5D9DF" stroke-width="1"/>
+<text x="916.0" y="120" font-size="13" text-anchor="middle" fill="#2F5D8A" font-weight="bold">均不满足</text>
+<rect x="864" y="132" width="104" height="156" rx="6" fill="#FFFFFF" stroke="#888" stroke-width="1.4"/>
+<circle cx="890.0" cy="156" r="9.3" fill="white" stroke="#9AA3AD" stroke-width="1.4"/>
+<text x="890.0" y="160.5" font-size="12" text-anchor="middle" fill="#9AA3AD">A</text>
+<circle cx="916.0" cy="156" r="9.3" fill="white" stroke="#9AA3AD" stroke-width="1.4"/>
+<text x="916.0" y="160.5" font-size="12" text-anchor="middle" fill="#9AA3AD">T</text>
+<circle cx="942.0" cy="156" r="9.3" fill="white" stroke="#9AA3AD" stroke-width="1.4"/>
+<text x="942.0" y="160.5" font-size="12" text-anchor="middle" fill="#9AA3AD">O</text>
+<text x="916.0" y="194" font-size="13.5" text-anchor="middle" fill="#222" font-weight="bold">拼接式</text>
+<line x1="878" y1="206" x2="954" y2="206" stroke="#D5D9DF"/>
+<text x="916.0" y="226" font-size="12" text-anchor="middle" fill="#555">LLaVA</text>
+<text x="916.0" y="243" font-size="12" text-anchor="middle" fill="#555">Qwen-VL</text>
+<text x="32" y="316" font-size="12" fill="#8f9aa6">圆点自左至右为 A、T、O，实心表示满足。</text>
+</svg>

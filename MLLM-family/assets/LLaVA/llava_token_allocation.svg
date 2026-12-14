@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="556" viewBox="0 0 960 556" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<defs>
+  <pattern id="px28" width="4" height="4" patternUnits="userSpaceOnUse">
+    <path d="M4 0 L0 0 0 4" fill="none" stroke="#B8BFC9" stroke-width="0.5"/>
+  </pattern>
+</defs>
+
+<!-- title -->
+<text x="480" y="26" font-size="16" fill="#222" font-weight="bold" text-anchor="middle">1024×1024 单图的 visual token 分配（LLaVA 系列）</text>
+
+<!-- column headers -->
+<text x="36" y="52" font-size="11.5" fill="#888">版本与机制</text>
+<text x="570" y="52" font-size="11.5" fill="#888" text-anchor="middle">输入切分示意</text>
+<text x="924" y="52" font-size="11.5" fill="#888" text-anchor="end">visual token 数</text>
+<line x1="36" y1="62" x2="924" y2="62" stroke="#BBB" stroke-width="1"/>
+
+<!-- row 1: LLaVA-1.5 -->
+<text x="36" y="86" font-size="13.5" fill="#222" font-weight="bold">LLaVA-1.5：固定分辨率</text>
+<text x="36" y="106" font-size="12" fill="#555">整图缩放到 336×336，14×14 patch 得 24×24 网格。</text>
+<text x="36" y="124" font-size="12" fill="#555">token 数与输入分辨率无关（LLaVA 为 224²，256 token）。</text>
+<rect x="538" y="72" width="64" height="64" fill="#EEF2F7" stroke="#222" stroke-width="1.2"/>
+<text x="570" y="108" font-size="11" fill="#222" text-anchor="middle">336²</text>
+<text x="924" y="100" font-size="24" fill="#222" font-weight="bold" text-anchor="end">576</text>
+<text x="924" y="118" font-size="11.5" fill="#555" text-anchor="end">24 × 24</text>
+<line x1="36" y1="146" x2="924" y2="146" stroke="#DDD" stroke-width="1"/>
+
+<!-- row 2: LLaVA-NeXT -->
+<text x="36" y="172" font-size="13.5" fill="#222" font-weight="bold">LLaVA-NeXT：AnyRes tiling</text>
+<text x="36" y="192" font-size="12" fill="#555">候选网格 {2×2, 1×{2,3,4}, {2,3,4}×1}，每个 tile 336² 编码为</text>
+<text x="36" y="210" font-size="12" fill="#555">576 token，另加整图缩放到 336² 的 base。</text>
+<text x="36" y="228" font-size="12" fill="#555">1024² 匹配 2×2 网格，缩放到 672² 后切分，共 5 个 crop。</text>
+<g stroke="#222" stroke-width="1.2" fill="#EEF2F7">
+  <rect x="476" y="156" width="46" height="46"/><rect x="524" y="156" width="46" height="46"/>
+  <rect x="476" y="204" width="46" height="46"/><rect x="524" y="204" width="46" height="46"/>
+</g>
+<text x="593" y="199" font-size="14" fill="#555" text-anchor="middle">+</text>
+<rect x="618" y="178" width="46" height="46" fill="#F6EBD9" stroke="#222" stroke-width="1.2"/>
+<text x="641" y="205" font-size="10.5" fill="#222" text-anchor="middle">base</text>
+<text x="523" y="266" font-size="11" fill="#555" text-anchor="middle">4 tile × 576</text>
+<text x="641" y="266" font-size="11" fill="#555" text-anchor="middle">1 × 576</text>
+<text x="924" y="198" font-size="24" fill="#222" font-weight="bold" text-anchor="end">2,880</text>
+<text x="924" y="218" font-size="11.5" fill="#555" text-anchor="end">5 × 576</text>
+<line x1="36" y1="284" x2="924" y2="284" stroke="#DDD" stroke-width="1"/>
+
+<!-- row 3: LLaVA-OneVision -->
+<text x="36" y="310" font-size="13.5" fill="#222" font-weight="bold">LLaVA-OneVision：按场景分配</text>
+<text x="36" y="330" font-size="12" fill="#555">SigLIP 384² 每个 tile 27×27 = 729 token，AnyRes 网格扩展至 6×6。</text>
+<text x="36" y="348" font-size="12" fill="#555">单图总量超过阈值 τ 时，双线性插值降低每个 tile 的 token 数；</text>
+<text x="36" y="366" font-size="12" fill="#555">τ 取 729×5（Stage-1.5）与 729×10（Stage-2）。</text>
+<text x="36" y="384" font-size="12" fill="#555">多图每图仅取 base（729 token），视频每帧插值至 196 token。</text>
+<g stroke="#222" stroke-width="1" fill="#EEF2F7">
+  <rect x="466" y="300" width="20" height="20"/><rect x="489" y="300" width="20" height="20"/><rect x="512" y="300" width="20" height="20"/>
+  <rect x="466" y="323" width="20" height="20"/><rect x="489" y="323" width="20" height="20"/><rect x="512" y="323" width="20" height="20"/>
+  <rect x="466" y="346" width="20" height="20"/><rect x="489" y="346" width="20" height="20"/><rect x="512" y="346" width="20" height="20"/>
+</g>
+<text x="499" y="382" font-size="11" fill="#555" text-anchor="middle">单图</text>
+<g stroke="#222" stroke-width="1" fill="#F6EBD9">
+  <rect x="553" y="318" width="24" height="24"/><rect x="581" y="318" width="24" height="24"/>
+</g>
+<text x="579" y="382" font-size="11" fill="#555" text-anchor="middle">多图</text>
+<g stroke="#222" stroke-width="1" fill="#E4EEE4">
+  <rect x="644" y="312" width="30" height="30"/>
+  <rect x="637" y="305" width="30" height="30"/>
+  <rect x="630" y="298" width="30" height="30"/>
+  <rect x="623" y="291" width="30" height="30"/>
+</g>
+<text x="648" y="382" font-size="11" fill="#555" text-anchor="middle">视频</text>
+<text x="924" y="322" font-size="15" fill="#222" font-weight="bold" text-anchor="end">随场景与 τ 而定</text>
+<text x="924" y="346" font-size="11.5" fill="#555" text-anchor="end">单图 ≤ τ</text>
+<text x="924" y="364" font-size="11.5" fill="#555" text-anchor="end">多图 729 / 图</text>
+<text x="924" y="382" font-size="11.5" fill="#555" text-anchor="end">视频 196 / 帧</text>
+<line x1="36" y1="406" x2="924" y2="406" stroke="#DDD" stroke-width="1"/>
+
+<!-- row 4: OV-1.5 / OV-2 -->
+<text x="36" y="432" font-size="13.5" fill="#222" font-weight="bold">LLaVA-OneVision-1.5 / -2：native resolution</text>
+<text x="36" y="452" font-size="12" fill="#555">保持原始分辨率，patch 14 + 2×2 merge，</text>
+<text x="36" y="470" font-size="12" fill="#555">每个 token 覆盖 28×28 像素。</text>
+<rect x="530" y="420" width="80" height="80" fill="url(#px28)" stroke="#222" stroke-width="1.2"/>
+<text x="570" y="516" font-size="11" fill="#555" text-anchor="middle">1024²，不缩放不切分</text>
+<text x="924" y="454" font-size="24" fill="#222" font-weight="bold" text-anchor="end">≈ 1,369</text>
+<text x="924" y="474" font-size="11.5" fill="#555" text-anchor="end">1024 / 28 向上取整 = 37，故 37²</text>
+<line x1="36" y1="534" x2="924" y2="534" stroke="#BBB" stroke-width="1"/>
+</svg>

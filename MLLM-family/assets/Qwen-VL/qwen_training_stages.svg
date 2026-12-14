@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1230" height="554" viewBox="0 0 1230 554" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Noto Serif CJK SC, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="30" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Qwen-VL 系列各代的训练阶段与可训练模块</text>
+<text x="134" y="102.0" font-size="13" text-anchor="end" fill="#222" font-weight="bold">Qwen-VL</text>
+<rect x="150" y="60" width="112" height="74" fill="#EEF2F7" stroke="#222" stroke-width="1" rx="6"/>
+<text x="206.0" y="77" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">Pre-training ①</text>
+<text x="206.0" y="93" font-size="11" text-anchor="middle" fill="#444" font-weight="normal">224 px</text>
+<rect x="164.0" y="102" width="40" height="18" fill="#F58518" stroke="none" stroke-width="1" rx="3"/>
+<text x="184.0" y="115" font-size="11" text-anchor="middle" fill="white" font-weight="bold">ViT</text>
+<rect x="208.0" y="102" width="40" height="18" fill="#D5D9DF" stroke="none" stroke-width="1" rx="3"/>
+<text x="228.0" y="115" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">LLM</text>
+<text x="206.0" y="148" font-size="10.5" text-anchor="middle" fill="#555" font-weight="normal">同时训练 adapter</text>
+<line x1="264" y1="97.0" x2="271" y2="97.0" stroke="#222" stroke-width="1.3"/>
+<polygon points="277,97.0 270,93.5 270,100.5" fill="#222"/>
+<rect x="278" y="60" width="112" height="74" fill="#EEF2F7" stroke="#222" stroke-width="1" rx="6"/>
+<text x="334.0" y="77" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">多任务 PT ②</text>
+<text x="334.0" y="93" font-size="11" text-anchor="middle" fill="#444" font-weight="normal">448 px</text>
+<rect x="292.0" y="102" width="40" height="18" fill="#F58518" stroke="none" stroke-width="1" rx="3"/>
+<text x="312.0" y="115" font-size="11" text-anchor="middle" fill="white" font-weight="bold">ViT</text>
+<rect x="336.0" y="102" width="40" height="18" fill="#F58518" stroke="none" stroke-width="1" rx="3"/>
+<text x="356.0" y="115" font-size="11" text-anchor="middle" fill="white" font-weight="bold">LLM</text>
+<line x1="404.0" y1="52" x2="404.0" y2="142" stroke="#999" stroke-width="1" stroke-dasharray="4,3"/>
+<line x1="392" y1="97.0" x2="411" y2="97.0" stroke="#222" stroke-width="1.3"/>
+<polygon points="417,97.0 410,93.5 410,100.5" fill="#222"/>
+<rect x="418" y="60" width="112" height="74" fill="#F6EEDF" stroke="#222" stroke-width="1" rx="6"/>
+<text x="474.0" y="77" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">SFT</text>
+<text x="474.0" y="93" font-size="11" text-anchor="middle" fill="#444" font-weight="normal"></text>
+<rect x="432.0" y="102" width="40" height="18" fill="#D5D9DF" stroke="none" stroke-width="1" rx="3"/>
+<text x="452.0" y="115" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">ViT</text>
+<rect x="476.0" y="102" width="40" height="18" fill="#F58518" stroke="none" stroke-width="1" rx="3"/>
+<text x="496.0" y="115" font-size="11" text-anchor="middle" fill="white" font-weight="bold">LLM</text>
+<text x="474.0" y="148" font-size="10.5" text-anchor="middle" fill="#555" font-weight="normal">→ Qwen-VL-Chat</text>
+<text x="134" y="216.0" font-size="13" text-anchor="end" fill="#222" font-weight="bold">Qwen2-VL</text>
+<rect x="150" y="174" width="112" height="74" fill="#EEF2F7" stroke="#222" stroke-width="1" rx="6"/>
+<text x="206.0" y="191" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">Pre-training ①</text>
+<text x="206.0" y="207" font-size="11" text-anchor="middle" fill="#444" font-weight="normal">~600B tok</text>
+<rect x="164.0" y="216" width="40" height="18" fill="#F58518" stroke="none" stroke-width="1" rx="3"/>
+<text x="184.0" y="229" font-size="11" text-anchor="middle" fill="white" font-weight="bold">ViT</text>
+<rect x="208.0" y="216" width="40" height="18" fill="#D5D9DF" stroke="none" stroke-width="1" rx="3"/>
+<text x="228.0" y="229" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">LLM</text>
+<line x1="264" y1="211.0" x2="271" y2="211.0" stroke="#222" stroke-width="1.3"/>
+<polygon points="277,211.0 270,207.5 270,214.5" fill="#222"/>
+<rect x="278" y="174" width="112" height="74" fill="#EEF2F7" stroke="#222" stroke-width="1" rx="6"/>
+<text x="334.0" y="191" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">Pre-training ②</text>
+<text x="334.0" y="207" font-size="11" text-anchor="middle" fill="#444" font-weight="normal">~800B tok</text>
+<rect x="292.0" y="216" width="40" height="18" fill="#F58518" stroke="none" stroke-width="1" rx="3"/>
+<text x="312.0" y="229" font-size="11" text-anchor="middle" fill="white" font-weight="bold">ViT</text>
+<rect x="336.0" y="216" width="40" height="18" fill="#F58518" stroke="none" stroke-width="1" rx="3"/>
+<text x="356.0" y="229" font-size="11" text-anchor="middle" fill="white" font-weight="bold">LLM</text>
+<line x1="404.0" y1="166" x2="404.0" y2="256" stroke="#999" stroke-width="1" stroke-dasharray="4,3"/>
+<line x1="392" y1="211.0" x2="411" y2="211.0" stroke="#222" stroke-width="1.3"/>
+<polygon points="417,211.0 410,207.5 410,214.5" fill="#222"/>
+<rect x="418" y="174" width="112" height="74" fill="#F6EEDF" stroke="#222" stroke-width="1" rx="6"/>
+<text x="474.0" y="191" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">SFT</text>
+<text x="474.0" y="207" font-size="11" text-anchor="middle" fill="#444" font-weight="normal"></text>
+<rect x="432.0" y="216" width="40" height="18" fill="#D5D9DF" stroke="none" stroke-width="1" rx="3"/>
+<text x="452.0" y="229" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">ViT</text>
+<rect x="476.0" y="216" width="40" height="18" fill="#F58518" stroke="none" stroke-width="1" rx="3"/>
+<text x="496.0" y="229" font-size="11" text-anchor="middle" fill="white" font-weight="bold">LLM</text>
+<text x="134" y="330.0" font-size="13" text-anchor="end" fill="#222" font-weight="bold">Qwen2.5-VL</text>
+<rect x="150" y="288" width="112" height="74" fill="#EEF2F7" stroke="#222" stroke-width="1" rx="6"/>
+<text x="206.0" y="305" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">视觉 PT</text>
+<text x="206.0" y="321" font-size="11" text-anchor="middle" fill="#444" font-weight="normal">8K · 1.5T</text>
+<rect x="164.0" y="330" width="40" height="18" fill="#F58518" stroke="none" stroke-width="1" rx="3"/>
+<text x="184.0" y="343" font-size="11" text-anchor="middle" fill="white" font-weight="bold">ViT</text>
+<rect x="208.0" y="330" width="40" height="18" fill="#D5D9DF" stroke="none" stroke-width="1" rx="3"/>
+<text x="228.0" y="343" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">LLM</text>
+<line x1="264" y1="325.0" x2="271" y2="325.0" stroke="#222" stroke-width="1.3"/>
+<polygon points="277,325.0 270,321.5 270,328.5" fill="#222"/>
+<rect x="278" y="288" width="112" height="74" fill="#EEF2F7" stroke="#222" stroke-width="1" rx="6"/>
+<text x="334.0" y="305" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">多模态 PT</text>
+<text x="334.0" y="321" font-size="11" text-anchor="middle" fill="#444" font-weight="normal">8K · 2T</text>
+<rect x="292.0" y="330" width="40" height="18" fill="#F58518" stroke="none" stroke-width="1" rx="3"/>
+<text x="312.0" y="343" font-size="11" text-anchor="middle" fill="white" font-weight="bold">ViT</text>
+<rect x="336.0" y="330" width="40" height="18" fill="#F58518" stroke="none" stroke-width="1" rx="3"/>
+<text x="356.0" y="343" font-size="11" text-anchor="middle" fill="white" font-weight="bold">LLM</text>
+<line x1="392" y1="325.0" x2="399" y2="325.0" stroke="#222" stroke-width="1.3"/>
+<polygon points="405,325.0 398,321.5 398,328.5" fill="#222"/>
+<rect x="406" y="288" width="112" height="74" fill="#EEF2F7" stroke="#222" stroke-width="1" rx="6"/>
+<text x="462.0" y="305" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">长上下文 PT</text>
+<text x="462.0" y="321" font-size="11" text-anchor="middle" fill="#444" font-weight="normal">32K · 0.6T</text>
+<rect x="420.0" y="330" width="40" height="18" fill="#F58518" stroke="none" stroke-width="1" rx="3"/>
+<text x="440.0" y="343" font-size="11" text-anchor="middle" fill="white" font-weight="bold">ViT</text>
+<rect x="464.0" y="330" width="40" height="18" fill="#F58518" stroke="none" stroke-width="1" rx="3"/>
+<text x="484.0" y="343" font-size="11" text-anchor="middle" fill="white" font-weight="bold">LLM</text>
+<line x1="532.0" y1="280" x2="532.0" y2="370" stroke="#999" stroke-width="1" stroke-dasharray="4,3"/>
+<line x1="520" y1="325.0" x2="539" y2="325.0" stroke="#222" stroke-width="1.3"/>
+<polygon points="545,325.0 538,321.5 538,328.5" fill="#222"/>
+<rect x="546" y="288" width="112" height="74" fill="#F6EEDF" stroke="#222" stroke-width="1" rx="6"/>
+<text x="602.0" y="305" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">SFT</text>
+<text x="602.0" y="321" font-size="11" text-anchor="middle" fill="#444" font-weight="normal"></text>
+<rect x="560.0" y="330" width="40" height="18" fill="#D5D9DF" stroke="none" stroke-width="1" rx="3"/>
+<text x="580.0" y="343" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">ViT</text>
+<rect x="604.0" y="330" width="40" height="18" fill="#F58518" stroke="none" stroke-width="1" rx="3"/>
+<text x="624.0" y="343" font-size="11" text-anchor="middle" fill="white" font-weight="bold">LLM</text>
+<line x1="660" y1="325.0" x2="667" y2="325.0" stroke="#222" stroke-width="1.3"/>
+<polygon points="673,325.0 666,321.5 666,328.5" fill="#222"/>
+<rect x="674" y="288" width="112" height="74" fill="#F6EEDF" stroke="#222" stroke-width="1" rx="6"/>
+<text x="730.0" y="305" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">DPO</text>
+<text x="730.0" y="321" font-size="11" text-anchor="middle" fill="#444" font-weight="normal"></text>
+<rect x="688.0" y="330" width="40" height="18" fill="#D5D9DF" stroke="none" stroke-width="1" rx="3"/>
+<text x="708.0" y="343" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">ViT</text>
+<rect x="732.0" y="330" width="40" height="18" fill="#F58518" stroke="none" stroke-width="1" rx="3"/>
+<text x="752.0" y="343" font-size="11" text-anchor="middle" fill="white" font-weight="bold">LLM</text>
+<text x="134" y="444.0" font-size="13" text-anchor="end" fill="#222" font-weight="bold">Qwen3-VL</text>
+<rect x="150" y="402" width="112" height="74" fill="#EEF2F7" stroke="#222" stroke-width="1" rx="6"/>
+<text x="206.0" y="419" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">ViT 继续训练</text>
+<text x="206.0" y="435" font-size="11" text-anchor="middle" fill="#444" font-weight="normal">SigLIP2 起点</text>
+<rect x="186.0" y="444" width="40" height="18" fill="#F58518" stroke="none" stroke-width="1" rx="3"/>
+<text x="206.0" y="457" font-size="11" text-anchor="middle" fill="white" font-weight="bold">ViT</text>
+<text x="206.0" y="490" font-size="10.5" text-anchor="middle" fill="#555" font-weight="normal">单独进行</text>
+<line x1="264" y1="439.0" x2="271" y2="439.0" stroke="#222" stroke-width="1.3"/>
+<polygon points="277,439.0 270,435.5 270,442.5" fill="#222"/>
+<rect x="278" y="402" width="112" height="74" fill="#EEF2F7" stroke="#222" stroke-width="1" rx="6"/>
+<text x="334.0" y="419" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">S0 对齐</text>
+<text x="334.0" y="435" font-size="11" text-anchor="middle" fill="#444" font-weight="normal">8K · 67B</text>
+<rect x="292.0" y="444" width="40" height="18" fill="#D5D9DF" stroke="none" stroke-width="1" rx="3"/>
+<text x="312.0" y="457" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">ViT</text>
+<rect x="336.0" y="444" width="40" height="18" fill="#D5D9DF" stroke="none" stroke-width="1" rx="3"/>
+<text x="356.0" y="457" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">LLM</text>
+<text x="334.0" y="490" font-size="10.5" text-anchor="middle" fill="#555" font-weight="normal">仅训练 merger</text>
+<line x1="392" y1="439.0" x2="399" y2="439.0" stroke="#222" stroke-width="1.3"/>
+<polygon points="405,439.0 398,435.5 398,442.5" fill="#222"/>
+<rect x="406" y="402" width="112" height="74" fill="#EEF2F7" stroke="#222" stroke-width="1" rx="6"/>
+<text x="462.0" y="419" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">S1 多模态</text>
+<text x="462.0" y="435" font-size="11" text-anchor="middle" fill="#444" font-weight="normal">8K · ~1T</text>
+<rect x="420.0" y="444" width="40" height="18" fill="#F58518" stroke="none" stroke-width="1" rx="3"/>
+<text x="440.0" y="457" font-size="11" text-anchor="middle" fill="white" font-weight="bold">ViT</text>
+<rect x="464.0" y="444" width="40" height="18" fill="#F58518" stroke="none" stroke-width="1" rx="3"/>
+<text x="484.0" y="457" font-size="11" text-anchor="middle" fill="white" font-weight="bold">LLM</text>
+<line x1="520" y1="439.0" x2="527" y2="439.0" stroke="#222" stroke-width="1.3"/>
+<polygon points="533,439.0 526,435.5 526,442.5" fill="#222"/>
+<rect x="534" y="402" width="112" height="74" fill="#EEF2F7" stroke="#222" stroke-width="1" rx="6"/>
+<text x="590.0" y="419" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">S2 长上下文</text>
+<text x="590.0" y="435" font-size="11" text-anchor="middle" fill="#444" font-weight="normal">32K · ~1T</text>
+<rect x="548.0" y="444" width="40" height="18" fill="#F58518" stroke="none" stroke-width="1" rx="3"/>
+<text x="568.0" y="457" font-size="11" text-anchor="middle" fill="white" font-weight="bold">ViT</text>
+<rect x="592.0" y="444" width="40" height="18" fill="#F58518" stroke="none" stroke-width="1" rx="3"/>
+<text x="612.0" y="457" font-size="11" text-anchor="middle" fill="white" font-weight="bold">LLM</text>
+<line x1="648" y1="439.0" x2="655" y2="439.0" stroke="#222" stroke-width="1.3"/>
+<polygon points="661,439.0 654,435.5 654,442.5" fill="#222"/>
+<rect x="662" y="402" width="112" height="74" fill="#EEF2F7" stroke="#222" stroke-width="1" rx="6"/>
+<text x="718.0" y="419" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">S3 超长上下文</text>
+<text x="718.0" y="435" font-size="11" text-anchor="middle" fill="#444" font-weight="normal">256K · 100B</text>
+<rect x="676.0" y="444" width="40" height="18" fill="#F58518" stroke="none" stroke-width="1" rx="3"/>
+<text x="696.0" y="457" font-size="11" text-anchor="middle" fill="white" font-weight="bold">ViT</text>
+<rect x="720.0" y="444" width="40" height="18" fill="#F58518" stroke="none" stroke-width="1" rx="3"/>
+<text x="740.0" y="457" font-size="11" text-anchor="middle" fill="white" font-weight="bold">LLM</text>
+<line x1="788.0" y1="394" x2="788.0" y2="484" stroke="#999" stroke-width="1" stroke-dasharray="4,3"/>
+<line x1="776" y1="439.0" x2="795" y2="439.0" stroke="#222" stroke-width="1.3"/>
+<polygon points="801,439.0 794,435.5 794,442.5" fill="#222"/>
+<rect x="802" y="402" width="112" height="74" fill="#F6EEDF" stroke="#222" stroke-width="1" rx="6"/>
+<text x="858.0" y="419" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">SFT</text>
+<text x="858.0" y="435" font-size="11" text-anchor="middle" fill="#444" font-weight="normal">32K → 256K</text>
+<rect x="816.0" y="444" width="40" height="18" fill="white" stroke="#999" stroke-width="1" rx="3" stroke-dasharray="3,2"/>
+<text x="836.0" y="457" font-size="11" text-anchor="middle" fill="#999" font-weight="normal">ViT</text>
+<rect x="860.0" y="444" width="40" height="18" fill="white" stroke="#999" stroke-width="1" rx="3" stroke-dasharray="3,2"/>
+<text x="880.0" y="457" font-size="11" text-anchor="middle" fill="#999" font-weight="normal">LLM</text>
+<line x1="916" y1="439.0" x2="923" y2="439.0" stroke="#222" stroke-width="1.3"/>
+<polygon points="929,439.0 922,435.5 922,442.5" fill="#222"/>
+<rect x="930" y="402" width="112" height="74" fill="#F6EEDF" stroke="#222" stroke-width="1" rx="6"/>
+<text x="986.0" y="419" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">Distillation</text>
+<text x="986.0" y="435" font-size="11" text-anchor="middle" fill="#444" font-weight="normal">strong-to-weak</text>
+<rect x="966.0" y="444" width="40" height="18" fill="#F58518" stroke="none" stroke-width="1" rx="3"/>
+<text x="986.0" y="457" font-size="11" text-anchor="middle" fill="white" font-weight="bold">LLM</text>
+<text x="986.0" y="490" font-size="10.5" text-anchor="middle" fill="#555" font-weight="normal">纯文本数据</text>
+<line x1="1044" y1="439.0" x2="1051" y2="439.0" stroke="#222" stroke-width="1.3"/>
+<polygon points="1057,439.0 1050,435.5 1050,442.5" fill="#222"/>
+<rect x="1058" y="402" width="112" height="74" fill="#F6EEDF" stroke="#222" stroke-width="1" rx="6"/>
+<text x="1114.0" y="419" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">RL</text>
+<text x="1114.0" y="435" font-size="11" text-anchor="middle" fill="#444" font-weight="normal">Reasoning · General</text>
+<rect x="1072.0" y="444" width="40" height="18" fill="white" stroke="#999" stroke-width="1" rx="3" stroke-dasharray="3,2"/>
+<text x="1092.0" y="457" font-size="11" text-anchor="middle" fill="#999" font-weight="normal">ViT</text>
+<rect x="1116.0" y="444" width="40" height="18" fill="white" stroke="#999" stroke-width="1" rx="3" stroke-dasharray="3,2"/>
+<text x="1136.0" y="457" font-size="11" text-anchor="middle" fill="#999" font-weight="normal">LLM</text>
+<rect x="150" y="520" width="14" height="14" fill="#EEF2F7" stroke="#222" stroke-width="1" rx="2"/>
+<text x="170" y="532" font-size="12" text-anchor="start" fill="#222" font-weight="normal">pre-training（PT）</text>
+<rect x="300" y="520" width="14" height="14" fill="#F6EEDF" stroke="#222" stroke-width="1" rx="2"/>
+<text x="320" y="532" font-size="12" text-anchor="start" fill="#222" font-weight="normal">post-training</text>
+<rect x="430" y="520" width="22" height="14" fill="#F58518" stroke="none" stroke-width="1" rx="3"/>
+<text x="458" y="532" font-size="12" text-anchor="start" fill="#222" font-weight="normal">训练</text>
+<rect x="510" y="520" width="22" height="14" fill="#D5D9DF" stroke="none" stroke-width="1" rx="3"/>
+<text x="538" y="532" font-size="12" text-anchor="start" fill="#222" font-weight="normal">冻结</text>
+<rect x="590" y="520" width="22" height="14" fill="white" stroke="#999" stroke-width="1" rx="3" stroke-dasharray="3,2"/>
+<text x="618" y="532" font-size="12" text-anchor="start" fill="#222" font-weight="normal">论文未说明</text>
+<text x="720" y="532" font-size="12" text-anchor="start" fill="#555" font-weight="normal">方框内第二行为序列长度 · 训练 token 数</text>
+</svg>

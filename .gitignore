@@ -1,0 +1,12 @@
+/website/
+/backup/
+**/00-overview.md
+.DS_Store
+.obsidian/
+.trash/
+__pycache__/
+*.pyc
+/node_modules/
+/private/
+
+**/_deprecated/
