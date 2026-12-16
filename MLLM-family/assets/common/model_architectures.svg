@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1206" height="768" viewBox="0 0 1206 768" font-family="Arial, PingFang SC, sans-serif">
+<title>Model Architectures</title>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="16" y="14" width="1174" height="44" rx="7" fill="#192f49" stroke="none"/>
+<text x="32" y="42" text-anchor="start" font-size="17" font-weight="600" fill="white">模型</text>
+<text x="283" y="42" text-anchor="middle" font-size="17" font-weight="600" fill="white">视觉输入</text>
+<text x="509" y="42" text-anchor="middle" font-size="17" font-weight="600" fill="white">视觉编码器</text>
+<text x="768" y="42" text-anchor="middle" font-size="17" font-weight="600" fill="white">跨模态连接器</text>
+<text x="1048" y="42" text-anchor="middle" font-size="17" font-weight="600" fill="white">语言模型</text>
+<rect x="16" y="58" width="1174" height="116" rx="0" fill="#f2f6fa" stroke="none"/>
+<rect x="29" y="68" width="4" height="96" rx="2" fill="#2459ac" stroke="none"/>
+<text x="43" y="93" text-anchor="start" font-size="17" font-weight="700" fill="#2459ac">LLaVA-1.5</text>
+<rect x="192" y="66" width="182" height="42" rx="7" fill="#fff" stroke="#d8e2ed"/>
+<text x="283" y="93" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">固定 336 × 336</text>
+<rect x="401" y="66" width="216" height="42" rx="7" fill="#e9f1ff" stroke="#d8e2ed"/>
+<text x="509" y="93" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">CLIP ViT-L/14</text>
+<path d="M381 87 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="644" y="66" width="248" height="42" rx="7" fill="#e1f4ee" stroke="#d8e2ed"/>
+<text x="768" y="93" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">两层 MLP</text>
+<path d="M624 87 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="924" y="66" width="248" height="42" rx="7" fill="#f1eafb" stroke="#d8e2ed"/>
+<text x="1048" y="93" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">Vicuna</text>
+<path d="M904 87 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<text x="43" y="151" text-anchor="start" font-size="15" font-weight="700" fill="#2459ac">LLaVA-OneVision-2</text>
+<rect x="192" y="124" width="182" height="42" rx="7" fill="#fff" stroke="#d8e2ed"/>
+<text x="283" y="151" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">原生分辨率 / 视频</text>
+<rect x="401" y="124" width="216" height="42" rx="7" fill="#e9f1ff" stroke="#d8e2ed"/>
+<text x="509" y="151" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">OneVision-Encoder</text>
+<path d="M381 145 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="644" y="124" width="248" height="42" rx="7" fill="#e1f4ee" stroke="#d8e2ed"/>
+<text x="768" y="151" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">2×2 合并 + MLP</text>
+<path d="M624 145 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="924" y="124" width="248" height="42" rx="7" fill="#f1eafb" stroke="#d8e2ed"/>
+<text x="1048" y="151" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">Qwen3-8B</text>
+<path d="M904 145 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="29" y="184" width="4" height="96" rx="2" fill="#087565" stroke="none"/>
+<rect x="16" y="174" width="1174" height="1" rx="0" fill="#cedae5" stroke="none"/>
+<text x="43" y="209" text-anchor="start" font-size="17" font-weight="700" fill="#087565">Qwen2.5-VL</text>
+<rect x="192" y="182" width="182" height="42" rx="7" fill="#fff" stroke="#d8e2ed"/>
+<text x="283" y="209" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">动态分辨率</text>
+<rect x="401" y="182" width="216" height="42" rx="7" fill="#e9f1ff" stroke="#d8e2ed"/>
+<text x="509" y="209" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">自研 ViT</text>
+<path d="M381 203 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="644" y="182" width="248" height="42" rx="7" fill="#e1f4ee" stroke="#d8e2ed"/>
+<text x="768" y="209" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">2×2 合并 + MLP</text>
+<path d="M624 203 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="924" y="182" width="248" height="42" rx="7" fill="#f1eafb" stroke="#d8e2ed"/>
+<text x="1048" y="209" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">Qwen2.5</text>
+<path d="M904 203 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<text x="43" y="267" text-anchor="start" font-size="17" font-weight="700" fill="#087565">Qwen3-VL</text>
+<rect x="192" y="240" width="182" height="42" rx="7" fill="#fff" stroke="#d8e2ed"/>
+<text x="283" y="267" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">动态分辨率</text>
+<rect x="401" y="240" width="216" height="42" rx="7" fill="#e9f1ff" stroke="#d8e2ed"/>
+<text x="509" y="267" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">Qwen3-ViT</text>
+<path d="M381 261 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="644" y="240" width="248" height="42" rx="7" fill="#e1f4ee" stroke="#d8e2ed"/>
+<text x="768" y="267" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">2×2 合并 + MLP / DeepStack</text>
+<path d="M624 261 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="924" y="240" width="248" height="42" rx="7" fill="#f1eafb" stroke="#d8e2ed"/>
+<text x="1048" y="267" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">Qwen3 / Qwen3 MoE</text>
+<path d="M904 261 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="16" y="290" width="1174" height="116" rx="0" fill="#f2f6fa" stroke="none"/>
+<rect x="29" y="300" width="4" height="96" rx="2" fill="#7142a0" stroke="none"/>
+<rect x="16" y="290" width="1174" height="1" rx="0" fill="#cedae5" stroke="none"/>
+<text x="43" y="325" text-anchor="start" font-size="17" font-weight="700" fill="#7142a0">InternVL 2.5</text>
+<rect x="192" y="298" width="182" height="42" rx="7" fill="#fff" stroke="#d8e2ed"/>
+<text x="283" y="325" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">动态切块</text>
+<rect x="401" y="298" width="216" height="42" rx="7" fill="#e9f1ff" stroke="#d8e2ed"/>
+<text x="509" y="325" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">InternViT</text>
+<path d="M381 319 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="644" y="298" width="248" height="42" rx="7" fill="#e1f4ee" stroke="#d8e2ed"/>
+<text x="768" y="325" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">Pixel Unshuffle + MLP</text>
+<path d="M624 319 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="924" y="298" width="248" height="42" rx="7" fill="#f1eafb" stroke="#d8e2ed"/>
+<text x="1048" y="325" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">InternLM2.5 / Qwen2.5</text>
+<path d="M904 319 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<text x="43" y="383" text-anchor="start" font-size="17" font-weight="700" fill="#7142a0">InternVL 3.5</text>
+<rect x="192" y="356" width="182" height="42" rx="7" fill="#fff" stroke="#d8e2ed"/>
+<text x="283" y="383" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">动态切块</text>
+<rect x="401" y="356" width="216" height="42" rx="7" fill="#e9f1ff" stroke="#d8e2ed"/>
+<text x="509" y="383" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">InternViT</text>
+<path d="M381 377 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="644" y="356" width="248" height="42" rx="7" fill="#e1f4ee" stroke="#d8e2ed"/>
+<text x="768" y="383" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">Pixel Unshuffle + MLP</text>
+<path d="M624 377 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="924" y="356" width="248" height="42" rx="7" fill="#f1eafb" stroke="#d8e2ed"/>
+<text x="1048" y="383" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">Qwen3 / GPT-OSS</text>
+<path d="M904 377 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="29" y="416" width="4" height="96" rx="2" fill="#b34439" stroke="none"/>
+<rect x="16" y="406" width="1174" height="1" rx="0" fill="#cedae5" stroke="none"/>
+<text x="43" y="441" text-anchor="start" font-size="17" font-weight="700" fill="#b34439">MiniCPM-V 2.6</text>
+<rect x="192" y="414" width="182" height="42" rx="7" fill="#fff" stroke="#d8e2ed"/>
+<text x="283" y="441" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">高分辨率切片</text>
+<rect x="401" y="414" width="216" height="42" rx="7" fill="#e9f1ff" stroke="#d8e2ed"/>
+<text x="509" y="441" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">SigLIP-400M/14</text>
+<path d="M381 435 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="644" y="414" width="248" height="42" rx="7" fill="#e1f4ee" stroke="#d8e2ed"/>
+<text x="768" y="441" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">Resampler · 64 查询</text>
+<path d="M624 435 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="924" y="414" width="248" height="42" rx="7" fill="#f1eafb" stroke="#d8e2ed"/>
+<text x="1048" y="441" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">Qwen2-7B</text>
+<path d="M904 435 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<text x="43" y="499" text-anchor="start" font-size="17" font-weight="700" fill="#b34439">MiniCPM-V 4.5</text>
+<rect x="192" y="472" width="182" height="42" rx="7" fill="#fff" stroke="#d8e2ed"/>
+<text x="283" y="499" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">高分辨率切片</text>
+<rect x="401" y="472" width="216" height="42" rx="7" fill="#e9f1ff" stroke="#d8e2ed"/>
+<text x="509" y="499" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">SigLIP2-400M</text>
+<path d="M381 493 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="644" y="472" width="248" height="42" rx="7" fill="#e1f4ee" stroke="#d8e2ed"/>
+<text x="768" y="499" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">3D-Resampler</text>
+<path d="M624 493 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="924" y="472" width="248" height="42" rx="7" fill="#f1eafb" stroke="#d8e2ed"/>
+<text x="1048" y="499" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">Qwen3-8B</text>
+<path d="M904 493 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="16" y="522" width="1174" height="116" rx="0" fill="#f2f6fa" stroke="none"/>
+<rect x="29" y="532" width="4" height="96" rx="2" fill="#975110" stroke="none"/>
+<rect x="16" y="522" width="1174" height="1" rx="0" fill="#cedae5" stroke="none"/>
+<text x="43" y="557" text-anchor="start" font-size="17" font-weight="700" fill="#975110">Molmo</text>
+<rect x="192" y="530" width="182" height="42" rx="7" fill="#fff" stroke="#d8e2ed"/>
+<text x="283" y="557" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">多视图重叠裁剪</text>
+<rect x="401" y="530" width="216" height="42" rx="7" fill="#e9f1ff" stroke="#d8e2ed"/>
+<text x="509" y="557" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">CLIP ViT-L/14</text>
+<path d="M381 551 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="644" y="530" width="248" height="42" rx="7" fill="#e1f4ee" stroke="#d8e2ed"/>
+<text x="768" y="557" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">2×2 注意力池化 + MLP</text>
+<path d="M624 551 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="924" y="530" width="248" height="42" rx="7" fill="#f1eafb" stroke="#d8e2ed"/>
+<text x="1048" y="557" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">OLMoE / OLMo / Qwen2</text>
+<path d="M904 551 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<text x="43" y="615" text-anchor="start" font-size="17" font-weight="700" fill="#975110">Molmo 3</text>
+<rect x="192" y="588" width="182" height="42" rx="7" fill="#fff" stroke="#d8e2ed"/>
+<text x="283" y="615" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">图像 / 视频 / 可选深度</text>
+<rect x="401" y="588" width="216" height="42" rx="7" fill="#e9f1ff" stroke="#d8e2ed"/>
+<text x="509" y="615" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">SigLIP2-SO400M</text>
+<path d="M381 609 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="644" y="588" width="248" height="42" rx="7" fill="#e1f4ee" stroke="#d8e2ed"/>
+<text x="768" y="615" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">注意力池化 + SwiGLU</text>
+<path d="M624 609 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="924" y="588" width="248" height="42" rx="7" fill="#f1eafb" stroke="#d8e2ed"/>
+<text x="1048" y="615" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">Qwen3-4B / 8B</text>
+<path d="M904 609 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="29" y="648" width="4" height="96" rx="2" fill="#086988" stroke="none"/>
+<rect x="16" y="638" width="1174" height="1" rx="0" fill="#cedae5" stroke="none"/>
+<text x="43" y="673" text-anchor="start" font-size="17" font-weight="700" fill="#086988">PaliGemma 2</text>
+<rect x="192" y="646" width="182" height="42" rx="7" fill="#fff" stroke="#d8e2ed"/>
+<text x="283" y="673" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">224 / 448 / 896 px</text>
+<rect x="401" y="646" width="216" height="42" rx="7" fill="#e9f1ff" stroke="#d8e2ed"/>
+<text x="509" y="673" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">SigLIP-So400m/14</text>
+<path d="M381 667 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="644" y="646" width="248" height="42" rx="7" fill="#e1f4ee" stroke="#d8e2ed"/>
+<text x="768" y="673" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">线性投影</text>
+<path d="M624 667 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="924" y="646" width="248" height="42" rx="7" fill="#f1eafb" stroke="#d8e2ed"/>
+<text x="1048" y="673" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">Gemma 2</text>
+<path d="M904 667 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<text x="43" y="731" text-anchor="start" font-size="17" font-weight="700" fill="#086988">Gemma 4 31B</text>
+<rect x="192" y="704" width="182" height="42" rx="7" fill="#fff" stroke="#d8e2ed"/>
+<text x="283" y="731" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">等比缩放</text>
+<rect x="401" y="704" width="216" height="42" rx="7" fill="#e9f1ff" stroke="#d8e2ed"/>
+<text x="509" y="731" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">ViT/16 · 550M</text>
+<path d="M381 725 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="644" y="704" width="248" height="42" rx="7" fill="#e1f4ee" stroke="#d8e2ed"/>
+<text x="768" y="731" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">3×3 池化 + 线性投影</text>
+<path d="M624 725 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="924" y="704" width="248" height="42" rx="7" fill="#f1eafb" stroke="#d8e2ed"/>
+<text x="1048" y="731" text-anchor="middle" font-size="17" font-weight="400" fill="#192f49">Gemma 4 31B</text>
+<path d="M904 725 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+</svg>

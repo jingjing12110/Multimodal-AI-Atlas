@@ -40,7 +40,7 @@
 <text x="523" y="266" font-size="11" fill="#555" text-anchor="middle">4 tile × 576</text>
 <text x="641" y="266" font-size="11" fill="#555" text-anchor="middle">1 × 576</text>
 <text x="924" y="198" font-size="24" fill="#222" font-weight="bold" text-anchor="end">2,880</text>
-<text x="924" y="218" font-size="11.5" fill="#555" text-anchor="end">5 × 576</text>
+<text x="924" y="218" font-size="11.5" fill="#555" text-anchor="end">5 × 576（去填充前）</text>
 <line x1="36" y1="284" x2="924" y2="284" stroke="#DDD" stroke-width="1"/>
 
 <!-- row 3: LLaVA-OneVision -->
@@ -48,7 +48,7 @@
 <text x="36" y="330" font-size="12" fill="#555">SigLIP 384² 每个 tile 27×27 = 729 token，AnyRes 网格扩展至 6×6。</text>
 <text x="36" y="348" font-size="12" fill="#555">单图总量超过阈值 τ 时，双线性插值降低每个 tile 的 token 数；</text>
 <text x="36" y="366" font-size="12" fill="#555">τ 取 729×5（Stage-1.5）与 729×10（Stage-2）。</text>
-<text x="36" y="384" font-size="12" fill="#555">多图每图仅取 base（729 token），视频每帧插值至 196 token。</text>
+<text x="36" y="384" font-size="12" fill="#555">多图去填充后每图至多 729 个 token，视频每帧 196 个。</text>
 <g stroke="#222" stroke-width="1" fill="#EEF2F7">
   <rect x="466" y="300" width="20" height="20"/><rect x="489" y="300" width="20" height="20"/><rect x="512" y="300" width="20" height="20"/>
   <rect x="466" y="323" width="20" height="20"/><rect x="489" y="323" width="20" height="20"/><rect x="512" y="323" width="20" height="20"/>
@@ -68,7 +68,7 @@
 <text x="648" y="382" font-size="11" fill="#555" text-anchor="middle">视频</text>
 <text x="924" y="322" font-size="15" fill="#222" font-weight="bold" text-anchor="end">随场景与 τ 而定</text>
 <text x="924" y="346" font-size="11.5" fill="#555" text-anchor="end">单图 ≤ τ</text>
-<text x="924" y="364" font-size="11.5" fill="#555" text-anchor="end">多图 729 / 图</text>
+<text x="924" y="364" font-size="11.5" fill="#555" text-anchor="end">多图 ≤ 729 / 图</text>
 <text x="924" y="382" font-size="11.5" fill="#555" text-anchor="end">视频 196 / 帧</text>
 <line x1="36" y1="406" x2="924" y2="406" stroke="#DDD" stroke-width="1"/>
 
@@ -77,8 +77,8 @@
 <text x="36" y="452" font-size="12" fill="#555">保持原始分辨率，patch 14 + 2×2 merge，</text>
 <text x="36" y="470" font-size="12" fill="#555">每个 token 覆盖 28×28 像素。</text>
 <rect x="530" y="420" width="80" height="80" fill="url(#px28)" stroke="#222" stroke-width="1.2"/>
-<text x="570" y="516" font-size="11" fill="#555" text-anchor="middle">1024²，不缩放不切分</text>
+<text x="570" y="516" font-size="11" fill="#555" text-anchor="middle">1024²，按边长向上对齐估算</text>
 <text x="924" y="454" font-size="24" fill="#222" font-weight="bold" text-anchor="end">≈ 1,369</text>
-<text x="924" y="474" font-size="11.5" fill="#555" text-anchor="end">1024 / 28 向上取整 = 37，故 37²</text>
+<text x="924" y="474" font-size="11.5" fill="#555" text-anchor="end">假设对齐到 1036²，网格为 37²</text>
 <line x1="36" y1="534" x2="924" y2="534" stroke="#BBB" stroke-width="1"/>
 </svg>

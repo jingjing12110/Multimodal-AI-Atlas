@@ -8,11 +8,11 @@
     </marker>
   </defs>
   <rect x="0" y="0" width="1180" height="330" fill="#ffffff"/>
-  <text x="590.0" y="24" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="600">外接扩散：主干只出条件，条件经接口映射后由独立扩散模型逐图并行去噪</text>
+  <text x="590.0" y="24" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="600">外接扩散　主干提供生成条件，独立扩散模型读取条件并迭代更新目标图像的含噪表示</text>
   <text x="20" y="52" font-size="10.5" fill="#8a9099" font-weight="600">① 参考图与文本进主干</text>
-  <text x="300" y="52" font-size="10.5" fill="#8a9099" font-weight="600">② 主干只出文本 token</text>
-  <text x="556" y="52" font-size="10.5" fill="#8a9099" font-weight="600">③ 状态经三种接口取条件</text>
-  <text x="800" y="52" font-size="10.5" fill="#8a9099" font-weight="600">④ 外接扩散逐图并行去噪</text>
+  <text x="300" y="52" font-size="10.5" fill="#8a9099" font-weight="600">② 文本输出与生成条件</text>
+  <text x="556" y="52" font-size="10.5" fill="#8a9099" font-weight="600">③ 三种条件提取方式</text>
+  <text x="800" y="52" font-size="10.5" fill="#8a9099" font-weight="600">④ 独立扩散模型去噪</text>
   <rect x="24" y="80" width="140" height="22" rx="3" fill="#eef2f6" stroke="#8f9aa6" stroke-width="1"/>
   <text x="94" y="95" font-size="8.2" fill="#2b333b" text-anchor="middle" font-weight="400">文本指令 c</text>
   <rect x="24" y="112" width="54" height="54" rx="0" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
@@ -25,10 +25,10 @@
   <line x1="78" y1="139" x2="190" y2="139" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
   <rect x="192" y="74" width="92" height="104" rx="3" fill="#f4f7f4" stroke="#54a24b" stroke-width="1"/>
   <text x="238" y="92" font-size="8.8" fill="#2b333b" text-anchor="middle" font-weight="600">主干 F_θ</text>
-  <text x="238" y="108" font-size="7.4" fill="#2b333b" text-anchor="middle" font-weight="400">理解走全部参数</text>
-  <text x="238" y="120" font-size="7.4" fill="#2b333b" text-anchor="middle" font-weight="400">生成时只出状态</text>
-  <text x="238" y="132" font-size="7.4" fill="#2b333b" text-anchor="middle" font-weight="400">生成的图像段</text>
-  <text x="238" y="144" font-size="7.4" fill="#2b333b" text-anchor="middle" font-weight="400">不入词表与序列</text>
+  <text x="238" y="108" font-size="7.4" fill="#2b333b" text-anchor="middle" font-weight="400">理解时预测文本</text>
+  <text x="238" y="120" font-size="7.4" fill="#2b333b" text-anchor="middle" font-weight="400">生成时提供条件</text>
+  <text x="238" y="132" font-size="7.4" fill="#2b333b" text-anchor="middle" font-weight="400">目标图像的去噪</text>
+  <text x="238" y="144" font-size="7.4" fill="#2b333b" text-anchor="middle" font-weight="400">由外部模型完成</text>
   <line x1="286" y1="126" x2="308" y2="126" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
   <text x="322" y="100" font-size="8.2" fill="#3d5568" text-anchor="end" font-weight="600">生成</text>
   <rect x="330" y="84" width="24" height="24" rx="3" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
@@ -40,7 +40,7 @@
   <rect x="408" y="84" width="24" height="24" rx="3" fill="#eef2f6" stroke="#8f9aa6" stroke-width="1"/>
   <text x="420.0" y="100" font-size="6.0" fill="#2b333b" text-anchor="middle" font-weight="400">&lt;IMG&gt;</text>
   <rect x="434" y="84" width="36" height="24" rx="3" fill="#ffffff" stroke="#b06a3b" stroke-width="1" stroke-dasharray="4 3"/>
-  <text x="452.0" y="100" font-size="6.6" fill="#2b333b" text-anchor="middle" font-weight="400">无图</text>
+  <text x="452.0" y="100" font-size="6.6" fill="#2b333b" text-anchor="middle" font-weight="400">触发</text>
   <text x="322" y="138" font-size="8.2" fill="#3d5568" text-anchor="end" font-weight="600">理解</text>
   <rect x="330" y="122" width="24" height="24" rx="3" fill="#eef2f6" stroke="#8f9aa6" stroke-width="1"/>
   <text x="342.0" y="138" font-size="6.0" fill="#2b333b" text-anchor="middle" font-weight="400">&lt;boi&gt;</text>
@@ -58,9 +58,9 @@
   <text x="498.0" y="138" font-size="7.8" fill="#2b333b" text-anchor="middle" font-weight="400">是</text>
   <rect x="512" y="122" width="24" height="24" rx="3" fill="#ffffff" stroke="#4c78a8" stroke-width="1" stroke-dasharray="4 3"/>
   <text x="524.0" y="138" font-size="7.8" fill="#2b333b" text-anchor="middle" font-weight="400">?</text>
-  <text x="330" y="158" font-size="7.6" fill="#3d5568" text-anchor="start" font-weight="400">生成行止于触发 token，图像内容不进词表</text>
-  <text x="330" y="168" font-size="7.6" fill="#3d5568" text-anchor="start" font-weight="400">理解行读图像 token，预测文本</text>
-  <line x1="686" y1="126" x2="716" y2="126" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
+  <text x="330" y="158" font-size="7.6" fill="#3d5568" text-anchor="start" font-weight="400">图示由特殊 token 触发图像生成</text>
+  <text x="330" y="168" font-size="7.6" fill="#3d5568" text-anchor="start" font-weight="400">理解时读取图像并预测文本</text>
+  <line x1="539" y1="126" x2="552" y2="126" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
   <text x="556" y="88" font-size="7.4" fill="#3d5568" text-anchor="start" font-weight="400">可学 query</text>
   <rect x="650" y="80" width="8" height="16" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
   <rect x="651.5" y="85.5" width="0.9" height="5.0" fill="#b06a3b" rx="0.3"/>
@@ -94,7 +94,7 @@
   <rect x="714.5" y="85.5" width="0.9" height="5.0" fill="#b06a3b" rx="0.3"/>
   <rect x="716.2" y="83.5" width="0.9" height="9.0" fill="#b06a3b" rx="0.3"/>
   <rect x="717.8" y="85.0" width="0.9" height="6.0" fill="#b06a3b" rx="0.3"/>
-  <text x="556" y="100" font-size="7.2" fill="#3d5568" text-anchor="start" font-weight="400">64 至 256</text>
+  <text x="556" y="100" font-size="7.2" fill="#3d5568" text-anchor="start" font-weight="400">数量可设</text>
   <text x="556" y="124" font-size="7.4" fill="#3d5568" text-anchor="start" font-weight="400">信号 token</text>
   <rect x="650" y="112" width="10" height="16" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
   <rect x="651.5" y="117.5" width="1.5" height="5.0" fill="#b06a3b" rx="0.3"/>
@@ -120,8 +120,8 @@
   <rect x="722.5" y="117.5" width="1.5" height="5.0" fill="#b06a3b" rx="0.3"/>
   <rect x="724.8" y="115.5" width="1.5" height="9.0" fill="#b06a3b" rx="0.3"/>
   <rect x="727.2" y="117.0" width="1.5" height="6.0" fill="#b06a3b" rx="0.3"/>
-  <text x="556" y="136" font-size="7.2" fill="#3d5568" text-anchor="start" font-weight="400">5、9、25</text>
-  <text x="556" y="160" font-size="7.4" fill="#3d5568" text-anchor="start" font-weight="400">隐状态直传</text>
+  <text x="556" y="136" font-size="7.2" fill="#3d5568" text-anchor="start" font-weight="400">按模态设定</text>
+  <text x="556" y="160" font-size="7.4" fill="#3d5568" text-anchor="start" font-weight="400">文本隐状态</text>
   <rect x="650" y="152" width="8" height="16" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
   <rect x="651.5" y="157.5" width="0.9" height="5.0" fill="#b06a3b" rx="0.3"/>
   <rect x="653.2" y="155.5" width="0.9" height="9.0" fill="#b06a3b" rx="0.3"/>
@@ -147,19 +147,18 @@
   <rect x="700.2" y="155.5" width="0.9" height="9.0" fill="#b06a3b" rx="0.3"/>
   <rect x="701.8" y="157.0" width="0.9" height="6.0" fill="#b06a3b" rx="0.3"/>
   <text x="556" y="172" font-size="7.2" fill="#3d5568" text-anchor="start" font-weight="400">随文本长度</text>
-  <line x1="736" y1="88" x2="748" y2="122" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
-  <line x1="736" y1="120" x2="748" y2="122" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
-  <line x1="736" y1="160" x2="748" y2="122" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
+  <path d="M 724 88 H 738 V 160 H 708 M 733 120 H 738" fill="none" stroke="#5a6570" stroke-width="1.1"/>
+  <line x1="738" y1="120" x2="748" y2="120" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
   <rect x="750" y="113" width="24" height="18" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
   <text x="762" y="126" font-size="8.4" fill="#2b333b" text-anchor="middle" font-weight="600">z</text>
   <line x1="776" y1="122" x2="796" y2="122" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
   <rect x="798" y="82" width="104" height="80" rx="3" fill="#fdf6ef" stroke="#b06a3b" stroke-width="1"/>
   <text x="850" y="100" font-size="8.4" fill="#2b333b" text-anchor="middle" font-weight="600">外接扩散 p_φ</text>
-  <text x="850" y="116" font-size="7.2" fill="#2b333b" text-anchor="middle" font-weight="400">SD v1.5、Sana</text>
-  <text x="850" y="128" font-size="7.2" fill="#2b333b" text-anchor="middle" font-weight="400">或自建 transformer</text>
-  <text x="850" y="144" font-size="7.2" fill="#2b333b" text-anchor="middle" font-weight="400">条件只经 z 进入</text>
-  <text x="850" y="156" font-size="7.2" fill="#2b333b" text-anchor="middle" font-weight="400">单图去噪 T 步</text>
-  <line x1="904" y1="122" x2="922" y2="122" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
+  <text x="850" y="116" font-size="7.2" fill="#2b333b" text-anchor="middle" font-weight="400">如 Stable Diffusion</text>
+  <text x="850" y="128" font-size="7.2" fill="#2b333b" text-anchor="middle" font-weight="400">或独立的 DiT</text>
+  <text x="850" y="144" font-size="7.2" fill="#2b333b" text-anchor="middle" font-weight="400">读取条件 z</text>
+  <text x="850" y="156" font-size="7.2" fill="#2b333b" text-anchor="middle" font-weight="400">迭代更新含噪表示</text>
+  <line x1="905" y1="122" x2="918" y2="122" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
   <text x="930" y="92" font-size="7.4" fill="#3d5568" text-anchor="start" font-weight="400">噪声</text>
   <text x="930" y="118" font-size="7.4" fill="#3d5568" text-anchor="start" font-weight="400">…</text>
   <text x="930" y="144" font-size="7.4" fill="#3d5568" text-anchor="start" font-weight="400">干净</text>
@@ -195,34 +194,34 @@
   <line x1="1131.3333333333333" y1="94" x2="1131.3333333333333" y2="150" stroke="#a9c1de" stroke-width="0.8"/>
   <line x1="1094" y1="131.33333333333334" x2="1150" y2="131.33333333333334" stroke="#a9c1de" stroke-width="0.8"/>
   <text x="1120" y="162" font-size="7.6" fill="#3d5568" text-anchor="end" font-weight="400">像素图像</text>
-  <path d="M 1122 94 L 1122 66 L 238 66 L 238 72" fill="none" stroke="#b06a3b" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#ab)"/>
-  <text x="1122" y="44" font-size="7.4" fill="#7a5a3b" text-anchor="end" font-weight="400">DreamLLM 回填作后续上下文</text>
-  <path d="M 850 162 L 850 182 L 762 182 L 762 133" fill="none" stroke="#b06a3b" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#ab)"/>
-  <text x="880" y="178" font-size="7.4" fill="#7a5a3b" text-anchor="middle" font-weight="400">得分蒸馏时梯度穿解码器回传</text>
-  <path d="M 24 139 L 12 139 L 12 200 L 850 200 L 850 164" fill="none" stroke="#b06a3b" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#ab)"/>
-  <text x="430" y="196" font-size="7.4" fill="#7a5a3b" text-anchor="middle" font-weight="400">OmniGen2：参考图经 VAE 另行注入解码器，不经主干</text>
-  <text x="20" y="214" font-size="7.6" fill="#3d5568" text-anchor="start" font-weight="400">理解位置的损失仍落在主干上</text>
-  <text x="300" y="214" font-size="7.6" fill="#3d5568" text-anchor="start" font-weight="400">条件长度由接口取形定</text>
-  <text x="556" y="214" font-size="7.6" fill="#3d5568" text-anchor="start" font-weight="400">与图像单元数无关</text>
-  <text x="800" y="214" font-size="7.6" fill="#3d5568" text-anchor="start" font-weight="400">去噪步数与图像面积无关</text>
-  <text x="300" y="228" font-size="7.6" fill="#7a5a3b" text-anchor="start" font-weight="400">接口形态定条件长度：64 至 256 或随文本</text>
-  <text x="556" y="228" font-size="7.6" fill="#7a5a3b" text-anchor="start" font-weight="400">蒸馏、回归两种止于接口，得分蒸馏穿解码器</text>
-  <text x="800" y="228" font-size="7.6" fill="#7a5a3b" text-anchor="start" font-weight="400">冻结档位定可训参数：50M 至 4B</text>
+  <path d="M 1122 94 L 1122 62 L 238 62 L 238 72" fill="none" stroke="#b06a3b" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#ab)"/>
+  <text x="1122" y="44" font-size="7.4" fill="#7a5a3b" text-anchor="end" font-weight="400">生成图像可回填为后续上下文</text>
+  <path d="M 815 162 L 815 182 L 762 182 L 762 133" fill="none" stroke="#b06a3b" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#ab)"/>
+  <text x="854" y="178" font-size="7.4" fill="#7a5a3b" text-anchor="middle" font-weight="400">去噪损失的梯度回传</text>
+  <path d="M 24 139 L 12 139 L 12 200 L 894 200 L 894 165" fill="none" stroke="#b06a3b" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#ab)"/>
+  <text x="430" y="193" font-size="7.4" fill="#7a5a3b" text-anchor="middle" font-weight="400">OmniGen2 的参考图进入主干，同时经 VAE 向扩散模型提供细节</text>
+  <text x="20" y="214" font-size="7.6" fill="#3d5568" text-anchor="start" font-weight="400">目标图像的含噪表示由扩散模型读取</text>
+  <text x="300" y="214" font-size="7.6" fill="#3d5568" text-anchor="start" font-weight="400">条件长度取决于接口设计</text>
+  <text x="556" y="214" font-size="7.6" fill="#3d5568" text-anchor="start" font-weight="400">训练阶段</text>
+  <text x="800" y="214" font-size="7.6" fill="#3d5568" text-anchor="start" font-weight="400">采样步数可调</text>
+  <text x="300" y="228" font-size="7.6" fill="#7a5a3b" text-anchor="start" font-weight="400">主干隐状态经映射得到生成条件 z</text>
+  <text x="556" y="228" font-size="7.6" fill="#7a5a3b" text-anchor="start" font-weight="400">训练可采用条件对齐或去噪监督</text>
+  <text x="800" y="228" font-size="7.6" fill="#7a5a3b" text-anchor="start" font-weight="400">主干与扩散模型可分别冻结或训练</text>
   <line x1="20" y1="240" x2="1160" y2="240" stroke="#e1e5ea" stroke-width="1"/>
-  <text x="20" y="280" font-size="8.2" fill="#3d5568" text-anchor="start" font-weight="400">代理量三取</text>
+  <text x="20" y="280" font-size="8.2" fill="#3d5568" text-anchor="start" font-weight="400">生成监督示例</text>
   <rect x="120" y="256" width="300" height="66" rx="3" fill="#ffffff" stroke="#8f9aa6" stroke-width="1" stroke-dasharray="4 3"/>
-  <text x="132" y="274" font-size="8.4" fill="#2b333b" text-anchor="start" font-weight="600">蒸馏到条件编码器</text>
-  <text x="132" y="288" font-size="7.4" fill="#3d5568" text-anchor="start" font-weight="400">对齐冻结文本编码器</text>
-  <text x="132" y="299" font-size="7.4" fill="#3d5568" text-anchor="start" font-weight="400">训练不跑解码器</text>
-  <text x="132" y="310" font-size="7.4" fill="#3d5568" text-anchor="start" font-weight="400">GILL</text>
+  <text x="132" y="274" font-size="8.4" fill="#2b333b" text-anchor="start" font-weight="600">文本条件对齐</text>
+  <text x="132" y="288" font-size="7.4" fill="#3d5568" text-anchor="start" font-weight="400">对齐扩散模型的文本编码器输出</text>
+  <text x="132" y="299" font-size="7.4" fill="#3d5568" text-anchor="start" font-weight="400">对齐阶段无须运行去噪网络</text>
+  <text x="132" y="310" font-size="7.4" fill="#3d5568" text-anchor="start" font-weight="400">GILL、NExT-GPT（解码侧对齐）</text>
   <rect x="450" y="256" width="300" height="66" rx="3" fill="#ffffff" stroke="#8f9aa6" stroke-width="1" stroke-dasharray="4 3"/>
-  <text x="462" y="274" font-size="8.4" fill="#2b333b" text-anchor="start" font-weight="600">回归外部特征</text>
-  <text x="462" y="288" font-size="7.4" fill="#3d5568" text-anchor="start" font-weight="400">对齐冻结视觉编码器</text>
-  <text x="462" y="299" font-size="7.4" fill="#3d5568" text-anchor="start" font-weight="400">ViT 作桥，可分开训练</text>
-  <text x="462" y="310" font-size="7.4" fill="#3d5568" text-anchor="start" font-weight="400">SEED-X、NExT-GPT</text>
+  <text x="462" y="274" font-size="8.4" fill="#2b333b" text-anchor="start" font-weight="600">视觉特征回归</text>
+  <text x="462" y="288" font-size="7.4" fill="#3d5568" text-anchor="start" font-weight="400">以目标图像的视觉特征为监督</text>
+  <text x="462" y="299" font-size="7.4" fill="#3d5568" text-anchor="start" font-weight="400">预测结果用作生成条件</text>
+  <text x="462" y="310" font-size="7.4" fill="#3d5568" text-anchor="start" font-weight="400">SEED-X</text>
   <rect x="780" y="256" width="300" height="66" rx="3" fill="#ffffff" stroke="#8f9aa6" stroke-width="1" stroke-dasharray="4 3"/>
-  <text x="792" y="274" font-size="8.4" fill="#2b333b" text-anchor="start" font-weight="600">在冻结解码器上作得分蒸馏</text>
-  <text x="792" y="288" font-size="7.4" fill="#3d5568" text-anchor="start" font-weight="400">以解码器噪声预测为目标</text>
-  <text x="792" y="299" font-size="7.4" fill="#3d5568" text-anchor="start" font-weight="400">梯度穿解码器回传</text>
+  <text x="792" y="274" font-size="8.4" fill="#2b333b" text-anchor="start" font-weight="600">扩散去噪监督</text>
+  <text x="792" y="288" font-size="7.4" fill="#3d5568" text-anchor="start" font-weight="400">以噪声预测误差训练条件映射</text>
+  <text x="792" y="299" font-size="7.4" fill="#3d5568" text-anchor="start" font-weight="400">梯度经冻结的扩散模型回传</text>
   <text x="792" y="310" font-size="7.4" fill="#3d5568" text-anchor="start" font-weight="400">DreamLLM</text>
 </svg>

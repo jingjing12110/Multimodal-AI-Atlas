@@ -11,29 +11,55 @@ aliases:
 family: Gemma / PaliGemma
 org: Google DeepMind
 years: 2024–2026
-status: draft
-updated: 2026-12-13
 latest: Gemma 4
-encoder: SigLIP-So400m/14（PaliGemma 1/2 可训练、Gemma 3 冻结）；MobileNet-V5（Gemma 3n）；ViT patch 16，150M/550M（Gemma 4）；Gemma 4 12B 无 encoder
-connector: 线性投影（PaliGemma 1/2、Gemma 3）；RMSNorm → 线性 → RMSNorm（Gemma 3n）；3×3 池化（Gemma 4）；单层 matmul + 2D 坐标编码 + LN（Gemma 4 12B）
-posenc: 1D RoPE（PaliGemma 1/2）；5:1 局部/全局，base 1M/10k（Gemma 3）；pp-RoPE p=0.25 + 局部 RoPE，ViT axial 2D-RoPE（Gemma 4）
-backbone: Gemma 2 2B/9B/27B（PaliGemma 2）；Gemma 3 1B/4B/12B/27B；MatFormer E2B/E4B（Gemma 3n）；Gemma 4 E2B/E4B/12B/26B-A4B/31B
+encoder:
+  - SigLIP-So400m/14
+  - MobileNet-V5
+  - ViT/16
+  - Encoder-free（Gemma 4 12B）
+connector:
+  - Linear Projection
+  - RMSNorm + Linear + RMSNorm
+  - Patch Projection + 2D Position Embedding + LayerNorm
+backbone:
+  - Gemma
+  - Gemma 2
+  - Gemma 3
+  - Gemma 3n
+  - Gemma 4
+fusion: Token Concatenation
+posenc:
+  - 1D RoPE
+  - Axial 2D-RoPE
+  - pp-RoPE
+resolution:
+  - Fixed resolution
+  - Pan & Scan
+  - Dynamic resolution
 tokens_1024: 1089
-fusion: late adapter 前缀拼接；Gemma 4 12B encoder-free
-posttrain: 任务迁移（PaliGemma 1/2）；IT 蒸馏 + RL（BOND/WARM/WARP）；Gemma 4 加 thinking 模式，QAT 扩至视觉与音频 encoder
-note: 表格中 ==高亮== 表示相对上一版新增或变化。
+posttrain:
+  - Task Transfer
+  - Distillation
+  - RL
+  - QAT
+status: draft
+updated: 2026-12-15
+note: 高亮表示该版本重点引入或改进的内容，— 表示未重点涉及或缺少明确依据。
+
 ---
 # Gemma / PaliGemma 系列技术演进
 
+[[#1 模型架构|模型架构]] · [[#2 训练范式|训练范式]] · [[#3 数据工程|数据工程]] · [[#4 核心能力|核心能力]] · [[#参考文献|文献]]
+
 > [!summary] TL;DR
-> PaliGemma 以 **SigLIP-So400m + 线性投影 + prefix-LM** 接入视觉，视觉 encoder 与 LLM 端到端联合训练。此后的演进主线有二，一是**视觉 encoder 逐步弱化**，二是**视觉 token 预算由固定转为可调**。encoder 由可训练（PaliGemma 1/2）转为冻结（Gemma 3/4），仅 Gemma 4 12B 以 35M 的单层 matmul 替代 encoder，实现 encoder-free；token 预算由固定 256 个 soft token（896² 输入经 4×4 平均池化）转为受 $N_{\max}$ 约束的保长宽比连续缩放（48 px/token，$N_{\max}\le 1{,}120$）。两条主线在 Gemma 4 12B 汇合。
+> PaliGemma 采用 **SigLIP + 线性投影 + Gemma** 的架构，通过**多任务联合预训练与下游任务微调**支持图像描述、目标检测和实例分割。此后演进的主线是**如何在保留图像细节的同时降低多模态推理开销**。Gemma 3 通过平均池化将每个视图的 4,096 个特征压缩为 256 个视觉 token，按需切片以保留局部细节。Gemma 3n 引入轻量视觉编码器和嵌套子模型，适配不同端侧设备。Gemma 4 允许按任务调整视觉 token 预算，其中 12B 直接将图像块和音频片段投影到语言模型的嵌入空间。训练也从单任务迁移扩展到指令蒸馏与强化学习。
 
 ```mermaid
 timeline
     title Gemma / PaliGemma 版本线
-    2024-05 : PaliGemma : SigLIP-So400m + Gemma 2B : 线性投影，encoder 可训练
+    2024-05 : PaliGemma : SigLIP-So400m + Gemma 2B : 线性投影，视觉编码器可训练
     2024-12 : PaliGemma 2 : Gemma 2 2B / 9B / 27B : 224 / 448 / 896 三档
-    2025-03 : Gemma 3 : 256 soft token : 5:1 局部/全局 : encoder 冻结
+    2025-03 : Gemma 3 : 256 soft token : 局部与全局交替 : 冻结视觉编码器
     2025-06 : Gemma 3n : MatFormer E2B / E4B : MobileNet-V5 : PLE
     2026-03 : Gemma 4 : 受 Nmax 约束的连续缩放 : pp-RoPE : V=K
     2026-06 : Gemma 4 12B : encoder-free
@@ -41,211 +67,220 @@ timeline
 
 ## 1 模型架构
 
-Gemma 1/2 为纯文本模型，视觉线自 PaliGemma 起分叉。跨代改动集中于 encoder 训练状态、connector 压缩率与位置编码。
+> [!abstract] 模型架构的主线
+> **跨模态连接器**：PaliGemma 联合训练视觉编码器与语言模型，Gemma 3 冻结视觉编码器，Gemma 4 12B 直接投影原始图像块。
+> **视觉 token 分配**：随输入分辨率增加 → 每个视图固定 256 个 → 按预算和长宽比分配。
+> **长上下文与端侧部署**：局部注意力限制缓存长度，跨层共享减少重复缓存，嵌套子模型适配不同设备。
 
-| Model       | Vision Encoder                                            | Connector                          | LLM decoder                                   | 位置编码                  |
-| ----------- | --------------------------------------------------------- | ---------------------------------- | --------------------------------------------- | --------------------- |
-| PaliGemma   | SigLIP-So400m/14，224 / 448 / 896，可训练                     | 线性投影，零初始化                          | Gemma 2B（第一代）                                 | 1D RoPE，prefix 双向     |
-| PaliGemma 2 | 同上                                                        | 同上                                 | ==Gemma 2 2B / 9B / 27B（对外称 3B / 10B / 28B）== | 1D RoPE，prefix 双向     |
-| Gemma 3     | SigLIP-So400m/14，417M（§2.1 称 400M），896²，冻结，4×4 平均池化 → 256          | 线性投影                               | Gemma 3 4B / 12B / 27B（1B 无视觉）                | ==5:1 local/global==  |
-| Gemma 3n    | ==MobileNet-V5，256² / 512² / 768² 三档，每档 256 token==                  | ==RMSNorm → 线性 → RMSNorm，视觉与音频共用同一结构== | ==MatFormer 嵌套 E2B / E4B，PLE==                |                       |
-| Gemma 4     | ==ViT patch 16：150M（E2B/E4B）、550M（26B-A4B/31B）==，可变长宽比，冻结 | ==3×3 池化，48 px/token==             | E2B / E4B / 12B / 26B-A4B / 31B               | ==pp-RoPE + 局部 RoPE== |
-| Gemma 4 12B | ==无 encoder：48×48×3 patch==                               | ==单层 matmul 35M + 2D 坐标位置编码 + LN（视觉）；音频 640→d 直投== | 12B dense                                     | ==pp-RoPE + 局部 RoPE；patch 2D 坐标编码== |
+| 模型          | 视觉编码器                         | 连接器与特征压缩                      | 语言模型                                   |
+| ----------- | ----------------------------- | ----------------------------- | -------------------------------------- |
+| PaliGemma   | SigLIP-So400m/14              | 零初始化的线性投影                     | Gemma 2B                               |
+| PaliGemma 2 | SigLIP-So400m/14              | 线性投影                          | ==Gemma 2 2B｜9B｜27B==（总参数量 3B｜10B｜28B） |
+| Gemma 3     | ==冻结 SigLIP-So400m/14==（417M） | ==4×4 平均池化== + 线性投影           | 4B｜12B｜27B（1B 仅支持文本）                   |
+| Gemma 3n    | ==MobileNet-V5==（300M）        | RMSNorm → 线性投影 → RMSNorm      | ==MatFormer 嵌套 E2B｜E4B==               |
+| Gemma 4     | 冻结 ViT/16（端侧 150M，其余 550M）    | ==3×3 池化== + 线性投影             | E2B｜E4B｜26B-A4B｜31B                    |
+| Gemma 4 12B | ==无独立视觉编码器==                  | 线性投影（35M）+ 二维坐标编码 + LayerNorm | 12B 稠密模型                               |
 
+### 1.1 跨模态连接器
 
-### 1.1 视觉接入：encoder 训练状态与 encoder-free
-
-> **Motivation（基线：LLaVA 式 late adapter）**
-> 视觉特征经投影后作为前缀拼入 LLM 输入序列。设计自由度有二：encoder 是否随 LLM 更新，以及 encoder 是否必需。
-
-| 接入机制 | 代表 | encoder 状态 | 可训练部分 |
-| --- | --- | --- | --- |
-| prefix-LM 前缀拼接 | PaliGemma 1/2 | 可训练，学习率慢速线性 warm-up | encoder + 投影 + LLM |
-| 前缀拼接，encoder 冻结 | Gemma 3、Gemma 4 | 冻结 | 语言模型 |
-| encoder-free 投影 | Gemma 4 12B | 无 | 投影 + LLM |
+视觉输入最终都要映射到语言模型的词嵌入空间。各版本的区别在于，投影层接收的是编码器提取的特征，还是原始像素。
 
 <p align="center">
-  <img src="assets/Gemma/vision_paths.svg" alt="vision paths" width="900">
+  <img src="assets/Gemma/vision_paths.svg" alt="Gemma 3、Gemma 4 与 Gemma 4 12B 的视觉接入路径" width="900">
 </p>
 
 **PaliGemma 1/2：prefix-LM。** 图像与提示构成双向注意力的 prefix，回答部分施加因果掩码。设 prefix 长度为 $P$，注意力掩码为
-$$M_{ij}=\begin{cases}1,& j\le P\ \text{或}\ j\le i\\ 0,&\text{otherwise}\end{cases}$$
-Stage 1 不冻结 SigLIP，为避免未对齐 LLM 回传的梯度破坏视觉表征，encoder 学习率采用慢速线性 warm-up。LLM 保持可训练，连接器取线性层而非 MLP。
+$$
+M_{ij}=\begin{cases}1,& j\le P\ \text{或}\ j\le i\\ 0,&\text{otherwise}\end{cases}
+$$
+Stage 1 不冻结 SigLIP，为避免未对齐 LLM 回传的梯度破坏视觉表征，编码器学习率采用慢速线性 warm-up。LLM 保持可训练，连接器取线性层而非 MLP。
 
-**Gemma 3n：共用模态嵌入器。** 视觉与音频共用 `Gemma3nMultimodalEmbedder`：编码器输出经 RMSNorm，由无偏置线性层投至 LLM 隐层宽度，再过一层无缩放 RMSNorm。视觉 MobileNet-V5 不做池化，输出 reshape 为 256 个 soft token，入嵌入器前乘 $\sqrt{d}$；音频由 12 层 Conformer 输出 188 个 soft token，走 token id 路径。
+**冻结视觉编码器。** Gemma 3 冻结 SigLIP 后，可以在训练前计算图像特征。Gemma 4 的 E2B、E4B、26B-A4B 和 31B 也冻结视觉编码器，先在空间上合并相邻特征，再将它们投影到语言模型的嵌入空间。
 
-**Gemma 3 → Gemma 4：冻结 encoder。** encoder 不参与梯度更新。Gemma 3 预计算图像嵌入，视觉部分不计入 LLM 的训练计算量。Gemma 4 的 encoder 输出经 3×3 池化，每个 soft token 覆盖 $m=kp=3\times16=48$ 像素。ViT 规格如下。
+**视觉与音频的投影。** Gemma 3n 用 MobileNet-V5 提取图像特征，用 Conformer 提取音频特征。两种模态采用相同的投影结构，先用 RMSNorm 归一化，再通过无偏置线性层对齐语言模型的隐藏维度，最后再做一次归一化。
 
-| 规模 | $d_{\text{model}}$ | $d_{\text{MLP}}$ | heads | layers | 用于 |
-| --- | --- | --- | --- | --- | --- |
-| 550M | 1,152 | 4,304 | 16 | 27 | 26B-A4B、31B |
-| 150M | 768 | 3,072 | 12 | 16 | E2B、E4B |
-
-**Gemma 4 12B：encoder-free。** 图像切分为 48×48×3 patch，经单层 matmul 投影后叠加 2D 坐标位置编码并归一化：
-$$\mathbf{E}=\mathrm{LN}\big(\mathbf{X}\mathbf{W}_{p}+\mathbf{P}_{\text{2D}}\big),\qquad \mathbf{X}\in\mathbb{R}^{N\times6912},\ \mathbf{W}_{p}\in\mathbb{R}^{6912\times d},\ |\text{proj}|=35\text{M}.$$
+**直接投影图像块。** Gemma 4 12B 将每个 48×48 的 RGB 图像块展平为向量，经过线性投影后加上二维坐标编码，再做层归一化。
+$$
+\mathbf{E}=\mathrm{LN}\big(\mathbf{X}\mathbf{W}_{p}+\mathbf{P}_{\text{2D}}\big),\qquad \mathbf{X}\in\mathbb{R}^{N\times6912},\ \mathbf{W}_{p}\in\mathbb{R}^{6912\times d},\ |\text{proj}|=35\text{M}.
+$$
 其中 $6912=48\times48\times3$，$N$ 为 patch 数，$d$ 为 LLM 隐层宽度。
 
-音频同样移除 encoder，16 kHz 波形按 40 ms 分块（640 维）直接投影，不叠加位置编码。
+音频同样移除编码器，16 kHz 波形按 40 ms 分块（640 维）直接投影，不叠加位置编码。
 
-### 1.2 视觉 token 与分辨率分配
+### 1.2 视觉 token 的分配
 
-> **Motivation（基线：固定方形缩放）**
-> 固定方形缩放改变长宽比，token 数与图像内容无关，文档、图表与小字号文本细节随之损失。
+> [!question] 同样输入一张 896×896 的图像，为什么视觉 token 数会相差 16 倍？
+> PaliGemma 和 Gemma 3 都用 14×14 的图像块，得到 64×64 个特征。PaliGemma 将全部 4,096 个特征交给语言模型。Gemma 3 每 4×4 个特征取一次平均，只保留 16×16 个视觉 token。
 
-| Model | 分辨率策略 | token 几何 | 1024² 实算 |
+#### 1.2.1 固定分辨率与动态切片
+
+| 模型 | 分辨率策略 | 视觉 token 的计算方式 | 1024×1024 图像示例 |
 | --- | --- | --- | --- |
 | PaliGemma 1/2 | 固定方形 224 / 448 / 896 | patch 14，无压缩：256 / 1,024 / 4,096 | 缩放至 896²，4,096 |
-| Gemma 3 | 896² 固定，推理时 Pan & Scan | patch 14 得 64×64 网格，4×4 平均池化 → 256 / crop | 256（单 crop）；非方图经 P&S 追加 crop 后为 $256\,n_{\text{crop}}$ |
-| Gemma 3n | 256² / 512² / 768² 三档 | MobileNet-V5，每档 256 token | |
-| Gemma 4 | 受 $N_{\max}$ 约束的保长宽比连续缩放 | 16² patch，3×3 pooling，48 px/token | 33×33 = 1,089 |
+| Gemma 3 | 896²，推理时可启用 Pan & Scan | 64×64 个特征经 ==4×4 平均池化==，每个视图 256 个 | 256（仅全图） |
+| Gemma 3n | 256² / 512² / 768² 三档 | MobileNet-V5，每档 256 token | 256 |
+| Gemma 4 | 受 $N_{\max}$ 约束的保长宽比==连续缩放== | 16² patch，3×3 池化，48×48 像素/token | 33×33 = 1,089（上限 1,120） |
 
-**Gemma 3：Pan & Scan。** 推理期以自适应窗口算法将图像切分为覆盖全图、等尺寸、互不重叠的 crop，各自缩放至 896² 输出 256 token，总量 $N_{\text{vis}}=256\,n_{\text{crop}}$。P&S 仅在推理期执行，可关闭。
+**全图与局部视图。** Gemma 3 在推理时可开启 Pan & Scan。模型保留全图，并将长宽比较大的图像切成等大的局部视图。每个视图都缩放到 896×896。若额外切出 $n$ 个局部视图，总量为 $256(1+n)$。例如，保留全图再加入两个局部视图，共需 768 个视觉 token。
+
+#### 1.2.2 可调的视觉 token 预算
 
 **Gemma 4：连续缩放。** 设 $p=16$、$k=3$、$m=kp=48$。给定上限 $N_{\max}$，取标量缩放因子并向下取整到 $m$ 的整数倍：
-$$f=\sqrt{\frac{N_{\max}\,m^{2}}{HW}},\qquad N_{\text{vis}}=\left\lfloor \frac{fH}{m}\right\rfloor\left\lfloor \frac{fW}{m}\right\rfloor\le N_{\max},\qquad N_{\max}\in\{70,140,280,560,1{,}120\}.$$
-1024² 且 $N_{\max}=1{,}120$ 时 $f=1.569$，$\lfloor 1606/48\rfloor=33$，$N_{\text{vis}}=1{,}089$。同一权重可在五档预算间切换。ViT 采用 axial 2D-RoPE、2D 绝对位置编码与非因果注意力。
+$$
+f=\sqrt{\frac{N_{\max}\,m^{2}}{HW}},\qquad N_{\text{vis}}=\left\lfloor \frac{fH}{m}\right\rfloor\left\lfloor \frac{fW}{m}\right\rfloor\le N_{\max},\qquad N_{\max}\in\{70,140,280,560,1{,}120\}.
+$$
+以 1024×1024 图像为例，取 $N_{\max}=1{,}120$，缩放系数约为 1.569。每边可排下 33 个完整的 48×48 区域，实际输入为 $33^2=1{,}089$ 个视觉 token。预算是上限，取整后可能有余量。Gemma 4 的同一组权重支持五档预算。
 
-### 1.3 注意力结构与长上下文
+**相同的空间粒度。** Gemma 4 的 ViT 使用轴向二维 RoPE、二维绝对位置编码和双向注意力，再将相邻 3×3 个特征合并。12B 直接投影 48×48 的像素块。两条路径每个 token 对应的网格大小相同，区别在于投影前是否经过视觉编码器。
 
-> **Motivation（基线：全局注意力）**
-> 全局注意力下 KV cache 随序列长度线性增长，长上下文推理受 KV 内存约束。
+### 1.3 位置编码与长上下文
 
-| Model | 位置编码 | 注意力结构 | 上下文 | KV 措施 |
+图像、视频帧和文本共用上下文。全局注意力需要缓存此前所有位置的键和值（KV）。局部注意力只保留最近一个窗口，因而可以控制长序列的缓存开销。
+
+| 模型 | 位置编码 | 注意力结构 | 上下文 | KV 缓存策略 |
 | --- | --- | --- | --- | --- |
-| PaliGemma 1/2 | 1D RoPE | 全局注意力，prefix 双向 | | |
-| Gemma 3 | 全局 base 1M，局部 10k，rescale ×8 | 5:1 local/global，窗口 1,024 | 32K → 128K（1B 为 32K） | 局部层仅缓存窗口内 KV |
-| Gemma 4 | 全局 pp-RoPE（$p=0.25$）+ 局部 RoPE | 5:1，E2B 为 4:1 | 128K；256K 仅 12B / 26B-A4B / 31B | ==全局层 $\mathbf V=\mathbf K$（E2B/E4B 除外）==；KV 共享 20/35、18/42（E2B/E4B）；全局 KV cache −37.5% |
+| PaliGemma 1/2 | 1D RoPE | 全局注意力，prefix 双向 | — | — |
+| Gemma 3 | 全局 base 1M，局部 10k，rescale ×8 | 局部与全局层之比为 5∶1，窗口 1,024 | 32K → 128K（1B 为 32K） | 局部层仅缓存窗口内 KV |
+| Gemma 4 | 全局 pp-RoPE（$p=0.25$）+ 局部 RoPE | 5:1，E2B 为 4:1 | 128K；256K 仅 12B / 26B-A4B / 31B | ==全局层复用键投影==，E2B、E4B 采用跨层共享 |
 
 <p align="center">
-  <img src="assets/Gemma/gemma3_kv_layout.svg" alt="gemma3 kv layout" width="920">
+  <img src="assets/Gemma/gemma3_kv_layout.svg" alt="Gemma 3 每组五个局部层和一个全局层的 KV 缓存范围" width="920">
 </p>
 
 **Gemma 3：局部/全局交替。** 每 6 层为 5 层滑窗注意力加 1 层全局注意力，首层为局部层。全局层 RoPE base 由 10k 提至 1M，预训练末期以 ×8 rescaling 将 32K 扩展至 128K。设上下文长度 $L$、窗口 $w$，每 6 层的 KV 缓存量由 $6L$ 降为
-$$5\min(L,w)+L,\qquad w=1{,}024 .$$
-**Gemma 4：pp-RoPE 与 $\mathbf V=\mathbf K$。** 全局层仅对比例 $p=0.25$ 的维度施加旋转，其余维度不含位置信息；全局与局部层的 RoPE base 分别为 1M 与 10k。26B-A4B 与 31B 在全局层以 key 投影兼作 value，E2B/E4B 不采此法，改用比例 20/35 与 18/42 的 KV 跨层共享。报告称这些措施使全局 KV cache 降低 37.5%。
+$$
+5\min(L,w)+L,\qquad w=1{,}024 .
+$$
+
+**部分旋转与缓存复用。** Gemma 4 的全局层采用 pp-RoPE，只旋转四分之一的维度。26B-A4B 和 31B 在全局层复用键投影作为值投影（$\mathbf V=\mathbf K$）。E2B 和 E4B 则让上层直接读取中间层的 KV 缓存。
 
 ### 1.4 端侧部署与推理加速
 
-> **Motivation（端侧约束）**
-> 端侧推理受常驻内存、存储带宽与解码延迟约束。参数布局、嵌入表位置、草稿解码与权重量化均纳入架构设计。
+端侧推理既要为权重和 KV 缓存留出内存，也要控制生成每个 token 的延迟。Gemma 3n 允许同一组权重适配不同设备，Gemma 4 进一步用草稿模型加快解码。
 
-| 机制 | 模型 | 结构 | 作用 |
+| 机制 | 代表模型 | 实现方式 | 作用 |
 | --- | --- | --- | --- |
-| MatFormer | Gemma 3n | 单次训练嵌套 E2B ⊂ E4B，Mix-n-Match 按层选择 FFN 宽度并跳层 | 按设备预算抽取子模型 |
-| PLE | Gemma 3n、Gemma 4 E2B/E4B | 每层嵌入表移出加速器，于 CPU 加载与计算 | PLE 置于 CPU 后，E2B 在加速器上的实际参数量约 1.91B |
-| 条件参数加载 | Gemma 3n | 视觉与音频参数可不载入，运行时按设备资源动态加载 | 按任务模态裁掉未用参数 |
-| KV cache sharing | Gemma 3n、Gemma 4 | 中间层的局部与全局 KV 直接供上层复用 | 中间层不单独缓存 KV |
-| MTP drafter | Gemma 4 | 4 层（3 局部 + 1 全局），宽度 256（E2B/E4B）、1,024（26B-A4B/31B）；以主模型末层激活与 token 嵌入为输入，经 cross-attention 读取主模型 KV | 投机解码；免去 MTP prefill，草稿长度不受限 |
+| MatFormer | Gemma 3n | ==将 E2B 嵌套在 E4B 中联合训练==，按层选择前馈网络宽度或跳过部分层 | 按设备资源选取子模型 |
+| 逐层嵌入（PLE） | Gemma 3n、Gemma 4 E2B/E4B | 在 CPU 上加载和计算逐层嵌入 | 减少加速器常驻权重 |
+| 按需加载 | Gemma 3n | 仅加载任务需要的模态编码器 | 减少空闲模块的内存占用 |
+| 跨层共享 KV | Gemma 3n、Gemma 4 E2B/E4B | 上层复用中间层的局部或全局 KV | 避免重复缓存 |
+| 多 token 预测（MTP） | Gemma 4 | ==草稿模型读取主模型的 KV==，提前预测多个 token，由主模型一次验证 | 减少逐步解码的轮数 |
 
-MTP drafter 在 E2B/E4B 以 top-k 聚类替代全词表输出，末层投影由 $d\times262\text{k}$ 降为 $d\times4{,}096$。
+**量化感知训练（QAT）。** Gemma 3 用未量化模型的输出分布监督低精度语言模型。Gemma 4 的 E2B 和 E4B 将量化扩展到视觉与音频编码器。视觉编码器的权重和激活都用 8 位，音频编码器则按层选择 2、4 或 8 位权重。
 
-**量化感知训练按模块拆分如下。**
-
-| 模块 | 模型 | 权重与激活 |
-| --- | --- | --- |
-| LLM | Gemma 3 | per-channel int4 / per-block int4（$b=32$）/ SFP8；以未量化 checkpoint 的概率为目标微调约 5,000 步 |
-| LLM | Gemma 4 | 端侧 int2/int4 混合权重 + int8 激活；大模型 Q4_0 块量化 |
-| 视觉 encoder | Gemma 4 E2B/E4B | W8A8 |
-| 音频 encoder | Gemma 4 E2B/E4B | 激活 8 bit，权重按层簇取 2/4/8 bit |
-
-Gemma 3 的 QAT 只作用于 LLM，Gemma 4 将其扩至视觉与音频 encoder。
-
-**Gemma 4 参数分布。** 型号名取 embedder 与 LLM（einsum）参数之和，不含 drafter 与 encoder（以下单位为十亿）：E2B 为 $0.40+1.87\approx2.3$，E4B 为 $0.67+3.94\approx4.6$，12B 为 $1.00+10.89=11.89$，26B-A4B 为 $0.74+24.50=25.24$，31B 为 $1.41+29.29=30.70$。报告将 E2B/E4B 的有效参数记作 2.3B 与 4.5B，对应含逐层嵌入与 drafter 的 5B 与 8B 总参数；26B-A4B 的激活参数在表中记 2.8B，正文作 3.8B。
-
-| Model | Embedder | LLM (einsum) | Drafter |
-| --- | --- | --- | --- |
-| E2B | 400M + 2,340M（PLE） | 1,870M | 76M |
-| E4B | 670M + 2,820M（PLE） | 3,940M | 77M |
-| 12B | 1,000M | 10,890M | 400M |
-| 26B-A4B | 740M | 24,500M（2,800M active） | 430M |
-| 31B | 1,410M | 29,290M | 500M |
-
-**模态 encoder 规格。**
-
-| Encoder | 模型 | 规模 | 结构与输出粒度 |
-| --- | --- | --- | --- |
-| SigLIP-So400m/14 | Gemma 3 | 417M | 896² 输入，256 token / crop |
-| MobileNet-V5 | Gemma 3n | 300M（架构名 `mobilenetv5_300m_enc` 含参数规模） | 256² / 512² / 768² 三档，各输出 256 token；不做池化 |
-| USM Conformer | Gemma 3n | 680M（Gemma 4 §2.2） | 12 层 Conformer，8 heads；输出 188 个 soft token |
-| ViT | Gemma 4 E2B/E4B | 150M | 48 px/token |
-| ViT | Gemma 4 26B-A4B/31B | 550M | 48 px/token |
-| USM Conformer | Gemma 4 E2B/E4B | 305M | 40 ms 分块 + Mel 滤波器组；2 层下采样卷积 + 12 层 Conformer |
+---
+> [!tip] 模型架构设计启示
+> - **视觉开销**：池化发生在视觉编码之后。比较两个模型时，要分别计算视觉编码器处理的图像块数和语言模型接收的 token 数。
+> - **缓存开销**：滑动窗口限制每层保留的位置数，跨层共享减少独立存储 KV 的层数。估算显存时需同时考虑这两个维度。
+> - **端侧内存**：估算设备能否运行 E2B 时，还需确认每层嵌入表（PLE）放在哪里，以及是否加载视觉和音频模块。
 
 ## 2 训练范式
 
-| Model | 融合方式 | Pre-training | Post-training |
-| --- | --- | --- | --- |
-| PaliGemma 1/2 | prefix-LM，全参数 | 三阶段：224² 联合预训练 → 448²/896² 分辨率提升 → 任务迁移 | 任务迁移微调 |
-| Gemma 3 | 冻结 encoder 前缀拼接 | logit 蒸馏，14T / 12T / 4T / 2T token（27B / 12B / 4B / 1B） | IT 教师蒸馏 + RL（BOND / WARM / WARP） |
-| Gemma 3n | 同上 | MatFormer 联合训练嵌套子模型 | 同 Gemma 3 |
-| Gemma 4 | 同上；12B encoder-free | 沿用 Gemma 3 配方，数据截止 2025-01 | Gemma 3 配方 + thinking 模式；QAT 扩至视觉与音频 encoder |
+> [!abstract] 训练范式的主线
+> **预训练**：从低分辨率图文联合训练扩展到高分辨率任务，Gemma 3 引入教师分布监督，Gemma 3n 联合训练不同规模的子模型。
+> **后训练**：从单任务迁移扩展到指令蒸馏、强化学习与显式推理。
+
+| 模型 | Pre-training | Post-training |
+| --- | --- | --- |
+| PaliGemma 1/2 | 224² 全参数联合训练 → ==448² / 896² 高分辨率续训== | 针对目标任务全参数微调 |
+| Gemma 3 | 冻结视觉编码器，==蒸馏教师的输出分布== | 指令蒸馏 + 强化学习 |
+| Gemma 3n | ==联合训练 MatFormer 嵌套子模型== | 沿用 Gemma 3 的后训练方法 |
+| Gemma 4 | 沿用 Gemma 3 的训练方法，12B 从零训练 | ==推理模式==，端侧模型对视觉和音频编码器进行量化感知训练 |
 
 ### 2.1 Pre-training
 
-**PaliGemma 1/2：三阶段。** Stage 0 直接取 SigLIP-So400m 与 Gemma（PaliGemma 2 取 Gemma 2）的公开单模态 checkpoint，不另做单模态预训练。Stage 1 联合训练全部参数，任务混合覆盖 captioning、grounded captioning、OCR、VQA、检测与实例分割。
+#### 2.1.1 图文联合训练与高分辨率续训
 
-| Stage | 分辨率 | 样本量 | $N_{\text{txt}}$ | 可训练参数 | 学习率 |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 224² | 约 10 亿（约 350B token） | 128 | 全部 | 2e-5（PaliGemma 2：3B ×0.5，10B/28B ×0.25） |
-| 2 | 448² / 896² | 5,000 万 / 1,000 万（合计约 90B token） | 512 | 全部 | 同上 |
-| 3 | 任务分辨率 | 任务数据 | 任务决定 | 全部 | 按任务搜索 |
+> [!question] 为什么先用 224×224 的图像训练？
+> PaliGemma 将输入边长从 224 提高到 896 时，每张图的视觉 token 数从 256 增至 4,096。先用低分辨率学习图文对应关系，再提高 OCR 等任务的采样权重，可以把高分辨率训练集中在需要局部细节的样本上。
 
-Stage 2 沿用 Stage 1 的任务集，提高高分辨率任务的采样权重，并延长输出序列：OCR 要求按光栅顺序读全图文本，检测与分割列出全部标注对象。PaliGemma 2 在 Stage 1/2 对 attention 与输出 logits 施加 soft-capping，Stage 3 关闭。
+PaliGemma 从已有的 SigLIP 和 Gemma 权重出发，PaliGemma 2 将语言骨干换成 Gemma 2。两代模型都分两步完成多模态预训练。
 
-PaliGemma 为结构化视觉任务在词表中新增 1,024 个 location token 与 128 个分割 token，新 token 嵌入以标准差 0.02 的高斯噪声初始化。
+- **图文联合训练（Stage 1）。** 在 224×224 分辨率下更新全部参数，文本长度为 128。模型同时学习图像描述、视觉问答、OCR、检测与实例分割。
+- **高分辨率续训（Stage 2）。** 将分辨率提高到 448×448 或 896×896，文本长度增至 512。训练时增加细粒度任务的采样比例，要求模型读出整页文字或列出全部标注对象。
+
+为让语言模型直接生成区域和掩码，PaliGemma 在词表中加入 1,024 个位置 token 和 128 个分割 token。
+
+#### 2.1.2 知识蒸馏与多模态预训练
 
 **Gemma 3：logit 蒸馏。** 每个 token 从教师分布采样 256 个 logits，学生拟合重归一化的截断分布：
-
-$$\mathcal{L}_{\text{distill}}=-\sum_{v\in\mathcal{S}}\tilde p_{t}(v)\log p_{s}(v),\qquad |\mathcal{S}|=256,\quad \tilde p_{t}(v)=\frac{p_{t}(v)}{\sum_{u\in\mathcal{S}}p_{t}(u)}.$$
-
+$$
+\mathcal{L}_{\text{distill}}=-\sum_{v\in\mathcal{S}}\tilde p_{t}(v)\log p_{s}(v),\qquad |\mathcal{S}|=256,\quad \tilde p_{t}(v)=\frac{p_{t}(v)}{\sum_{u\in\mathcal{S}}p_{t}(u)}.
+$$
 预训练序列长度 32K，末期扩展至 128K，词表 262k。架构上以 QK-norm 取代 Gemma 2 的软截断。
 
-**Gemma 4：沿用配方。** 预训练数据覆盖网页、代码、图像与音频（E2B/E4B/12B），截止 2025-01。12B 的统一投影结构从零训练。训练用 TPUv6e 或 TPUv4，芯片数 4,096 至 12,288，并以 Slice-Granularity Elasticity 在局部故障时降片续训。
+**多模态预训练。** Gemma 4 沿用 Gemma 3 的训练方法。12B 从零训练图像块和音频片段的投影层，让语言模型在预训练时直接学习两种输入的表示。
 
 ### 2.2 Post-training
 
-**PaliGemma 1/2：任务迁移。** Stage 3 在单一目标任务上全参数微调 Stage 1 或 Stage 2 checkpoint。
+#### 2.2.1 任务迁移与指令微调
 
-**Gemma 3：蒸馏与 RL。** 先以大规模 IT 教师蒸馏，再以 BOND、WARM、WARP 作 RL 微调。奖励信号包括权重平均的人类偏好奖励模型、代码执行反馈与数学题标准答案。
+**任务迁移。** PaliGemma 在 Stage 3 根据目标任务选择 Stage 1 或 Stage 2 的权重，再用该任务的数据做全参数微调。
 
-**Gemma 4：thinking 模式。** 模型在作答前生成推理轨迹。IT 数据过滤 PII、不安全输出、错误自我识别与重复样本，并加入归因、hedging 与拒答子集以降低幻觉。PT 与 IT 模型的结束符不同，PT 输出 `<eos>`，IT 输出 `<turn|>`，微调时须各自补齐。
+**指令微调。** Gemma 3 先从大型指令模型蒸馏。Gemma 4 还在指令数据中加入注明依据、表达不确定性和拒答的样本，以减少缺少依据的回答。
+
+#### 2.2.2 强化学习与推理模式
+
+**强化学习。** Gemma 3 使用 BOND、WARM 和 WARP 进一步优化回答。开放式回答由偏好奖励模型评价，代码和数学题还可以利用执行结果和标准答案提供反馈。
+
+**推理模式。** Gemma 4 开启推理模式后，先生成推理过程，再给出最终回答。
+
+---
+> [!tip] 训练范式启示
+> - **分辨率与输出长度**：整页 OCR 需要同时看清小字和输出全文。PaliGemma 将文本长度从 128 提高到 512，配合高分辨率续训。
+> - **监督信号**：预训练蒸馏让学生拟合教师在每个位置的预测分布。后训练还可利用代码执行结果和数学题答案评价完整回答。
 
 ## 3 数据工程
 
-| Model         | 类型与规模                                                                                                                                  | Data engineering                                                                                                         | Text-only                              |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------- |
-| PaliGemma 1/2 | Stage 1 约 10 亿样本，任务为 caption（WebLI 100 余种语言、CC3M-35L）、OCR、生成式 VQA、VQG、检测、实例分割与 grounded caption；Stage 2 加 5,000 万（448²）与 1,000 万（896²） | 每个任务加任务前缀以隔离学习信号；标签由公开专用模型生成，不用商用 VLM；Stage 2 提高高分辨率任务采样并拉长输出；从预训练集删除迁移任务图像的近重复；图像预处理随机化（缩放方法、JPEG 编码、轻微 inception_crop） | 与 Gemma 单模态 checkpoint 联合训练，随 Gemma 配方 |
-| Gemma 3       | 14T / 12T / 4T / 2T token（27B / 12B / 4B / 1B）；单语与平行多语语料                                                                               | 以 UniMax 式语言采样平衡语种不均衡；质量重加权降低低质数据；评测集去污染；过滤不安全内容与可背诵片段以降低记忆率                                                             | 与图像在同一 token 预算内混合训练         |
-| Gemma 3n      | 约 11T token，覆盖 140 余种语言；含网页、代码、数学、图像与音频。知识截止 2024-06                                                                               | CSAM、敏感内容与不安全内容过滤；按内容质量过滤                                                                                          | 与图文、音频数据混合训练         |
-| Gemma 4       | 网页、代码、图像与音频（音频仅 E2B/E4B/12B），截止 2025-01                                                                                                | 去污染；过滤不安全内容与可背诵片段                                                                                                        | 沿用 Gemma 3 文本配方                        |
+> [!abstract] 数据工程的主线
+> **数据覆盖**：多语言图文与区域标注 → 表格、分子与乐谱等专业任务 → 图像、文本与音频混合训练。
+> **数据构造**：用任务前缀区分输出格式，按分辨率调整任务采样，再对多语言语料做质量筛选与去重。
 
-PaliGemma 2 将任务面扩至文档、分子、乐谱与医学，对应数据如下。
+| 模型 | 数据规模 | 数据构成 | 关键数据工程方法 |
+| --- | --- | --- | --- |
+| PaliGemma 1/2 | 224² 约 10 亿样本<br>448² / 896² 各 5,000 万 / 1,000 万 | WebLI（100 余种语言）、CC3M-35L、OCR、视觉问答与问题生成、检测、实例分割、区域描述 | ==任务前缀==区分输出格式，使用公开专用模型生成标签，移除与迁移任务近重复的图像 |
+| Gemma 3 | 27B｜12B｜4B｜1B 分别为 14T｜12T｜4T｜2T tokens | 单语与多语平行语料，多模态版本混入图像 | ==UniMax 式语言采样==，按质量调整权重，排除评测集重叠样本、不安全内容与易记忆片段 |
+| Gemma 3n | 约 11T tokens<br>截至 2024-06 | 140 余种语言，网页、代码、数学、图像与==音频== | 按质量筛选，过滤儿童性虐待材料、敏感与不安全内容 |
+| Gemma 4 | —<br>截至 2025-01 | 网页、代码、图像与音频（仅 E2B、E4B、12B） | 沿用 Gemma 3 的文本处理方法，排除评测集重叠样本、不安全内容与易记忆片段 |
 
-| 新任务 | 数据来源 | 规模 |
-| --- | --- | --- |
-| 文本检测与识别 | ICDAR'15、Total-Text、MLT17、MLT19、HierText、TextOCR、IntelOCR 训练混合；ICDAR'15 与 Total-Text 测试 | |
-| 表格结构识别 | PubTabNet / FinTabNet | 516k / 113k |
-| 分子结构识别 | PubChem 经 Indigo 渲染，含绘图风格增强 | 1M |
-| 乐谱识别 | GrandStaff | 53.7k |
-| 长 caption | DOCCI，平均 7.1 句、136 词 | 15k |
-| 放射报告生成 | MIMIC-CXR，用 Gemini 1.5 Pro 去除既往影像提及 | 377k |
+**图像增强。** PaliGemma 在预训练时随机改变缩放方法、JPEG 编码和裁剪范围。PaliGemma 2 在迁移到专业任务时，还要处理图像样式和标注来源的差异。
+
+- **分子结构识别**：用 Indigo 将 PubChem 的分子结构渲染成约 100 万张图，改变绘图风格，使同一类结构具有多种视觉表现。
+- **放射报告生成**：对 MIMIC-CXR 报告清理既往检查的描述，避免要求模型根据单张胸片推断前后变化。
+
+---
+> [!tip] 数据工程启示
+> - **任务前缀**：同一张图可以对应描述、边界框或分割掩码。用前缀指明任务，模型才能区分预期的输出格式。
+> - **数据去重**：PaliGemma 在预训练前排除与下游迁移任务图像近似的样本。即使图像的文字标注不同，也要检查图像本身是否重复。
 
 ## 4 核心能力
 
-| Model | 文档与细粒度感知 | 多图、视频与长上下文 | Grounding | 推理 |
-| --- | --- | --- | --- | --- |
-| PaliGemma | 896² 下的 OCR、图表与文档 QA（迁移后） | 多图（NLVR2）与 16 帧短视频经迁移，16 帧 224² 共 4,096 个视觉 token | location token 支持检测与 referring segmentation | |
-| PaliGemma 2 | 896² 下的 OCR、表格结构、乐谱、分子结构与放射报告（迁移后） | 同上 | 同上 | |
-| Gemma 3 | P&S 下的文档与图内文字阅读 | 128K（1B 为 32K）；附录含视频理解 | | 数学、代码与指令遵循（RL） |
-| Gemma 3n | 端侧图像与视频 | 音频输入 | | |
-| Gemma 4 | $N_{\max}$ 五档可调，最高 1,120 token | 128K；256K 仅 12B / 26B-A4B / 31B；音频（E2B/E4B/12B） | | thinking 模式 |
+> [!abstract] 能力演进的主线
+> **细粒度感知**：文字识别与区域定位 → 表格结构、分子结构和乐谱识别 → 按图像内容选择切片与分辨率。
+> **输入场景**：面向单项任务的图像和短视频理解 → 长上下文图文问答 → 端侧图像、视频与音频理解。
+
+| 模型 | 细粒度感知 | 多图与视频理解 | 空间理解与定位 | 音频理解 | 推理与指令遵循 |
+| --- | --- | --- | --- | --- | --- |
+| PaliGemma | 迁移后支持 OCR、图表与文档问答 | NLVR2 双图推理、16 帧短视频 | 检测与指代表达分割 | — | — |
+| PaliGemma 2 | ==表格、乐谱、分子结构识别与放射报告生成== | 多图与短视频任务迁移 | 检测与指代表达分割 | — | — |
+| Gemma 3 | ==Pan & Scan== 辅助文档与图中文字阅读 | 视频理解，多模态版本支持 128K 上下文 | — | — | 数学、代码与指令遵循 |
+| Gemma 3n | 端侧图像理解 | 端侧视频理解 | — | ==端侧音频输入== | — |
+| Gemma 4 | ==五档视觉预算==，上限为 1,120 个 token | E2B、E4B 支持 128K，其余三款支持 256K | — | E2B、E4B、12B | ==推理模式== |
+
+---
+> [!warning] 能力边界
+> - **任务迁移**：PaliGemma 的专业任务结果来自相应数据集上的微调。评估开箱即用的能力时，应单独查看未经任务微调的结果。
+> - **时空分配**：PaliGemma 处理 16 帧 224×224 图像与一张 896×896 图像都需要 4,096 个视觉 token。前者覆盖更多时刻，后者保留更多单帧细节。
+> - **型号差异**：Gemma 4 的 256K 上下文与音频输入仅在 12B 上同时具备。选择型号时需分别核对两项能力。
+
+---
 
 ## 参考文献
 
-- Beyer et al. *PaliGemma: A Versatile 3B VLM for Transfer.* 2024. [arXiv:2407.07726](https://arxiv.org/abs/2407.07726)（v2）
-- Steiner et al. *PaliGemma 2: A Family of Versatile VLMs for Transfer.* 2024. [arXiv:2412.03555](https://arxiv.org/abs/2412.03555)
-- Gemma Team. *Gemma 3 Technical Report.* 2025. [arXiv:2503.19786](https://arxiv.org/abs/2503.19786)
-- Gemma Team. *Gemma 3n.* 2025. [ai.google.dev/gemma/docs/gemma-3n](https://ai.google.dev/gemma/docs/gemma-3n)；模型卡 [google/gemma-3n-E4B-it](https://huggingface.co/google/gemma-3n-E4B-it)
-- Gemma Team. *Gemma 4 Technical Report.* v2, 2026-07. [arXiv:2607.02770](https://arxiv.org/abs/2607.02770)
-- Google DeepMind. *Introducing Gemma 4 12B: a unified, encoder-free multimodal model.* Blog, 2026-06. [blog.google](https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemma-4-12b/)
-- Barbero et al. *Round and Round We Go! What makes Rotary Positional Encodings useful?* ICLR 2025.（Gemma 4 的 pp-RoPE 出处）
+- Beyer et al. PaliGemma: A Versatile 3B VLM for Transfer. 2024. [arXiv:2407.07726](https://arxiv.org/abs/2407.07726)（v2）
+- Steiner et al. PaliGemma 2: A Family of Versatile VLMs for Transfer. 2024. [arXiv:2412.03555](https://arxiv.org/abs/2412.03555)
+- Gemma Team. Gemma 3 Technical Report. 2025. [arXiv:2503.19786](https://arxiv.org/abs/2503.19786)
+- Gemma Team. Gemma 3n. 2025. [ai.google.dev/gemma/docs/gemma-3n](https://ai.google.dev/gemma/docs/gemma-3n)；模型卡 [google/gemma-3n-E4B-it](https://huggingface.co/google/gemma-3n-E4B-it)
+- Gemma Team. Gemma 4 Technical Report. v2, 2026-07. [arXiv:2607.02770](https://arxiv.org/abs/2607.02770)
+- Google DeepMind. Introducing Gemma 4 12B: a unified, encoder-free multimodal model. Blog, 2026-06. [blog.google](https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemma-4-12b/)
+- Barbero et al. Round and Round We Go! What makes Rotary Positional Encodings useful? ICLR 2025.（Gemma 4 的 pp-RoPE 出处）

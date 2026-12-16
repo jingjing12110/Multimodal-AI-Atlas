@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="342" viewBox="0 0 800 342" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif"><title>ViR 逐块路由与 ViCO 两阶段训练</title><defs><marker id="end" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#637b91"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="101" y="32" text-anchor="middle" font-size="18" font-weight="600" fill="#20374e">推理 · 逐块路由</text>
+<rect x="26" y="78" width="130" height="44" rx="8" fill="#dfeeff"/>
+<text x="91.0" y="106.0" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">图块特征</text>
+<path d="M160 100 L205 100" stroke="#637b91" stroke-width="2" marker-end="url(#end)"/>
+<rect x="211" y="78" width="118" height="44" rx="8" fill="#dcf4ed"/>
+<text x="270.0" y="106.0" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">ViR</text>
+<path d="M333 100 L399 67" stroke="#637b91" stroke-width="2" marker-end="url(#end)"/>
+<rect x="407" y="45" width="128" height="44" rx="8" fill="#dfeeff"/>
+<text x="471.0" y="73.0" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">2×2 合并</text>
+<path d="M540 67 L594 67" stroke="#637b91" stroke-width="2" marker-end="url(#end)"/>
+<rect x="600" y="45" width="170" height="44" rx="8" fill="#dfeeff"/>
+<text x="685.0" y="73.0" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">256 个视觉 token</text>
+<path d="M333 100 L399 133" stroke="#637b91" stroke-width="2" marker-end="url(#end)"/>
+<rect x="407" y="111" width="128" height="44" rx="8" fill="#ffebcc"/>
+<text x="471.0" y="139.0" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">4×4 合并</text>
+<path d="M540 133 L594 133" stroke="#637b91" stroke-width="2" marker-end="url(#end)"/>
+<rect x="600" y="111" width="170" height="44" rx="8" fill="#ffebcc"/>
+<text x="685.0" y="139.0" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">64 个视觉 token</text>
+<rect x="25" y="176" width="750" height="1" rx="8" fill="#e8edf2"/>
+<text x="116" y="211" text-anchor="middle" font-size="18" font-weight="600" fill="#20374e">训练 · 两阶段 ViCO</text>
+<rect x="27" y="232" width="345" height="88" rx="8" fill="#dfeeff"/>
+<text x="199" y="265" text-anchor="middle" font-size="18" font-weight="600" fill="#20374e">① 一致性训练</text>
+<text x="199" y="296" text-anchor="middle" font-size="16" font-weight="400" fill="#20374e">两种压缩率下的输出对齐参考模型</text>
+<rect x="428" y="232" width="345" height="88" rx="8" fill="#dcf4ed"/>
+<text x="600" y="265" text-anchor="middle" font-size="18" font-weight="600" fill="#20374e">② 路由器训练</text>
+<text x="600" y="296" text-anchor="middle" font-size="16" font-weight="400" fill="#20374e">根据损失比学习选择压缩率</text>
+<path d="M378 276 L420 276" stroke="#637b91" stroke-width="2" marker-end="url(#end)"/></svg>

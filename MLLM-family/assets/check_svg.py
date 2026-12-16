@@ -106,12 +106,31 @@ def check_svg(path):
     if stray and STRICT:
         problems.append(f"调色板外的颜色: {sorted(stray)}")
 
-    # bounds and overlap
+    # Resolve translated groups and reusable shapes in their rendered positions.
+    definitions = {e.get("id"): e for e in root.iter() if e.get("id")}
+
+    def rendered(e, dx=0, dy=0, seen=()):
+        if local(e.tag) == "defs":
+            return
+        for shift in re.findall(r"translate\(([^)]+)\)", e.get("transform", "")):
+            values = re.split(r"[\s,]+", shift.strip())
+            dx += num(values[0])
+            dy += num(values[1]) if len(values) > 1 else 0
+        if local(e.tag) == "use":
+            ref = e.get("href", e.get("{http://www.w3.org/1999/xlink}href", ""))
+            if ref.startswith("#") and ref[1:] in definitions and ref not in seen:
+                yield from rendered(definitions[ref[1:]], dx+num(e.get("x")),
+                                    dy+num(e.get("y")), seen+(ref,))
+            return
+        yield e, dx, dy
+        for child in e:
+            yield from rendered(child, dx, dy, seen)
+
     boxes = []
-    for e in root.iter():
+    for e, dx, dy in rendered(root):
         tag = local(e.tag)
         if tag == "text":
-            x, y = num(e.get("x")), num(e.get("y"))
+            x, y = num(e.get("x")) + dx, num(e.get("y")) + dy
             size = num(e.get("font-size"), 11)
             anchor = e.get("text-anchor", "start")
             content = "".join(e.itertext())
@@ -135,7 +154,7 @@ def check_svg(path):
             rw, rh = num(e.get("width")), num(e.get("height"))
             if rw >= W and rh >= H:
                 continue          # background
-            r = (num(e.get("x")), num(e.get("y")), rw, rh)
+            r = (num(e.get("x")) + dx, num(e.get("y")) + dy, rw, rh)
             if r[0] + r[2] > W + 2 or r[1] + r[3] > H + 2 or r[0] < -2 or r[1] < -2:
                 problems.append(
                     f"<rect> 越界: x={r[0]:.0f} y={r[1]:.0f} "
@@ -182,18 +201,22 @@ def check_svg(path):
 def check_references():
     """Every svg embedded by a note must exist; every svg should be embedded somewhere."""
     problems = []
-    embeds = {}
-    for note in sorted(NOTES.glob("*.md")):
-        body = note.read_text(encoding="utf-8")
-        for m in re.findall(r"!\[\[([^\]|]+?)(?:\|[^\]]*)?\]\]", body):
-            if "<" in m or ">" in m:
-                continue          # _template.md 的占位符
-            embeds.setdefault(m, []).append(note.name)
-            if not (ASSETS.parent / m).exists():
-                problems.append(f"{note.name} 内嵌的 {m} 不存在")
-
-    on_disk = {str(p.relative_to(NOTES)) for p in ASSETS.rglob("*.svg")}
-    orphans = sorted(on_disk - set(embeds))
+    embeds = set()
+    patterns = (r'!\[\[([^\]|]+)(?:\|[^\]]*)?\]\]', r'!?\[[^\]]*\]\(([^)]+)\)',
+                r"""<img\b[^>]*?\bsrc=["']([^"']+)""")
+    for note in [*NOTES.glob("*.md"), NOTES.parent / "README.md"]:
+        if not note.is_file():
+            continue
+        body = re.sub(r"<!--.*?-->", "", note.read_text(encoding="utf-8"), flags=re.S)
+        for pattern in patterns:
+            for link in re.findall(pattern, body):
+                path = (note.parent / link.split("#")[0]).resolve()
+                if not path.is_relative_to(ASSETS) or path.suffix.lower() != ".svg":
+                    continue
+                embeds.add(path)
+                if not path.is_file():
+                    problems.append(f"{note.name} 内嵌的 {link} 不存在")
+    orphans = sorted(str(p.relative_to(NOTES)) for p in ASSETS.rglob("*.svg") if p not in embeds)
     return problems, orphans
 
 

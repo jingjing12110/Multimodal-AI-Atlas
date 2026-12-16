@@ -8,11 +8,11 @@
     </marker>
   </defs>
   <rect x="0" y="0" width="1180" height="332" fill="#ffffff"/>
-  <text x="590.0" y="24" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="600">离散自回归：图像变为码本索引，与文本共用一个词表与一个目标，理解与生成只差监督位置</text>
-  <text x="20" y="54" font-size="10.5" fill="#8a9099" font-weight="600">① 图像变为整数</text>
+  <text x="590.0" y="24" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="600">离散自回归　主干逐位置预测图像的码本索引（以图文共用词表和预测头为例）</text>
+  <text x="20" y="54" font-size="10.5" fill="#8a9099" font-weight="600">① 图像编码为码本索引</text>
   <text x="280" y="54" font-size="10.5" fill="#8a9099" font-weight="600">② 并入同一词表，排成一条序列</text>
   <text x="720" y="54" font-size="10.5" fill="#8a9099" font-weight="600">③ 单一因果主干</text>
-  <text x="920" y="54" font-size="10.5" fill="#8a9099" font-weight="600">④ 在 V 上取下一个索引</text>
+  <text x="920" y="54" font-size="10.5" fill="#8a9099" font-weight="600">④ 从词表中采样下一 token</text>
   <rect x="30" y="80" width="84" height="84" rx="0" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
   <line x1="51" y1="80" x2="51" y2="164" stroke="#a9c1de" stroke-width="0.8"/>
   <line x1="30" y1="101" x2="114" y2="101" stroke="#a9c1de" stroke-width="0.8"/>
@@ -42,11 +42,11 @@
   <rect x="212" y="136" width="28" height="28" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
   <text x="226.0" y="153.0" font-size="7.8" fill="#2b333b" text-anchor="middle" font-weight="400">731</text>
   <text x="198" y="182" font-size="8.2" fill="#2b333b" text-anchor="middle" font-weight="400">码本索引网格</text>
-  <text x="20" y="222" font-size="8" fill="#3d5568" text-anchor="start" font-weight="400">每格 K 选 1，上限 log2 K 比特，</text>
-  <text x="20" y="236" font-size="8" fill="#3d5568" text-anchor="start" font-weight="400">码字利用率决定有效容量</text>
-  <line x1="244" y1="122" x2="266" y2="122" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
-  <text x="255" y="140" font-size="7" fill="#3d5568" text-anchor="middle" font-weight="400">训练与</text>
-  <text x="255" y="150" font-size="7" fill="#3d5568" text-anchor="middle" font-weight="400">理解时</text>
+  <text x="20" y="222" font-size="8" fill="#3d5568" text-anchor="start" font-weight="400">每格从 K 个码字中选取一个</text>
+  <text x="20" y="236" font-size="8" fill="#3d5568" text-anchor="start" font-weight="400">信息量上限为 log₂ K 比特</text>
+  <line x1="244" y1="122" x2="276" y2="122" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
+  <text x="260" y="140" font-size="7" fill="#3d5568" text-anchor="middle" font-weight="400">训练与</text>
+  <text x="260" y="150" font-size="7" fill="#3d5568" text-anchor="middle" font-weight="400">理解时</text>
   <text x="296" y="100" font-size="8.2" fill="#3d5568" text-anchor="end" font-weight="600">生成</text>
   <rect x="312" y="84" width="31" height="24" rx="3" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
   <text x="327.5" y="100" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">画</text>
@@ -93,20 +93,20 @@
   <text x="624.5" y="140" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">只</text>
   <rect x="642" y="124" width="31" height="24" rx="3" fill="#ffffff" stroke="#4c78a8" stroke-width="1" stroke-dasharray="4 3"/>
   <text x="657.5" y="140" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">?</text>
-  <text x="312" y="166" font-size="8" fill="#3d5568" text-anchor="start" font-weight="400">生成：损失落在图像位置　理解：损失落在文本位置，空位预测文本 token</text>
+  <text x="312" y="166" font-size="8" fill="#3d5568" text-anchor="start" font-weight="400">图示分别预测下一个图像索引和下一个文本 token</text>
   <rect x="312" y="176" width="230" height="18" rx="0" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
   <rect x="542" y="176" width="126" height="18" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
   <text x="427" y="189" font-size="7.8" fill="#2b333b" text-anchor="middle" font-weight="400">V_txt（文本词表）</text>
   <text x="605" y="189" font-size="7.8" fill="#2b333b" text-anchor="middle" font-weight="400">V_img（K 个码字）</text>
-  <text x="312" y="222" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">理解行读取同一码本，</text>
-  <text x="312" y="236" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">与生成争夺码本容量</text>
+  <text x="312" y="222" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">图示两项任务共用码本</text>
+  <text x="312" y="236" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">理解也可另用语义编码器</text>
   <line x1="682" y1="122" x2="718" y2="122" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
   <rect x="720" y="80" width="160" height="84" rx="3" fill="#f4f7f4" stroke="#54a24b" stroke-width="1"/>
   <text x="800" y="104" font-size="9.4" fill="#2b333b" text-anchor="middle" font-weight="600">因果 Transformer</text>
-  <text x="800" y="130" font-size="8.2" fill="#2b333b" text-anchor="middle" font-weight="400">全部位置同一目标：</text>
+  <text x="800" y="130" font-size="8.2" fill="#2b333b" text-anchor="middle" font-weight="400">图文均采用</text>
   <text x="800" y="146" font-size="8.2" fill="#2b333b" text-anchor="middle" font-weight="400">下一 token 交叉熵</text>
-  <text x="720" y="222" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">两种模态共享 softmax</text>
-  <text x="720" y="236" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">与全部权重</text>
+  <text x="720" y="222" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">图示共用 softmax</text>
+  <text x="720" y="236" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">也可分设输出头</text>
   <line x1="882" y1="122" x2="918" y2="122" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
   <rect x="926" y="160" width="8" height="4" rx="0" fill="#c9d6e6" stroke="#c9d6e6" stroke-width="1"/>
   <rect x="936" y="161" width="8" height="3" rx="0" fill="#c9d6e6" stroke="#c9d6e6" stroke-width="1"/>
@@ -134,10 +134,10 @@
   <text x="974" y="178" font-size="7.6" fill="#3d5568" text-anchor="middle" font-weight="400">V_txt</text>
   <text x="1086.0" y="178" font-size="7.6" fill="#3d5568" text-anchor="middle" font-weight="400">V_img</text>
   <text x="1080" y="98" font-size="8.2" fill="#b06a3b" text-anchor="middle" font-weight="600">552</text>
-  <text x="920" y="222" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">生成：只在 V_img 区间采样，</text>
-  <text x="920" y="236" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">理解：在 V_txt 区间预测</text>
+  <text x="920" y="222" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">指定图像段内从 V_img 采样</text>
+  <text x="920" y="236" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">文本段内从 V_txt 采样</text>
   <path d="M 1080 88 L 1080 70 L 657.5 70 L 657.5 82" fill="none" stroke="#b06a3b" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#ab)"/>
-  <text x="868.75" y="65" font-size="8" fill="#7a5a3b" text-anchor="middle" font-weight="400">采样所得索引填入下一位置，再预测下一个，图像段共 N 步</text>
+  <text x="852" y="64" font-size="8" fill="#7a5a3b" text-anchor="middle" font-weight="400">采样所得索引填入下一位置，再预测下一个，图像段共 N 步</text>
   <line x1="20" y1="258" x2="1160" y2="258" stroke="#e1e5ea" stroke-width="1"/>
   <text x="20" y="300" font-size="8.2" fill="#3d5568" text-anchor="start" font-weight="400">图像段生成完毕后</text>
   <rect x="140" y="276" width="13" height="13" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
@@ -163,5 +163,5 @@
   <text x="263" y="300" font-size="8.6" fill="#2b333b" text-anchor="middle" font-weight="600">解码器 D</text>
   <line x1="312" y1="296" x2="342" y2="296" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
   <rect x="346" y="276" width="40" height="40" rx="0" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
-  <text x="400" y="300" font-size="8.2" fill="#3d5568" text-anchor="start" font-weight="400">像素图像。D 与 tokenizer 配套预先训练，主干训练期间不更新</text>
+  <text x="400" y="300" font-size="8.2" fill="#3d5568" text-anchor="start" font-weight="400">图像索引经配套解码器还原为像素。图示解码器已预训练，主干训练时保持冻结。</text>
 </svg>

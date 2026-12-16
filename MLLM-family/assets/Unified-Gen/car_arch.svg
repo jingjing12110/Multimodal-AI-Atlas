@@ -20,12 +20,12 @@
   <text x="100.0" y="133" font-size="7.8" text-anchor="middle" fill="#3d5568">语义编码器特征</text>
   <text x="100.0" y="145" font-size="7.8" text-anchor="middle" fill="#3d5568">可训练的 tokenizer</text>
   <text x="20" y="222" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">理解读同一表示，或另接语义编码器</text>
-  <line x1="173" y1="118" x2="326" y2="118" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
-  <text x="200" y="104" font-size="7" fill="#3d5568" text-anchor="middle" font-weight="400">训练与</text>
-  <text x="200" y="114" font-size="7" fill="#3d5568" text-anchor="middle" font-weight="400">理解时</text>
+  <line x1="174" y1="117" x2="321" y2="117" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
+  <text x="200" y="100" font-size="7" fill="#3d5568" text-anchor="middle" font-weight="400">训练与</text>
+  <text x="200" y="110" font-size="7" fill="#3d5568" text-anchor="middle" font-weight="400">理解时</text>
   <text x="244" y="100" font-size="8.2" fill="#3d5568" text-anchor="end" font-weight="600">生成</text>
   <rect x="250" y="84" width="28" height="24" rx="0" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
-  <text x="264.0" y="100" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">写</text>
+  <text x="264.0" y="100" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">画</text>
   <rect x="280" y="84" width="28" height="24" rx="0" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
   <text x="294.0" y="100" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">一</text>
   <rect x="310" y="84" width="28" height="24" rx="0" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
@@ -105,7 +105,7 @@
   <line x1="820" y1="122" x2="852" y2="122" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
   <rect x="856" y="84" width="224" height="76" rx="5" fill="#fbeee4" stroke="#f58518" stroke-width="1"/>
   <text x="968" y="102" font-size="9.0" fill="#2b333b" text-anchor="middle" font-weight="600">视觉 output head h_ξ</text>
-  <text x="968" y="120" font-size="8.2" fill="#2b333b" text-anchor="middle" font-weight="400">diffusion head　预测噪声</text>
+  <text x="968" y="120" font-size="8.2" fill="#2b333b" text-anchor="middle" font-weight="400">diffusion head　预测去噪所需的量</text>
   <text x="968" y="134" font-size="8.2" fill="#2b333b" text-anchor="middle" font-weight="400">flow matching head　回归速度</text>
   <text x="968" y="148" font-size="8.2" fill="#2b333b" text-anchor="middle" font-weight="400">迭代至数据端</text>
   <text x="856" y="180" font-size="8" fill="#3d5568" text-anchor="start" font-weight="400">regression head　一次前向给出预测向量</text>
@@ -116,8 +116,8 @@
   <rect x="1111.1999999999998" y="114.0" width="3" height="16" fill="#b06a3b" rx="0.5"/>
   <rect x="1115.7999999999997" y="117.5" width="3" height="9" fill="#b06a3b" rx="0.5"/>
   <rect x="1120.3999999999996" y="116.0" width="3" height="12" fill="#b06a3b" rx="0.5"/>
-  <text x="1126" y="126" font-size="8.2" fill="#2b333b" text-anchor="start" font-weight="400">下一向量</text>
-  <path d="M 1111 110 L 1111 70 L 534.0 70 L 534.0 82" fill="none" stroke="#b06a3b" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#ab)"/>
+  <text x="1133" y="126" font-size="8.2" fill="#2b333b" text-anchor="start" font-weight="400">下一向量</text>
+  <path d="M 1112 107 L 1111 70 L 534.0 70 L 534.0 82" fill="none" stroke="#b06a3b" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#ab)"/>
   <text x="500" y="65" font-size="8" fill="#7a5a3b" text-anchor="middle" font-weight="400">每次生成一个向量并写回，共 N 个位置</text>
   <line x1="20" y1="258" x2="1160" y2="258" stroke="#e1e5ea" stroke-width="1"/>
   <text x="20" y="300" font-size="8.2" fill="#3d5568" text-anchor="start" font-weight="400">图像段生成完毕后</text>

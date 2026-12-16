@@ -8,10 +8,10 @@
     </marker>
   </defs>
   <rect x="0" y="0" width="1180" height="330" fill="#ffffff"/>
-  <text x="590.0" y="24" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="600">像素扩散：像素 patch 直接进出主干，以 x 预测配 v 损失整图并行去噪</text>
+  <text x="590.0" y="24" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="600">像素扩散　直接在 RGB 像素空间加噪和去噪，主干通过 patch 表示处理整幅图像</text>
   <text x="25" y="54" font-size="10.5" fill="#8a9099" font-weight="600">① 图像变为像素 patch</text>
-  <text x="330" y="54" font-size="10.5" fill="#8a9099" font-weight="600">② 一条序列，像素与文本同列</text>
-  <text x="700" y="54" font-size="10.5" fill="#8a9099" font-weight="600">③ 主干与干净 patch 预测</text>
+  <text x="330" y="54" font-size="10.5" fill="#8a9099" font-weight="600">② 文本与图像 patch 组成序列</text>
+  <text x="700" y="54" font-size="10.5" fill="#8a9099" font-weight="600">③ 主干与像素预测头</text>
   <text x="946" y="54" font-size="10.5" fill="#8a9099" font-weight="600">④ 整图并行去噪</text>
   <rect x="30" y="84" width="72" height="72" rx="0" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
   <line x1="54.0" y1="84" x2="54.0" y2="156" stroke="#a9c1de" stroke-width="0.8"/>
@@ -27,108 +27,72 @@
   <rect x="120" y="116" width="112" height="34" rx="5" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
   <text x="176" y="130" font-size="8.4" fill="#2b333b" text-anchor="middle" font-weight="600">语义级接口</text>
   <text x="176" y="142" font-size="7.6" fill="#2b333b" text-anchor="middle" font-weight="400">ViT 与 patch merger</text>
-  <line x1="232" y1="114" x2="246" y2="114" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
+  <line x1="234" y1="114" x2="243" y2="114" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
   <rect x="246" y="84" width="16" height="16" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
-  <rect x="249.0" y="89.8" width="1.5" height="4.4" fill="#b06a3b" rx="0.4"/>
-  <rect x="251.1" y="88.7" width="1.5" height="6.6" fill="#b06a3b" rx="0.4"/>
-  <rect x="253.2" y="87.6" width="1.5" height="8.8" fill="#b06a3b" rx="0.4"/>
-  <rect x="255.3" y="89.2" width="1.5" height="5.5" fill="#b06a3b" rx="0.4"/>
-  <rect x="257.4" y="87.9" width="1.5" height="8.2" fill="#b06a3b" rx="0.4"/>
-  <rect x="259.5" y="89.0" width="1.5" height="6.1" fill="#b06a3b" rx="0.4"/>
-  <rect x="261.6" y="87.3" width="1.5" height="9.4" fill="#b06a3b" rx="0.4"/>
-  <rect x="263.7" y="89.5" width="1.5" height="5.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="265.8" y="88.2" width="1.5" height="7.7" fill="#b06a3b" rx="0.4"/>
-  <rect x="267.9" y="88.7" width="1.5" height="6.6" fill="#b06a3b" rx="0.4"/>
+  <rect x="248.00" y="89.8" width="1.5" height="4.4" fill="#b06a3b" rx="248.00"/>
+  <rect x="250.15" y="88.7" width="1.5" height="6.6" fill="#b06a3b" rx="250.15"/>
+  <rect x="252.30" y="87.6" width="1.5" height="8.8" fill="#b06a3b" rx="252.30"/>
+  <rect x="254.45" y="89.2" width="1.5" height="5.5" fill="#b06a3b" rx="254.45"/>
+  <rect x="256.60" y="87.9" width="1.5" height="8.2" fill="#b06a3b" rx="256.60"/>
+  <rect x="258.75" y="89.0" width="1.5" height="6.1" fill="#b06a3b" rx="258.75"/>
   <rect x="264" y="84" width="16" height="16" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
-  <rect x="267.0" y="89.8" width="1.5" height="4.4" fill="#b06a3b" rx="0.4"/>
-  <rect x="269.1" y="88.7" width="1.5" height="6.6" fill="#b06a3b" rx="0.4"/>
-  <rect x="271.2" y="87.6" width="1.5" height="8.8" fill="#b06a3b" rx="0.4"/>
-  <rect x="273.3" y="89.2" width="1.5" height="5.5" fill="#b06a3b" rx="0.4"/>
-  <rect x="275.4" y="87.9" width="1.5" height="8.2" fill="#b06a3b" rx="0.4"/>
-  <rect x="277.5" y="89.0" width="1.5" height="6.1" fill="#b06a3b" rx="0.4"/>
-  <rect x="279.6" y="87.3" width="1.5" height="9.4" fill="#b06a3b" rx="0.4"/>
-  <rect x="281.7" y="89.5" width="1.5" height="5.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="283.8" y="88.2" width="1.5" height="7.7" fill="#b06a3b" rx="0.4"/>
-  <rect x="285.9" y="88.7" width="1.5" height="6.6" fill="#b06a3b" rx="0.4"/>
+  <rect x="266.00" y="89.8" width="1.5" height="4.4" fill="#b06a3b" rx="266.00"/>
+  <rect x="268.15" y="88.7" width="1.5" height="6.6" fill="#b06a3b" rx="268.15"/>
+  <rect x="270.30" y="87.6" width="1.5" height="8.8" fill="#b06a3b" rx="270.30"/>
+  <rect x="272.45" y="89.2" width="1.5" height="5.5" fill="#b06a3b" rx="272.45"/>
+  <rect x="274.60" y="87.9" width="1.5" height="8.2" fill="#b06a3b" rx="274.60"/>
+  <rect x="276.75" y="89.0" width="1.5" height="6.1" fill="#b06a3b" rx="276.75"/>
   <rect x="282" y="84" width="16" height="16" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
-  <rect x="285.0" y="89.8" width="1.5" height="4.4" fill="#b06a3b" rx="0.4"/>
-  <rect x="287.1" y="88.7" width="1.5" height="6.6" fill="#b06a3b" rx="0.4"/>
-  <rect x="289.2" y="87.6" width="1.5" height="8.8" fill="#b06a3b" rx="0.4"/>
-  <rect x="291.3" y="89.2" width="1.5" height="5.5" fill="#b06a3b" rx="0.4"/>
-  <rect x="293.4" y="87.9" width="1.5" height="8.2" fill="#b06a3b" rx="0.4"/>
-  <rect x="295.5" y="89.0" width="1.5" height="6.1" fill="#b06a3b" rx="0.4"/>
-  <rect x="297.6" y="87.3" width="1.5" height="9.4" fill="#b06a3b" rx="0.4"/>
-  <rect x="299.7" y="89.5" width="1.5" height="5.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="301.8" y="88.2" width="1.5" height="7.7" fill="#b06a3b" rx="0.4"/>
-  <rect x="303.9" y="88.7" width="1.5" height="6.6" fill="#b06a3b" rx="0.4"/>
+  <rect x="284.00" y="89.8" width="1.5" height="4.4" fill="#b06a3b" rx="284.00"/>
+  <rect x="286.15" y="88.7" width="1.5" height="6.6" fill="#b06a3b" rx="286.15"/>
+  <rect x="288.30" y="87.6" width="1.5" height="8.8" fill="#b06a3b" rx="288.30"/>
+  <rect x="290.45" y="89.2" width="1.5" height="5.5" fill="#b06a3b" rx="290.45"/>
+  <rect x="292.60" y="87.9" width="1.5" height="8.2" fill="#b06a3b" rx="292.60"/>
+  <rect x="294.75" y="89.0" width="1.5" height="6.1" fill="#b06a3b" rx="294.75"/>
   <rect x="246" y="102" width="16" height="16" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
-  <rect x="249.0" y="107.8" width="1.5" height="4.4" fill="#b06a3b" rx="0.4"/>
-  <rect x="251.1" y="106.7" width="1.5" height="6.6" fill="#b06a3b" rx="0.4"/>
-  <rect x="253.2" y="105.6" width="1.5" height="8.8" fill="#b06a3b" rx="0.4"/>
-  <rect x="255.3" y="107.2" width="1.5" height="5.5" fill="#b06a3b" rx="0.4"/>
-  <rect x="257.4" y="105.9" width="1.5" height="8.2" fill="#b06a3b" rx="0.4"/>
-  <rect x="259.5" y="107.0" width="1.5" height="6.1" fill="#b06a3b" rx="0.4"/>
-  <rect x="261.6" y="105.3" width="1.5" height="9.4" fill="#b06a3b" rx="0.4"/>
-  <rect x="263.7" y="107.5" width="1.5" height="5.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="265.8" y="106.2" width="1.5" height="7.7" fill="#b06a3b" rx="0.4"/>
-  <rect x="267.9" y="106.7" width="1.5" height="6.6" fill="#b06a3b" rx="0.4"/>
+  <rect x="248.00" y="107.8" width="1.5" height="4.4" fill="#b06a3b" rx="248.00"/>
+  <rect x="250.15" y="106.7" width="1.5" height="6.6" fill="#b06a3b" rx="250.15"/>
+  <rect x="252.30" y="105.6" width="1.5" height="8.8" fill="#b06a3b" rx="252.30"/>
+  <rect x="254.45" y="107.2" width="1.5" height="5.5" fill="#b06a3b" rx="254.45"/>
+  <rect x="256.60" y="105.9" width="1.5" height="8.2" fill="#b06a3b" rx="256.60"/>
+  <rect x="258.75" y="107.0" width="1.5" height="6.1" fill="#b06a3b" rx="258.75"/>
   <rect x="264" y="102" width="16" height="16" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
-  <rect x="267.0" y="107.8" width="1.5" height="4.4" fill="#b06a3b" rx="0.4"/>
-  <rect x="269.1" y="106.7" width="1.5" height="6.6" fill="#b06a3b" rx="0.4"/>
-  <rect x="271.2" y="105.6" width="1.5" height="8.8" fill="#b06a3b" rx="0.4"/>
-  <rect x="273.3" y="107.2" width="1.5" height="5.5" fill="#b06a3b" rx="0.4"/>
-  <rect x="275.4" y="105.9" width="1.5" height="8.2" fill="#b06a3b" rx="0.4"/>
-  <rect x="277.5" y="107.0" width="1.5" height="6.1" fill="#b06a3b" rx="0.4"/>
-  <rect x="279.6" y="105.3" width="1.5" height="9.4" fill="#b06a3b" rx="0.4"/>
-  <rect x="281.7" y="107.5" width="1.5" height="5.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="283.8" y="106.2" width="1.5" height="7.7" fill="#b06a3b" rx="0.4"/>
-  <rect x="285.9" y="106.7" width="1.5" height="6.6" fill="#b06a3b" rx="0.4"/>
+  <rect x="266.00" y="107.8" width="1.5" height="4.4" fill="#b06a3b" rx="266.00"/>
+  <rect x="268.15" y="106.7" width="1.5" height="6.6" fill="#b06a3b" rx="268.15"/>
+  <rect x="270.30" y="105.6" width="1.5" height="8.8" fill="#b06a3b" rx="270.30"/>
+  <rect x="272.45" y="107.2" width="1.5" height="5.5" fill="#b06a3b" rx="272.45"/>
+  <rect x="274.60" y="105.9" width="1.5" height="8.2" fill="#b06a3b" rx="274.60"/>
+  <rect x="276.75" y="107.0" width="1.5" height="6.1" fill="#b06a3b" rx="276.75"/>
   <rect x="282" y="102" width="16" height="16" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
-  <rect x="285.0" y="107.8" width="1.5" height="4.4" fill="#b06a3b" rx="0.4"/>
-  <rect x="287.1" y="106.7" width="1.5" height="6.6" fill="#b06a3b" rx="0.4"/>
-  <rect x="289.2" y="105.6" width="1.5" height="8.8" fill="#b06a3b" rx="0.4"/>
-  <rect x="291.3" y="107.2" width="1.5" height="5.5" fill="#b06a3b" rx="0.4"/>
-  <rect x="293.4" y="105.9" width="1.5" height="8.2" fill="#b06a3b" rx="0.4"/>
-  <rect x="295.5" y="107.0" width="1.5" height="6.1" fill="#b06a3b" rx="0.4"/>
-  <rect x="297.6" y="105.3" width="1.5" height="9.4" fill="#b06a3b" rx="0.4"/>
-  <rect x="299.7" y="107.5" width="1.5" height="5.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="301.8" y="106.2" width="1.5" height="7.7" fill="#b06a3b" rx="0.4"/>
-  <rect x="303.9" y="106.7" width="1.5" height="6.6" fill="#b06a3b" rx="0.4"/>
+  <rect x="284.00" y="107.8" width="1.5" height="4.4" fill="#b06a3b" rx="284.00"/>
+  <rect x="286.15" y="106.7" width="1.5" height="6.6" fill="#b06a3b" rx="286.15"/>
+  <rect x="288.30" y="105.6" width="1.5" height="8.8" fill="#b06a3b" rx="288.30"/>
+  <rect x="290.45" y="107.2" width="1.5" height="5.5" fill="#b06a3b" rx="290.45"/>
+  <rect x="292.60" y="105.9" width="1.5" height="8.2" fill="#b06a3b" rx="292.60"/>
+  <rect x="294.75" y="107.0" width="1.5" height="6.1" fill="#b06a3b" rx="294.75"/>
   <rect x="246" y="120" width="16" height="16" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
-  <rect x="249.0" y="125.8" width="1.5" height="4.4" fill="#b06a3b" rx="0.4"/>
-  <rect x="251.1" y="124.7" width="1.5" height="6.6" fill="#b06a3b" rx="0.4"/>
-  <rect x="253.2" y="123.6" width="1.5" height="8.8" fill="#b06a3b" rx="0.4"/>
-  <rect x="255.3" y="125.2" width="1.5" height="5.5" fill="#b06a3b" rx="0.4"/>
-  <rect x="257.4" y="123.9" width="1.5" height="8.2" fill="#b06a3b" rx="0.4"/>
-  <rect x="259.5" y="125.0" width="1.5" height="6.1" fill="#b06a3b" rx="0.4"/>
-  <rect x="261.6" y="123.3" width="1.5" height="9.4" fill="#b06a3b" rx="0.4"/>
-  <rect x="263.7" y="125.5" width="1.5" height="5.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="265.8" y="124.2" width="1.5" height="7.7" fill="#b06a3b" rx="0.4"/>
-  <rect x="267.9" y="124.7" width="1.5" height="6.6" fill="#b06a3b" rx="0.4"/>
+  <rect x="248.00" y="125.8" width="1.5" height="4.4" fill="#b06a3b" rx="248.00"/>
+  <rect x="250.15" y="124.7" width="1.5" height="6.6" fill="#b06a3b" rx="250.15"/>
+  <rect x="252.30" y="123.6" width="1.5" height="8.8" fill="#b06a3b" rx="252.30"/>
+  <rect x="254.45" y="125.2" width="1.5" height="5.5" fill="#b06a3b" rx="254.45"/>
+  <rect x="256.60" y="123.9" width="1.5" height="8.2" fill="#b06a3b" rx="256.60"/>
+  <rect x="258.75" y="125.0" width="1.5" height="6.1" fill="#b06a3b" rx="258.75"/>
   <rect x="264" y="120" width="16" height="16" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
-  <rect x="267.0" y="125.8" width="1.5" height="4.4" fill="#b06a3b" rx="0.4"/>
-  <rect x="269.1" y="124.7" width="1.5" height="6.6" fill="#b06a3b" rx="0.4"/>
-  <rect x="271.2" y="123.6" width="1.5" height="8.8" fill="#b06a3b" rx="0.4"/>
-  <rect x="273.3" y="125.2" width="1.5" height="5.5" fill="#b06a3b" rx="0.4"/>
-  <rect x="275.4" y="123.9" width="1.5" height="8.2" fill="#b06a3b" rx="0.4"/>
-  <rect x="277.5" y="125.0" width="1.5" height="6.1" fill="#b06a3b" rx="0.4"/>
-  <rect x="279.6" y="123.3" width="1.5" height="9.4" fill="#b06a3b" rx="0.4"/>
-  <rect x="281.7" y="125.5" width="1.5" height="5.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="283.8" y="124.2" width="1.5" height="7.7" fill="#b06a3b" rx="0.4"/>
-  <rect x="285.9" y="124.7" width="1.5" height="6.6" fill="#b06a3b" rx="0.4"/>
+  <rect x="266.00" y="125.8" width="1.5" height="4.4" fill="#b06a3b" rx="266.00"/>
+  <rect x="268.15" y="124.7" width="1.5" height="6.6" fill="#b06a3b" rx="268.15"/>
+  <rect x="270.30" y="123.6" width="1.5" height="8.8" fill="#b06a3b" rx="270.30"/>
+  <rect x="272.45" y="125.2" width="1.5" height="5.5" fill="#b06a3b" rx="272.45"/>
+  <rect x="274.60" y="123.9" width="1.5" height="8.2" fill="#b06a3b" rx="274.60"/>
+  <rect x="276.75" y="125.0" width="1.5" height="6.1" fill="#b06a3b" rx="276.75"/>
   <rect x="282" y="120" width="16" height="16" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
-  <rect x="285.0" y="125.8" width="1.5" height="4.4" fill="#b06a3b" rx="0.4"/>
-  <rect x="287.1" y="124.7" width="1.5" height="6.6" fill="#b06a3b" rx="0.4"/>
-  <rect x="289.2" y="123.6" width="1.5" height="8.8" fill="#b06a3b" rx="0.4"/>
-  <rect x="291.3" y="125.2" width="1.5" height="5.5" fill="#b06a3b" rx="0.4"/>
-  <rect x="293.4" y="123.9" width="1.5" height="8.2" fill="#b06a3b" rx="0.4"/>
-  <rect x="295.5" y="125.0" width="1.5" height="6.1" fill="#b06a3b" rx="0.4"/>
-  <rect x="297.6" y="123.3" width="1.5" height="9.4" fill="#b06a3b" rx="0.4"/>
-  <rect x="299.7" y="125.5" width="1.5" height="5.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="301.8" y="124.2" width="1.5" height="7.7" fill="#b06a3b" rx="0.4"/>
-  <rect x="303.9" y="124.7" width="1.5" height="6.6" fill="#b06a3b" rx="0.4"/>
-  <text x="273" y="172" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">像素 patch，3p² 个值</text>
-  <text x="25" y="222" font-size="8" fill="#3d5568" text-anchor="start" font-weight="400">单元取自原始像素，不经编码器与码本</text>
+  <rect x="284.00" y="125.8" width="1.5" height="4.4" fill="#b06a3b" rx="284.00"/>
+  <rect x="286.15" y="124.7" width="1.5" height="6.6" fill="#b06a3b" rx="286.15"/>
+  <rect x="288.30" y="123.6" width="1.5" height="8.8" fill="#b06a3b" rx="288.30"/>
+  <rect x="290.45" y="125.2" width="1.5" height="5.5" fill="#b06a3b" rx="290.45"/>
+  <rect x="292.60" y="123.9" width="1.5" height="8.2" fill="#b06a3b" rx="292.60"/>
+  <rect x="294.75" y="125.0" width="1.5" height="6.1" fill="#b06a3b" rx="294.75"/>
+  <text x="258" y="165" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">每个 RGB patch 含 3p² 个值</text>
+  <text x="25" y="222" font-size="8" fill="#3d5568" text-anchor="start" font-weight="400">无须潜空间编解码器，可用视觉编码器提取特征</text>
   <text x="324" y="100" font-size="8.2" fill="#3d5568" text-anchor="end" font-weight="600">生成</text>
   <rect x="330" y="84" width="26" height="24" rx="0" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
   <text x="343.0" y="100" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">画</text>
@@ -140,7 +104,7 @@
   <text x="427.0" y="100" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">猫</text>
   <rect x="442" y="84" width="26" height="24" rx="0" fill="#eef2f6" stroke="#8f9aa6" stroke-width="1"/>
   <text x="455.0" y="100" font-size="6.4" fill="#2b333b" text-anchor="middle" font-weight="400">&lt;boi&gt;</text>
-  <rect x="470" y="84" width="26" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
+  <rect x="470" y="84" width="26" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1" stroke-dasharray="4 3"/>
   <rect x="473.0" y="92.0" width="1.5" height="8.0" fill="#b06a3b" rx="0.4"/>
   <rect x="475.1" y="90.0" width="1.5" height="12.0" fill="#b06a3b" rx="0.4"/>
   <rect x="477.2" y="88.0" width="1.5" height="16.0" fill="#b06a3b" rx="0.4"/>
@@ -151,7 +115,7 @@
   <rect x="487.7" y="91.5" width="1.5" height="9.0" fill="#b06a3b" rx="0.4"/>
   <rect x="489.8" y="89.0" width="1.5" height="14.0" fill="#b06a3b" rx="0.4"/>
   <rect x="491.9" y="90.0" width="1.5" height="12.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="498" y="84" width="26" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
+  <rect x="498" y="84" width="26" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1" stroke-dasharray="4 3"/>
   <rect x="501.0" y="92.0" width="1.5" height="8.0" fill="#b06a3b" rx="0.4"/>
   <rect x="503.1" y="90.0" width="1.5" height="12.0" fill="#b06a3b" rx="0.4"/>
   <rect x="505.2" y="88.0" width="1.5" height="16.0" fill="#b06a3b" rx="0.4"/>
@@ -162,7 +126,7 @@
   <rect x="515.7" y="91.5" width="1.5" height="9.0" fill="#b06a3b" rx="0.4"/>
   <rect x="517.8" y="89.0" width="1.5" height="14.0" fill="#b06a3b" rx="0.4"/>
   <rect x="519.9" y="90.0" width="1.5" height="12.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="526" y="84" width="26" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
+  <rect x="526" y="84" width="26" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1" stroke-dasharray="4 3"/>
   <rect x="529.0" y="92.0" width="1.5" height="8.0" fill="#b06a3b" rx="0.4"/>
   <rect x="531.1" y="90.0" width="1.5" height="12.0" fill="#b06a3b" rx="0.4"/>
   <rect x="533.2" y="88.0" width="1.5" height="16.0" fill="#b06a3b" rx="0.4"/>
@@ -173,7 +137,7 @@
   <rect x="543.7" y="91.5" width="1.5" height="9.0" fill="#b06a3b" rx="0.4"/>
   <rect x="545.8" y="89.0" width="1.5" height="14.0" fill="#b06a3b" rx="0.4"/>
   <rect x="547.9" y="90.0" width="1.5" height="12.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="554" y="84" width="26" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
+  <rect x="554" y="84" width="26" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1" stroke-dasharray="4 3"/>
   <rect x="557.0" y="92.0" width="1.5" height="8.0" fill="#b06a3b" rx="0.4"/>
   <rect x="559.1" y="90.0" width="1.5" height="12.0" fill="#b06a3b" rx="0.4"/>
   <rect x="561.2" y="88.0" width="1.5" height="16.0" fill="#b06a3b" rx="0.4"/>
@@ -197,7 +161,6 @@
   <rect x="627.7" y="93.8" width="1.5" height="4.5" fill="#b06a3b" rx="0.4"/>
   <rect x="629.8" y="92.5" width="1.5" height="7.0" fill="#b06a3b" rx="0.4"/>
   <rect x="631.9" y="93.0" width="1.5" height="6.0" fill="#b06a3b" rx="0.4"/>
-  <text x="623.0" y="98" font-size="5.8" fill="#7a5a3b" text-anchor="middle" font-weight="400">mask</text>
   <rect x="638" y="84" width="26" height="24" rx="0" fill="#eef2f6" stroke="#8f9aa6" stroke-width="1"/>
   <text x="651.0" y="100" font-size="6.4" fill="#2b333b" text-anchor="middle" font-weight="400">&lt;eoi&gt;</text>
   <text x="324" y="140" font-size="8.2" fill="#3d5568" text-anchor="end" font-weight="600">理解</text>
@@ -259,7 +222,7 @@
   <rect x="347.7" y="184.3" width="1.5" height="5.4" fill="#b06a3b" rx="0.4"/>
   <rect x="349.8" y="182.8" width="1.5" height="8.4" fill="#b06a3b" rx="0.4"/>
   <rect x="351.9" y="183.4" width="1.5" height="7.2" fill="#b06a3b" rx="0.4"/>
-  <text x="362" y="190" font-size="7.8" fill="#3d5568" text-anchor="start" font-weight="400">像素 patch：输出 3p² 个值</text>
+  <text x="362" y="190" font-size="7.8" fill="#3d5568" text-anchor="start" font-weight="400">像素 patch（干净）</text>
   <rect x="470" y="178" width="26" height="18" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1" stroke-dasharray="4 3"/>
   <rect x="473.0" y="184.6" width="1.5" height="4.8" fill="#b06a3b" rx="0.4"/>
   <rect x="475.1" y="183.4" width="1.5" height="7.2" fill="#b06a3b" rx="0.4"/>
@@ -271,20 +234,20 @@
   <rect x="487.7" y="184.3" width="1.5" height="5.4" fill="#b06a3b" rx="0.4"/>
   <rect x="489.8" y="182.8" width="1.5" height="8.4" fill="#b06a3b" rx="0.4"/>
   <rect x="491.9" y="183.4" width="1.5" height="7.2" fill="#b06a3b" rx="0.4"/>
-  <text x="502" y="190" font-size="7.8" fill="#3d5568" text-anchor="start" font-weight="400">掩码 patch：替换为 mask token</text>
+  <text x="502" y="190" font-size="7.8" fill="#3d5568" text-anchor="start" font-weight="400">含噪 patch（生成目标）</text>
   <rect x="640" y="178" width="26" height="18" rx="0" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
   <text x="672" y="190" font-size="7.8" fill="#3d5568" text-anchor="start" font-weight="400">文本 token</text>
-  <text x="330" y="222" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">掩码式特征学习：部分 patch 换为可学习 mask token，补像素空间缺少的归纳偏置</text>
+  <text x="330" y="222" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">训练时对目标像素加噪，参考图可保留干净像素。推理时从噪声出发。</text>
   <line x1="666" y1="120" x2="692" y2="120" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
   <rect x="700" y="80" width="190" height="100" rx="5" fill="#f4f7f4" stroke="#54a24b" stroke-width="1"/>
   <text x="795" y="102" font-size="9.4" fill="#2b333b" text-anchor="middle" font-weight="600">Transformer 主干</text>
-  <text x="795" y="124" font-size="8.2" fill="#2b333b" text-anchor="middle" font-weight="400">文本因果，图像内双向</text>
-  <text x="795" y="140" font-size="8.2" fill="#2b333b" text-anchor="middle" font-weight="400">理解与生成共用同一组权重</text>
-  <text x="795" y="156" font-size="8.2" fill="#2b333b" text-anchor="middle" font-weight="400">输出端给出干净 patch 预测</text>
-  <text x="700" y="208" font-size="8" fill="#3d5568" text-anchor="start" font-weight="400">损失在速度空间计算，即 x 预测配 v 损失</text>
-  <text x="700" y="222" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">移除块级 AdaLN，时间步以 token 注入并末端调制一次；</text>
-  <text x="700" y="236" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">噪声尺度按 √(N/N0) 随单元数放大</text>
-  <line x1="890" y1="120" x2="940" y2="120" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
+  <text x="795" y="124" font-size="8.2" fill="#2b333b" text-anchor="middle" font-weight="400">图示文本因果、图像内双向</text>
+  <text x="795" y="140" font-size="8.2" fill="#2b333b" text-anchor="middle" font-weight="400">可共享权重或分设模态专家</text>
+  <text x="795" y="156" font-size="8.2" fill="#2b333b" text-anchor="middle" font-weight="400">预测干净像素、噪声或速度</text>
+  <text x="700" y="208" font-size="8" fill="#3d5568" text-anchor="start" font-weight="400">例如，Tuna-2 预测干净像素并换算为速度</text>
+  <text x="700" y="222" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">训练目标可在速度空间计算。</text>
+  <text x="700" y="236" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">HiUni 在主干末端做一次时间步调制。</text>
+  <line x1="894" y1="120" x2="916" y2="120" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
   <rect x="946" y="84" width="30" height="20" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
   <rect x="949.0" y="92.6" width="1.5" height="2.8" fill="#b06a3b" rx="0.4"/>
   <rect x="951.1" y="91.9" width="1.5" height="4.2" fill="#b06a3b" rx="0.4"/>
@@ -453,43 +416,44 @@
   <text x="940" y="96" font-size="7.4" fill="#3d5568" text-anchor="end" font-weight="400">噪声</text>
   <text x="940" y="122" font-size="7.4" fill="#3d5568" text-anchor="end" font-weight="400">…</text>
   <text x="940" y="148" font-size="7.4" fill="#3d5568" text-anchor="end" font-weight="400">干净</text>
-  <text x="946" y="176" font-size="8" fill="#3d5568" text-anchor="start" font-weight="400">固定步数，与图像面积无关</text>
-  <path d="M 1150 146 L 1150 70 L 483.0 70 L 483.0 82" fill="none" stroke="#b06a3b" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#ab)"/>
-  <text x="815" y="65" font-size="8" fill="#7a5a3b" text-anchor="middle" font-weight="400">生成完成后以干净 patch 入列，作后续上下文</text>
-  <path d="M 30 120 L 12 120 L 12 246 L 285 246 L 285 260" fill="none" stroke="#b06a3b" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#ab)"/>
-  <text x="150" y="240" font-size="8" fill="#7a5a3b" text-anchor="middle" font-weight="400">浅层 patch 嵌入经瓶颈门控并入解码头</text>
-  <line x1="20" y1="258" x2="1160" y2="258" stroke="#e1e5ea" stroke-width="1"/>
+  <text x="946" y="176" font-size="8" fill="#3d5568" text-anchor="start" font-weight="400">推理时可设置采样步数</text>
+  <path d="M 1140 146 L 1150 146 L 1150 70 L 483.0 70 L 483.0 82" fill="none" stroke="#b06a3b" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#ab)"/>
+  <text x="815" y="65" font-size="8" fill="#7a5a3b" text-anchor="middle" font-weight="400">生成结果可作为后续图文的上下文</text>
+  <path d="M 27 120 L 12 120 L 12 246 L 285 246 L 285 259" fill="none" stroke="#b06a3b" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#ab)"/>
+  <text x="150" y="240" font-size="8" fill="#7a5a3b" text-anchor="middle" font-weight="400">HiUni 将浅层特征经 HiGate 送入预测头</text>
+  <line x1="20" y1="258" x2="274" y2="258" stroke="#e1e5ea" stroke-width="1"/>
+  <line x1="296" y1="258" x2="1160" y2="258" stroke="#e1e5ea" stroke-width="1"/>
   <text x="20" y="294" font-size="8.2" fill="#3d5568" text-anchor="start" font-weight="400">逐位置输出</text>
   <rect x="110" y="274" width="24" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
-  <rect x="113.0" y="282.0" width="1.5" height="8.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="115.1" y="280.0" width="1.5" height="12.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="117.2" y="278.0" width="1.5" height="16.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="119.3" y="281.0" width="1.5" height="10.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="121.4" y="278.5" width="1.5" height="15.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="123.5" y="280.5" width="1.5" height="11.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="125.6" y="277.5" width="1.5" height="17.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="127.7" y="281.5" width="1.5" height="9.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="129.8" y="279.0" width="1.5" height="14.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="131.9" y="280.0" width="1.5" height="12.0" fill="#b06a3b" rx="0.4"/>
+  <rect x="112.00" y="282.0" width="1.5" height="8.0" fill="#b06a3b" rx="112.00"/>
+  <rect x="113.85" y="280.0" width="1.5" height="12.0" fill="#b06a3b" rx="113.85"/>
+  <rect x="115.70" y="278.0" width="1.5" height="16.0" fill="#b06a3b" rx="115.70"/>
+  <rect x="117.55" y="281.0" width="1.5" height="10.0" fill="#b06a3b" rx="117.55"/>
+  <rect x="119.40" y="278.5" width="1.5" height="15.0" fill="#b06a3b" rx="119.40"/>
+  <rect x="121.25" y="280.5" width="1.5" height="11.0" fill="#b06a3b" rx="121.25"/>
+  <rect x="123.10" y="277.5" width="1.5" height="17.0" fill="#b06a3b" rx="123.10"/>
+  <rect x="124.95" y="281.5" width="1.5" height="9.0" fill="#b06a3b" rx="124.95"/>
+  <rect x="126.80" y="279.0" width="1.5" height="14.0" fill="#b06a3b" rx="126.80"/>
+  <rect x="128.65" y="280.0" width="1.5" height="12.0" fill="#b06a3b" rx="128.65"/>
   <rect x="136" y="274" width="24" height="24" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
-  <rect x="139.0" y="282.0" width="1.5" height="8.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="141.1" y="280.0" width="1.5" height="12.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="143.2" y="278.0" width="1.5" height="16.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="145.3" y="281.0" width="1.5" height="10.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="147.4" y="278.5" width="1.5" height="15.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="149.5" y="280.5" width="1.5" height="11.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="151.6" y="277.5" width="1.5" height="17.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="153.7" y="281.5" width="1.5" height="9.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="155.8" y="279.0" width="1.5" height="14.0" fill="#b06a3b" rx="0.4"/>
-  <rect x="157.9" y="280.0" width="1.5" height="12.0" fill="#b06a3b" rx="0.4"/>
+  <rect x="138.00" y="282.0" width="1.5" height="8.0" fill="#b06a3b" rx="138.00"/>
+  <rect x="139.85" y="280.0" width="1.5" height="12.0" fill="#b06a3b" rx="139.85"/>
+  <rect x="141.70" y="278.0" width="1.5" height="16.0" fill="#b06a3b" rx="141.70"/>
+  <rect x="143.55" y="281.0" width="1.5" height="10.0" fill="#b06a3b" rx="143.55"/>
+  <rect x="145.40" y="278.5" width="1.5" height="15.0" fill="#b06a3b" rx="145.40"/>
+  <rect x="147.25" y="280.5" width="1.5" height="11.0" fill="#b06a3b" rx="147.25"/>
+  <rect x="149.10" y="277.5" width="1.5" height="17.0" fill="#b06a3b" rx="149.10"/>
+  <rect x="150.95" y="281.5" width="1.5" height="9.0" fill="#b06a3b" rx="150.95"/>
+  <rect x="152.80" y="279.0" width="1.5" height="14.0" fill="#b06a3b" rx="152.80"/>
+  <rect x="154.65" y="280.0" width="1.5" height="12.0" fill="#b06a3b" rx="154.65"/>
   <line x1="164" y1="286" x2="184" y2="286" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
   <rect x="190" y="262" width="190" height="46" rx="5" fill="#ffffff" stroke="#8f9aa6" stroke-width="1" stroke-dasharray="4 3"/>
-  <text x="285" y="276" font-size="8.6" fill="#2b333b" text-anchor="middle" font-weight="600">解码头</text>
-  <text x="285" y="290" font-size="7.6" fill="#2b333b" text-anchor="middle" font-weight="400">线性或感知机直出，容量最轻</text>
-  <text x="285" y="302" font-size="7.6" fill="#2b333b" text-anchor="middle" font-weight="400">多级头先粗网格预测再联合精修</text>
+  <text x="285" y="276" font-size="8.6" fill="#2b333b" text-anchor="middle" font-weight="600">像素预测头</text>
+  <text x="285" y="290" font-size="7.6" fill="#2b333b" text-anchor="middle" font-weight="400">可采用线性层或多层感知机</text>
+  <text x="285" y="302" font-size="7.6" fill="#2b333b" text-anchor="middle" font-weight="400">Beers 先分级预测，再联合精修</text>
   <line x1="384" y1="286" x2="404" y2="286" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
   <rect x="408" y="266" width="40" height="40" rx="0" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
   <line x1="428.0" y1="266" x2="428.0" y2="306" stroke="#a9c1de" stroke-width="0.8"/>
   <line x1="408" y1="286.0" x2="448" y2="286.0" stroke="#a9c1de" stroke-width="0.8"/>
-  <text x="458" y="294" font-size="8.2" fill="#3d5568" text-anchor="start" font-weight="400">按网格反 patch 化拼成整图，patch 边界由精修块处理</text>
+  <text x="458" y="294" font-size="8.2" fill="#3d5568" text-anchor="start" font-weight="400">将各位置的像素预测按原网格拼合，采样结束后直接得到图像。</text>
 </svg>

@@ -8,7 +8,7 @@ from atlas import ROOT, ENGINE, SITE, discover, build
 def snapshot(root):
     notes=list(discover(root))
     files=[root/'README.md',*notes]
-    for folder in {root/p.relative_to(root).parts[0] for p in notes}:
+    for folder in [root/'assets', *{root/p.relative_to(root).parts[0] for p in notes}]:
         files.extend(p for p in folder.rglob('*') if p.suffix.lower() in {'.svg','.png','.jpg','.jpeg','.webp','.gif','.avif'})
     files.extend(p for p in SITE.rglob('*') if p.suffix in {'.js','.scss','.css','.yaml'})
     return {str(f):(f.stat().st_mtime_ns,f.stat().st_size) for f in files if f.is_file()}

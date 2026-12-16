@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="266" viewBox="0 0 800 266" font-family="PingFang SC, Hiragino Sans GB, Arial, sans-serif"><title>InternVL 2.5 的训练阶段与视觉编码器复用</title><defs><marker id="end" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#637b91"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<rect x="429" y="13" width="18" height="18" rx="4" fill="#e8edf2"/>
+<text x="467" y="28" text-anchor="middle" font-size="16" font-weight="400" fill="#20374e">冻结</text>
+<rect x="562" y="13" width="18" height="18" rx="4" fill="#ffebcc"/>
+<text x="600" y="28" text-anchor="middle" font-size="16" font-weight="400" fill="#20374e">更新</text>
+<rect x="695" y="13" width="18" height="18" rx="4" fill="#dcf4ed"/>
+<text x="733" y="28" text-anchor="middle" font-size="16" font-weight="400" fill="#20374e">复用</text>
+<text x="244" y="64" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">连接器 warm-up</text>
+<rect x="150" y="82" width="60" height="44" rx="8" fill="#e8edf2"/>
+<text x="180.0" y="110.0" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">ViT</text>
+<rect x="213" y="82" width="60" height="44" rx="8" fill="#ffebcc"/>
+<text x="243.0" y="110.0" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">MLP</text>
+<rect x="276" y="82" width="60" height="44" rx="8" fill="#e8edf2"/>
+<text x="306.0" y="110.0" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">LLM</text>
+<path d="M339 104 L361 104" stroke="#637b91" stroke-width="2" marker-end="url(#end)"/>
+<rect x="150" y="201" width="60" height="44" rx="8" fill="#dcf4ed"/>
+<text x="180.0" y="229.0" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">ViT</text>
+<rect x="213" y="201" width="60" height="44" rx="8" fill="#ffebcc"/>
+<text x="243.0" y="229.0" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">MLP</text>
+<rect x="276" y="201" width="60" height="44" rx="8" fill="#e8edf2"/>
+<text x="306.0" y="229.0" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">LLM</text>
+<path d="M339 223 L361 223" stroke="#637b91" stroke-width="2" marker-end="url(#end)"/>
+<text x="460" y="64" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">视觉增量训练</text>
+<rect x="366" y="82" width="60" height="44" rx="8" fill="#ffebcc"/>
+<text x="396.0" y="110.0" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">ViT</text>
+<rect x="429" y="82" width="60" height="44" rx="8" fill="#ffebcc"/>
+<text x="459.0" y="110.0" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">MLP</text>
+<rect x="492" y="82" width="60" height="44" rx="8" fill="#e8edf2"/>
+<text x="522.0" y="110.0" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">LLM</text>
+<path d="M555 104 L577 104" stroke="#637b91" stroke-width="2" marker-end="url(#end)"/>
+<rect x="366" y="201" width="188" height="44" rx="8" fill="#dcf4ed"/>
+<text x="460.0" y="229.0" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">跳过增量训练</text>
+<path d="M555 223 L577 223" stroke="#637b91" stroke-width="2" marker-end="url(#end)"/>
+<text x="676" y="64" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">指令微调</text>
+<rect x="582" y="82" width="60" height="44" rx="8" fill="#ffebcc"/>
+<text x="612.0" y="110.0" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">ViT</text>
+<rect x="645" y="82" width="60" height="44" rx="8" fill="#ffebcc"/>
+<text x="675.0" y="110.0" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">MLP</text>
+<rect x="708" y="82" width="60" height="44" rx="8" fill="#ffebcc"/>
+<text x="738.0" y="110.0" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">LLM</text>
+<rect x="582" y="201" width="60" height="44" rx="8" fill="#ffebcc"/>
+<text x="612.0" y="229.0" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">ViT</text>
+<rect x="645" y="201" width="60" height="44" rx="8" fill="#ffebcc"/>
+<text x="675.0" y="229.0" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">MLP</text>
+<rect x="708" y="201" width="60" height="44" rx="8" fill="#ffebcc"/>
+<text x="738.0" y="229.0" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">LLM</text>
+<text x="73" y="110" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">8B / 26B</text>
+<text x="73" y="229" text-anchor="middle" font-size="17" font-weight="600" fill="#20374e">更大模型</text>
+<path d="M396 127 V162 H180 V195" fill="none" stroke="#138373" stroke-width="2" marker-end="url(#end)"/>
+<text x="543" y="169" text-anchor="middle" font-size="16" font-weight="600" fill="#138373">迁移已训练的视觉编码器</text></svg>

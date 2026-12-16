@@ -5,17 +5,17 @@
 
   <!-- 列头 -->
   <text x="311" y="84" font-size="12" text-anchor="middle" fill="#333" font-weight="600">离散码本索引</text>
-  <text x="311" y="100" font-size="9.5" text-anchor="middle" fill="#8a9099">词表区间上的整数</text>
+  <text x="311" y="100" font-size="9.5" text-anchor="middle" fill="#8a9099">有限码本中的整数索引</text>
   <text x="607" y="84" font-size="12" text-anchor="middle" fill="#333" font-weight="600">连续向量</text>
   <text x="607" y="100" font-size="9.5" text-anchor="middle" fill="#8a9099">潜变量、语义特征或码本嵌入</text>
   <text x="903" y="84" font-size="12" text-anchor="middle" fill="#333" font-weight="600">像素 patch</text>
-  <text x="903" y="100" font-size="9.5" text-anchor="middle" fill="#8a9099">无编码器与码本</text>
+  <text x="903" y="100" font-size="9.5" text-anchor="middle" fill="#8a9099">直接在像素空间建模</text>
 
   <!-- 行标签 -->
   <text x="147" y="166" font-size="12" text-anchor="end" fill="#5b4a86" font-weight="600">自回归</text>
-  <text x="147" y="183" font-size="9.5" text-anchor="end" fill="#8a9099">按位置链式分解，链长随顺序而定</text>
+  <text x="147" y="183" font-size="9.5" text-anchor="end" fill="#8a9099">按位置或分组作链式分解</text>
   <text x="147" y="316" font-size="12" text-anchor="end" fill="#1f6f70" font-weight="600">扩散</text>
-  <text x="147" y="333" font-size="9.5" text-anchor="end" fill="#8a9099">按噪声级分解，固定步数求解</text>
+  <text x="147" y="333" font-size="9.5" text-anchor="end" fill="#8a9099">按噪声水平或掩码轮次更新</text>
   <text x="147" y="456" font-size="12" text-anchor="end" fill="#8d3a63" font-weight="600">外接扩散</text>
   <text x="147" y="473" font-size="9.5" text-anchor="end" fill="#8a9099">主干只提供条件</text>
 
@@ -24,18 +24,18 @@
   <rect x="165" y="118" width="4" height="132" rx="2" fill="#5b4a86"/>
   <text x="311" y="156" font-size="14" text-anchor="middle" fill="#3f3260" font-weight="600">离散自回归</text>
   <text x="311" y="174" font-size="9.5" text-anchor="middle" fill="#6f6490">Discrete autoregressive</text>
-  <text x="311" y="198" font-size="10" text-anchor="middle" fill="#44444f">逐位置交叉熵，码本并入词表</text>
+  <text x="311" y="198" font-size="10" text-anchor="middle" fill="#44444f">逐位置预测下一个码本索引</text>
   <text x="311" y="226" font-size="9" text-anchor="middle" fill="#7a7a85">例：Chameleon、Emu3、Emu3.5</text>
 
   <rect x="461" y="118" width="288" height="132" rx="7" fill="#f5f2fa" stroke="#c9bee0"/>
   <rect x="461" y="118" width="4" height="132" rx="2" fill="#5b4a86"/>
   <text x="607" y="156" font-size="14" text-anchor="middle" fill="#3f3260" font-weight="600">连续自回归</text>
   <text x="607" y="174" font-size="9.5" text-anchor="middle" fill="#6f6490">Continuous autoregressive</text>
-  <text x="607" y="198" font-size="10" text-anchor="middle" fill="#44444f">逐位置密度，由去噪头或回归头给出</text>
+  <text x="607" y="198" font-size="10" text-anchor="middle" fill="#44444f">逐位置预测下一个连续向量</text>
   <text x="607" y="226" font-size="9" text-anchor="middle" fill="#7a7a85">例：Emu2、MetaMorph、Ming-UniVision</text>
 
   <rect x="757" y="118" width="288" height="132" rx="7" fill="#fafbfc" stroke="#d5dae0" stroke-dasharray="4 4"/>
-  <text x="901" y="196" font-size="9" text-anchor="middle" fill="#b3bac1">自回归 × 像素 patch</text>
+  <text x="901" y="196" font-size="9" text-anchor="middle" fill="#b3bac1">自回归 × 像素 patch（本文未单列）</text>
 
   <!-- 第二行 -->
   <rect x="165" y="274" width="288" height="132" rx="7" fill="#eef7f7" stroke="#b2d7d7"/>
@@ -49,14 +49,14 @@
   <rect x="461" y="274" width="4" height="132" rx="2" fill="#1f6f70"/>
   <text x="607" y="312" font-size="14" text-anchor="middle" fill="#17555a" font-weight="600">连续扩散</text>
   <text x="607" y="330" font-size="9.5" text-anchor="middle" fill="#4d8a8b">Continuous diffusion</text>
-  <text x="607" y="354" font-size="10" text-anchor="middle" fill="#44444f">含噪 latent 进主干，图像段内双向</text>
+  <text x="607" y="354" font-size="10" text-anchor="middle" fill="#44444f">主干迭代更新含噪潜变量</text>
   <text x="607" y="382" font-size="9" text-anchor="middle" fill="#7a7a85">例：Transfusion、BAGEL、Fuxi</text>
 
   <rect x="757" y="274" width="288" height="132" rx="7" fill="#eef7f7" stroke="#b2d7d7"/>
   <rect x="757" y="274" width="4" height="132" rx="2" fill="#1f6f70"/>
   <text x="901" y="312" font-size="14" text-anchor="middle" fill="#17555a" font-weight="600">像素扩散</text>
   <text x="901" y="330" font-size="9.5" text-anchor="middle" fill="#4d8a8b">Pixel diffusion</text>
-  <text x="901" y="354" font-size="10" text-anchor="middle" fill="#44444f">像素 patch 直入直出，无码本无 VAE</text>
+  <text x="901" y="354" font-size="10" text-anchor="middle" fill="#44444f">直接更新像素，无须潜空间编解码器</text>
   <text x="901" y="382" font-size="9" text-anchor="middle" fill="#7a7a85">例：Tuna-2、SenseNova-U1、Beers</text>
 
   <!-- 第三行：不按视觉 token 取值区分 -->
@@ -64,6 +64,6 @@
   <rect x="165" y="430" width="4" height="112" rx="2" fill="#8d3a63"/>
   <text x="609" y="464" font-size="14" text-anchor="middle" fill="#6d2749" font-weight="600">外接扩散</text>
   <text x="609" y="481" font-size="9.5" text-anchor="middle" fill="#9a6480">External diffusion</text>
-  <text x="609" y="505" font-size="10" text-anchor="middle" fill="#44444f">视觉 token 不进入主干序列，像素由独立扩散网络按条件产出，不取上述任一取值</text>
+  <text x="609" y="505" font-size="10" text-anchor="middle" fill="#44444f">主干提供生成条件，独立扩散模型迭代更新目标图像的含噪表示。参考图仍可进入主干。</text>
   <text x="609" y="526" font-size="9" text-anchor="middle" fill="#7a6a72">例：GILL、DreamLLM、NExT-GPT、SEED-X、MetaQueries、OmniGen2</text>
 </svg>

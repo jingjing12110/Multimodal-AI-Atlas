@@ -116,3 +116,147 @@ if(location.hostname==='127.0.0.1' && !window.atlasPolling){
   }catch{}
  },1050)
 }
+
+// Enhance only the landing page. The full README remains available without JS.
+;(() => {
+  const sprites = [
+    ['..bbbb..bbbb..','.bccccbbccccb.','.bwwwwbbwwwwb.','.bwccwbbwccwb.','.bwwwwbbwwwwb.','.bwccwbbwccwb.','.bwwwwbbwwwwb.','.bccccbbccccb.','..bbbbbbbbbb..','......bb......'],
+    ['....rrrr....aa','..rrwwwwrr.aa.','.rwwrrrrwwaa..','.rwrwwwwraa...','rwrwrrrrarwr..','rwrwrraawrwr..','rwrwrrrrwrwr..','.rwrwwwwrwr...','.rwwrrrrwwr...','..rrwwwwrr....','....rrrr......'],
+    ['......aa......','......bb......','...bbbbbbbb...','..bwwwwwwwwb..','..bbbbbbbbbb..','.cbbbcbbcbbbc.','.cbbbcbbcbbbc.','..bbbbbbbbbb..','...bwwwwwwb...','...bbbbbbbb...','....c....c....']
+  ]
+  function pixel(rows) {
+    const colors = {b:'#154679', c:'#29b4b3', a:'#e4a02d', w:'#f9ffff', r:'#e87860'}
+    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg')
+    svg.setAttribute('viewBox','0 0 14 '+rows.length)
+    svg.setAttribute('aria-hidden','true')
+    svg.setAttribute('shape-rendering','crispEdges')
+    rows.forEach((row,y)=>[...row].forEach((c,x)=>{
+      if(colors[c]) svg.insertAdjacentHTML('beforeend','<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+colors[c]+'"/>')
+    }))
+    return svg
+  }
+
+  function mountPortal() {
+    const root = document.querySelector('body[data-slug="index"] article .markdown-rendered')
+    if(!root) { document.body.classList.remove('portal-ready'); return }
+    if(root.querySelector('.portal-tabs')) return
+    const blocks = [...root.children]
+    const position = selector => blocks.findIndex(el => el.querySelector(selector))
+    const indices = ['#mllm-family','h3[id$="study-notes"]','h3[id$="model-timelines"]','h3[id$="technical-comparisons"]'].map(position)
+    const table = root.querySelector('table:has(th:nth-child(3))')
+    const header = document.querySelector('.sidebar.left')
+    if(!root.querySelector('img[src*="atlas-banner"]') || !table || indices.some((v,i)=>v<0 || (i && v<=indices[i-1]))) return
+    if(!header.querySelector('.portal-git')) header.insertAdjacentHTML('beforeend','<a class="portal-git" href="https://github.com/jingjing12110/Multimodal-AI-Atlas">GitHub ↗</a>')
+    if(!header.querySelector('.portal-style')) header.insertAdjacentHTML('beforeend',
+      '<button class="portal-style" popovertarget="atlas-panel" aria-label="阅读样式" title="阅读样式">Aa</button>')
+    const intro = root.querySelector('blockquote')?.textContent.trim() || ''
+    const rows = Array.from(table.tBodies[0].rows)
+    const topics = document.createElement('div')
+    topics.className = 'portal-topics'
+    topics.innerHTML = '<button type="button"><span>MLLM Family<small>'+rows.length+' Notes</small></span><b>↓</b></button><div><span>Post-Training<small>0 Notes</small></span></div><div><span>Multimodal Agents<small>0 Notes</small></span></div>'
+    ;[...topics.children].forEach((el,i)=>el.prepend(pixel(sprites[i])))
+    const summary = document.createElement('details')
+    summary.className = 'portal-summary'
+    summary.innerHTML = '<summary>About the Notes · 研究范围与分析维度</summary>'
+    const banner = root.querySelector('img[src*="atlas-banner"]')?.closest('.el-p')
+    if(!banner) return
+    banner.classList.add('portal-banner')
+    const tagline = document.createElement('div')
+    tagline.className = 'portal-intro'
+    tagline.textContent = intro
+    for(const el of blocks.slice(0,indices[0])) if(el!==banner) el.remove()
+    banner.after(tagline,topics,summary)
+    summary.append(...blocks.slice(indices[0]+2,indices[1]).filter(el=>!el.querySelector('#notes-index')))
+    blocks[indices[0]].remove()
+    blocks[indices[0]+1].remove()
+    const nav = document.createElement('div')
+    nav.className = 'portal-tabs'
+    nav.id = 'mllm-family'
+    nav.setAttribute('role','tablist')
+    nav.setAttribute('aria-label','MLLM Family')
+    summary.after(nav)
+    const keys = ['notes-index','timelines','comparisons']
+    const panels = []
+    const titles = ['Study Notes','Model Timelines','Technical Comparisons']
+    const end = blocks.findIndex((el,i)=>i>indices[3] && el.querySelector('h2,#feedback'))
+    for(let i=0;i<3;i++) {
+      const btn = document.createElement('button')
+      btn.id = 'tab-'+keys[i]
+      btn.setAttribute('role','tab')
+      btn.setAttribute('aria-controls',keys[i])
+      btn.textContent = titles[i]
+      nav.append(btn)
+      const panel = document.createElement('section')
+      panel.className = 'portal-panel'
+      panel.id = keys[i]
+      panel.setAttribute('role','tabpanel')
+      panel.setAttribute('aria-labelledby',btn.id)
+      const start = indices[i+1]
+      blocks[start].replaceWith(panel)
+      panel.append(...blocks.slice(start+1,indices[i+2] ?? (end<0?blocks.length:end)))
+      panels.push(panel)
+      btn.onclick = ()=>select(i)
+      btn.onkeydown = e=>{
+        const next = {ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2}[e.key]
+        if(next===undefined) return
+        e.preventDefault()
+        select(next)
+        nav.children[next].focus()
+      }
+    }
+    function select(i) {
+      panels.forEach((panel,j)=>{
+        panel.hidden = j!==i
+        nav.children[j].setAttribute('aria-selected',j===i)
+        nav.children[j].tabIndex = j===i?0:-1
+      })
+    }
+    topics.firstChild.onclick = ()=>{
+      select(0)
+      nav.scrollIntoView({block:'start'})
+      nav.firstChild.focus({preventScroll:true})
+    }
+    const filters = document.createElement('div')
+    filters.className = 'portal-filters'
+    filters.innerHTML = '<input type="search" aria-label="搜索笔记索引" placeholder="搜索模型、版本或技术关键词…"><select aria-label="筛选笔记类别"><option value="">全部类别</option><option>开源模型</option><option>研究专题</option><option>闭源模型</option></select><output aria-live="polite"></output>'
+    const [input,category,count] = filters.children
+    const empty = document.createElement('div')
+    empty.className = 'portal-empty'
+    empty.innerHTML = '没有匹配的笔记。 <button>清除筛选</button>'
+    panels[0].prepend(filters)
+    panels[0].append(empty)
+    function filter() {
+      const terms = input.value.trim().toLowerCase().split(/\s+/)
+      let total = 0
+      for(const row of rows) {
+        const number = Number(row.querySelector('a')?.getAttribute('href').match(/(\d+)-/)?.[1])
+        const group = number<=6?1:number<=9?2:3
+        row.hidden = !!((category.selectedIndex && group!==category.selectedIndex) ||
+          !terms.every(term=>row.textContent.toLowerCase().includes(term)))
+        if(!row.hidden) total++
+      }
+      count.textContent = total+' / '+rows.length+' 篇'
+      empty.hidden = total>0
+    }
+    filters.oninput = filter
+    category.onchange = filter
+    empty.firstElementChild.onclick = ()=>{input.value='';category.selectedIndex=0;filter();input.focus()}
+    filter()
+    panels.slice(1).forEach(panel=>panel.querySelectorAll('img').forEach(img=>{
+      img.tabIndex = 0
+      img.setAttribute('role','button')
+      img.title = '点击放大'
+      img.onkeydown = e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();img.click()}}
+    }))
+    const hash = location.hash.slice(1)
+    const initial = keys.indexOf(hash)
+    select(initial<0?0:initial)
+    summary.id='about-the-notes'
+    if(hash===summary.id) summary.open=true
+    if(initial>=0 || hash===nav.id) nav.scrollIntoView()
+    root.classList.add('portal')
+    document.body.classList.add('portal-ready')
+  }
+  document.addEventListener('nav',mountPortal)
+  mountPortal()
+})()

@@ -7,7 +7,7 @@ diagrams: white background, #EEF2F7 stage boxes, #F58518 train-state,
 #D5D9DF frozen, PingFang font stack, annotations inside the figure.
 
   token_scaling.svg       visual token 数随图像边长变化的四种契约
-  training_freeze.svg     各家族预训练阶段的可训练模块
+  training_freeze.svg     各家族不同训练阶段的可训练模块
   arch_convergence.svg    encoder / connector / LLM 三槽位的平行坐标
 
 Run:  python3 assets/common/mk_overview_figs.py
@@ -107,9 +107,8 @@ def token_scaling():
 
     out = head(
         W, H,
-        "视觉 token 数随图像边长的增长契约",
-        "方形输入，边长 256 至 2,048 px。纵轴为 token 数，横轴为边长。四种契约的差异在 1,024² 处不可见，"
-        "在两端才显现。")
+        "图像边长与视觉 token 数量",
+        "方形输入，边长 256 至 2,048 px。纵轴为 token 数，横轴为边长。比较按 patch、图块与分辨率档位计量的差异。")
 
     # 网格与坐标轴
     for v in range(0, 6000, 1000):
@@ -171,7 +170,7 @@ def token_scaling():
     ly = 540
     items = (
         ("#4C78A8", "0", "Claude：28 px patch 覆盖，无乘数"),
-        ("#C98F42", "0", "GPT（5.2 及之后）：32 px patch，patch 数 × 1.2 上取整"),
+        ("#C98F42", "0", "GPT 示例：32 px patch，patch 数 × 1.2 上取整"),
         ("#57A39D", "0", "Gemini tile 制：384 px 阈值后按 768² 切块，每块 258"),
         ("#B85C0F", "6 4", "Gemini 档位制：token 数由 media_resolution 给定，与尺寸无关"),
     )
@@ -182,7 +181,7 @@ def token_scaling():
         out.append(text(96, y, label, size=12, fill=SUB))
 
     out.append(text(46, 636,
-                    "假设：方形输入、单块图像、无 tile 上限与 patch 预算截断；GPT 取 5.2 及之后的 patch 制。",
+                    "示意计算未考虑缩放、长边上限或 patch 预算。GPT 示例系数取 1.2，实际值随型号与档位变化。",
                     size=11, fill=MUTE))
     save("token_scaling.svg", out)
 
@@ -249,7 +248,7 @@ def training_freeze():
     x_start = name_x + name_w + 22
     content_right = x_start + (NCOL - 1) * (cell_w + cell_gap) + cell_w
 
-    title, sub = ("预训练阶段的可训练模块",
+    title, sub = ("不同训练阶段的可训练模块",
                   "每格内三个方块依次为 ViT、connector、LLM；橙为可训练，灰为冻结，"
                   "空白为该模型无此模块或未披露。")
     W = round(max(content_right + MARGIN,
@@ -309,13 +308,13 @@ def training_freeze():
                     size=12, fill=SUB))
 
     out.append(text(MARGIN, ly + 40,
-                    "ViT 全程冻结只剩两例：LLaVA-1.5 的指令阶段与 Gemma 4。",
+                    "LLaVA-1.5 的两个阶段均冻结 ViT，指令阶段开始更新语言模型。",
                     size=11, fill=MUTE))
     out.append(text(MARGIN, ly + 60,
-                    "先只训 connector、随后全参数训练，是其余各家的共同形状。",
+                    "对比 Molmo，图中两个阶段均联合更新三个模块。",
                     size=11, fill=MUTE))
     out.append(text(MARGIN, ly + 80,
-                    "细节见各家族页 §2.1；本图只取 00 页总表所列版本。",
+                    "各行按模型自身的训练顺序排列，同一列的训练目标可能不同。",
                     size=11, fill=MUTE))
     save("training_freeze.svg", out)
 

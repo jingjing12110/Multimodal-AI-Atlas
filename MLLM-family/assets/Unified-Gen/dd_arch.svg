@@ -10,7 +10,7 @@
   <rect x="0" y="0" width="1180" height="332" fill="#ffffff"/>
   <text x="590.0" y="24" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="600">离散扩散　主干在整段图像或当前块内并行预测被掩索引，逐轮确定各位置的取值</text>
   <text x="25" y="54" font-size="10.5" fill="#8a9099" font-weight="600">① 图像变为码本索引</text>
-  <text x="330" y="54" font-size="10.5" fill="#8a9099" font-weight="600">② 图文序列（整段解掩示例）</text>
+  <text x="330" y="54" font-size="10.5" fill="#8a9099" font-weight="600">② 图文序列（共用码本、整段解掩示例）</text>
   <text x="716" y="54" font-size="10.5" fill="#8a9099" font-weight="600">③ 主干 Transformer</text>
   <text x="954" y="54" font-size="10.5" fill="#8a9099" font-weight="600">④ 逐轮解掩</text>
   <rect x="30" y="80" width="84" height="84" rx="0" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
@@ -44,8 +44,8 @@
   <text x="198" y="182" font-size="8.2" fill="#2b333b" text-anchor="middle" font-weight="400">码本索引网格</text>
   <text x="25" y="222" font-size="8" fill="#3d5568" text-anchor="start" font-weight="400">重建型或语义型码本</text>
   <line x1="248" y1="122" x2="326" y2="122" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
-  <text x="285" y="104" font-size="7" fill="#3d5568" text-anchor="middle" font-weight="400">训练与</text>
-  <text x="285" y="114" font-size="7" fill="#3d5568" text-anchor="middle" font-weight="400">理解时</text>
+  <text x="285" y="102" font-size="7" fill="#3d5568" text-anchor="middle" font-weight="400">训练与</text>
+  <text x="285" y="112" font-size="7" fill="#3d5568" text-anchor="middle" font-weight="400">理解时</text>
   <text x="324" y="100" font-size="8.2" fill="#3d5568" text-anchor="end" font-weight="600">生成</text>
   <rect x="330" y="84" width="28" height="24" rx="0" fill="#e8f0fb" stroke="#4c78a8" stroke-width="1"/>
   <text x="344.0" y="100" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">画</text>
@@ -90,7 +90,7 @@
   <text x="614.0" y="140" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">么</text>
   <rect x="630" y="124" width="28" height="24" rx="0" fill="#ffffff" stroke="#4c78a8" stroke-width="1" stroke-dasharray="4 3"/>
   <text x="644.0" y="140" font-size="8" fill="#2b333b" text-anchor="middle" font-weight="400">?</text>
-  <text x="330" y="166" font-size="8" fill="#3d5568" text-anchor="start" font-weight="400">生成时从全掩图像段开始　理解时读取已编码索引</text>
+  <text x="330" y="166" font-size="8" fill="#3d5568" text-anchor="start" font-weight="400">图示从全掩状态生成图像，理解时读取码本索引</text>
   <text x="330" y="222" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">文本采用自回归或掩码扩散</text>
   <line x1="662" y1="122" x2="712" y2="122" stroke="#5a6570" stroke-width="1.1" marker-end="url(#ag)"/>
   <rect x="716" y="80" width="200" height="84" rx="5" fill="#f4f7f4" stroke="#54a24b" stroke-width="1"/>
@@ -122,9 +122,9 @@
   <rect x="1074" y="136" width="32" height="20" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
   <rect x="1114" y="136" width="32" height="20" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>
   <text x="954" y="176" font-size="8" fill="#3d5568" text-anchor="start" font-weight="400">逐轮解掩，直至全部位置完成</text>
-  <text x="954" y="222" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">调度决定每轮保留的索引数</text>
-  <path d="M 1150 84 L 1150 70 L 494.0 70 L 494.0 82" fill="none" stroke="#b06a3b" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#ab)"/>
-  <text x="580" y="65" font-size="8" fill="#7a5a3b" text-anchor="middle" font-weight="400">已确定的索引保留在原位置</text>
+  <text x="954" y="222" font-size="8" fill="#7a5a3b" text-anchor="start" font-weight="400">按调度确定每轮保留的索引数</text>
+  <path d="M 1130 81 L 1130 70 L 494.0 70 L 494.0 82" fill="none" stroke="#b06a3b" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#ab)"/>
+  <text x="580" y="65" font-size="8" fill="#7a5a3b" text-anchor="middle" font-weight="400">按置信度保留预测或重新掩码</text>
   <line x1="20" y1="258" x2="1160" y2="258" stroke="#e1e5ea" stroke-width="1"/>
   <text x="20" y="300" font-size="8.2" fill="#3d5568" text-anchor="start" font-weight="400">图像段全部解出后</text>
   <rect x="140" y="278" width="13" height="13" rx="0" fill="#f6f1e8" stroke="#b06a3b" stroke-width="1"/>

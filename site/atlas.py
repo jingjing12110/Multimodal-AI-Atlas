@@ -21,10 +21,55 @@ def discover(root):
 def slug(s):
     return re.sub(r'[^\w-]+','-',s.lower()).strip('-') or 'note'
 
+def homepage(root, dest, readme, paths, groups):
+    """Keep the README layout, translating repository paths to Quartz URLs."""
+    body = re.sub(r'<!--.*?-->', '', readme, flags=re.S)
+    body = re.sub(r'</?div(?: align="center")?>', '', body)
+    body = re.sub(r'<a name="([\w-]+)"></a>', r'<span id="\1"></span>\n', body)
+    body = re.sub(r'<img src="([^"]+)"[^>]*alt="([^"]+)"[^>]*>',
+                  lambda m: f'![{html.unescape(m[2])}]({m[1]})', body)
+    body = re.sub(r'^🌐 .*Read Online.*$', '🌐 **[Read Online · 在线阅读 ↓](#notes-index)**',
+                  body, flags=re.M)
+    body = body.replace('### 📝 Study Notes', '<span id="notes-index"></span>\n\n### 📝 Study Notes')
+    body = body.replace('](LICENSE)', '](https://github.com/jingjing12110/Multimodal-AI-Atlas/blob/HEAD/LICENSE)')
+    linked = set()
+
+    def link(match):
+        url = urlsplit(match[2])
+        if url.scheme or url.netloc or not url.path:
+            return match[0]
+        target = (root / unquote(url.path)).resolve()
+        if target in paths:
+            linked.add(paths[target])
+            path = paths[target] + '.md'
+        elif target.suffix.lower() == '.md':
+            # Do not publish links to notes marked publish: false.
+            return match[1].strip('![]')
+        elif match[1].startswith('!'):
+            rel = target.relative_to(root.resolve())
+            if 'assets' not in rel.parts or target.suffix.lower() not in {'.svg','.png','.webp','.jpg','.jpeg','.gif','.avif'}:
+                raise ValueError(f'Invalid README image: {target}')
+            path = (Path('assets') / 'home' / rel).as_posix()
+            (dest/path).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(target, dest/path)
+        else:
+            return match[0]
+        return f'{match[1]}({path}' + ('#' + url.fragment if url.fragment else '') + ')'
+
+    body = re.sub(r'(!?\[[^\]\n]+\])\(([^()\n]+)\)', link, body)
+    extra = []
+    for group, items in groups.items():
+        remaining = [item for key, item in items if key not in linked]
+        if remaining:
+            extra.extend(['## '+group, '\n'.join(remaining)])
+    if extra:
+        before, marker, after = body.partition('## 📄 License')
+        body = before + '\n\n'.join(extra) + '\n\n' + marker + after
+    return '---\ntitle: Multimodal AI Atlas\n---\n\n' + body.strip() + '\n'
+
+
 def stage(root,dest):
     readme=(root/'README.md').read_text()
-    intro=next((l[2:] for l in readme.splitlines() if l.startswith('> ')),'')
-    home=['---\ntitle: Multimodal AI Atlas\n---',' # Multimodal AI Atlas'.strip(),intro]
     groups={}; blocks={}; records={}; paths={}
     for p in discover(root):
         folder=p.relative_to(root).parts[0]
@@ -45,7 +90,7 @@ def stage(root,dest):
         label=f'{i:02}　{NAMES[i-1]}' if primary and 1<=i<=12 else title
         section=GROUPS[0 if 1<=i<=6 else 1 if 7<=i<=9 else 2 if 10<=i<=12 else 3] if primary else {'post-training':'Post-Training'}.get(folder,folder)
         desc=next((l.split('|')[-2].strip().replace(chr(96),'') for l in readme.splitlines() if l.startswith('|') and p.relative_to(root).as_posix() in l),'')
-        groups.setdefault(section,[]).append(f'- [{label}]({key}.md)　{desc}')
+        groups.setdefault(section,[]).append((key, f'- [{label}]({key}.md)　{desc}'))
         records[key]=(p,folder,label,meta,body)
         paths[p.resolve()]=key
     if not records:raise ValueError('No publishable notes')
@@ -83,16 +128,7 @@ def stage(root,dest):
         head='---\ntitle: '+json.dumps(label,ensure_ascii=False)+'\n'+('modified: '+date[1]+'\n' if date else '')+'---\n\n'
         (dest/(key+'.md')).write_text(head+body+'\n\n---\n\n'+nav+'\n')
         blocks[key]=panels
-    for group,items in groups.items():home.extend(['## '+group,'\n'.join(items)])
-    for kind,name in [('open','开源'),('closed','闭源')]:
-        path=f'assets/common/timeline_{kind}.svg'
-        source=root/'MLLM-family'/path
-        if source.is_file():
-            if not any('## 模型发布时间线'==v for v in home):home.append('## 模型发布时间线')
-            (dest/path).parent.mkdir(exist_ok=True,parents=True)
-            shutil.copyfile(source,dest/path)
-            home.append(f'![{name}模型时间线]({path})')
-    (dest/'index.md').write_text('\n\n'.join(home)+'\n')
+    (dest/'index.md').write_text(homepage(root, dest, readme, paths, groups))
     return blocks
 
 def build(root=ROOT,public=ENGINE/'public'):

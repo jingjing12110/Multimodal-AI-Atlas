@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="480" y="35" font-size="24" font-weight="600" text-anchor="middle" fill="#24364B">读图求差中的结果验证、过程验证与视觉归因</text>
+<text x="96" y="75" font-size="19" font-weight="400" text-anchor="middle" fill="#24364B">甲</text>
+<path d="M120 60 h240 v18 H120 Z" stroke="#245C9B" fill="#245C9B" stroke-width="2" />
+<text x="383" y="76" font-size="19" font-weight="400" text-anchor="middle" fill="#24364B">80</text>
+<text x="96" y="109" font-size="19" font-weight="400" text-anchor="middle" fill="#24364B">乙</text>
+<path d="M120 94 h150 v18 H120 Z" stroke="#087866" fill="#087866" stroke-width="2" />
+<text x="293" y="110" font-size="19" font-weight="400" text-anchor="middle" fill="#24364B">50</text>
+<text x="659" y="80" font-size="21" font-weight="600" text-anchor="middle" fill="#24364B">甲比乙多多少？</text>
+<text x="659" y="111" font-size="19" font-weight="400" text-anchor="middle" fill="#526579">正确答案为 80 − 50 = 30</text>
+<path d="M32 132 H928" stroke="#D3DDE7" fill="none" stroke-width="2" />
+<text x="126" y="162" font-size="18" font-weight="600" text-anchor="middle" fill="#24364B">推理轨迹</text>
+<text x="304" y="162" font-size="18" font-weight="600" text-anchor="middle" fill="#24364B">读取甲</text>
+<text x="460" y="162" font-size="18" font-weight="600" text-anchor="middle" fill="#24364B">读取乙</text>
+<text x="642" y="162" font-size="18" font-weight="600" text-anchor="middle" fill="#24364B">执行减法</text>
+<text x="837" y="162" font-size="18" font-weight="600" text-anchor="middle" fill="#24364B">输出答案</text>
+<path d="M32 182 H928" stroke="#D3DDE7" fill="none" stroke-width="2" />
+<text x="126" y="212" font-size="18" font-weight="600" text-anchor="middle" fill="#24364B">模型作答</text>
+<text x="304" y="212" font-size="18" font-weight="400" text-anchor="middle" fill="#24364B">80</text>
+<text x="460" y="212" font-size="18" font-weight="400" text-anchor="middle" fill="#B44336">60</text>
+<text x="642" y="212" font-size="18" font-weight="400" text-anchor="middle" fill="#24364B">80 − 60 = 20</text>
+<text x="837" y="212" font-size="18" font-weight="400" text-anchor="middle" fill="#24364B">20</text>
+<path d="M32 232 H928" stroke="#D3DDE7" fill="none" stroke-width="2" />
+<text x="126" y="262" font-size="18" font-weight="600" text-anchor="middle" fill="#24364B">结果验证</text>
+<text x="304" y="262" font-size="18" font-weight="400" text-anchor="middle" fill="#24364B">—</text>
+<text x="460" y="262" font-size="18" font-weight="400" text-anchor="middle" fill="#24364B">—</text>
+<text x="642" y="262" font-size="18" font-weight="400" text-anchor="middle" fill="#24364B">—</text>
+<text x="837" y="262" font-size="18" font-weight="400" text-anchor="middle" fill="#B44336">答案错误</text>
+<path d="M32 282 H928" stroke="#D3DDE7" fill="none" stroke-width="2" />
+<text x="126" y="312" font-size="18" font-weight="600" text-anchor="middle" fill="#24364B">局部步骤核验</text>
+<text x="304" y="312" font-size="18" font-weight="400" text-anchor="middle" fill="#087866">读数正确</text>
+<text x="460" y="312" font-size="18" font-weight="400" text-anchor="middle" fill="#B44336">读数错误</text>
+<text x="642" y="312" font-size="18" font-weight="400" text-anchor="middle" fill="#087866">运算正确</text>
+<text x="837" y="312" font-size="18" font-weight="400" text-anchor="middle" fill="#B44336">答案错误</text>
+<path d="M32 332 H928" stroke="#D3DDE7" fill="none" stroke-width="2" />
+<text x="126" y="362" font-size="18" font-weight="600" text-anchor="middle" fill="#704BA4">视觉依赖（示意）</text>
+<text x="304" y="362" font-size="18" font-weight="400" text-anchor="middle" fill="#704BA4">高</text>
+<text x="460" y="362" font-size="18" font-weight="400" text-anchor="middle" fill="#704BA4">高</text>
+<text x="642" y="362" font-size="18" font-weight="400" text-anchor="middle" fill="#704BA4">低</text>
+<text x="837" y="362" font-size="18" font-weight="400" text-anchor="middle" fill="#704BA4">低</text>
+<text x="480" y="408" font-size="16" font-weight="400" text-anchor="middle" fill="#526579">局部核验按已读数值检查减法。视觉依赖高表示该步更依赖图像，不能据此判断读数是否正确。</text>
+</svg>

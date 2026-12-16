@@ -1,180 +1,260 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1027" height="348" viewBox="0 0 1027 348" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Noto Serif CJK SC, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1206" height="904" viewBox="0 0 1206 904" font-family="Arial, PingFang SC, sans-serif">
+<title>开源多模态模型 · 版本时间线</title>
 <rect width="100%" height="100%" fill="white"/>
-<text x="513.5" y="24.0" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">开源 MLLM 的版本发布时间线</text>
-<text x="513.5" y="45.0" font-size="12" text-anchor="middle" fill="#555" font-weight="normal">按年份与半年分列，列内按发布月排列；每名前的色点标识家族。</text>
-<line x1="22.0" y1="98.0" x2="193.1" y2="98.0" stroke="#222" stroke-width="1.8"/>
-<line x1="193.1" y1="98.0" x2="193.1" y2="93.0" stroke="#222" stroke-width="1.8"/>
-<rect x="24.0" y="74.0" width="54.0" height="22.0" fill="#EEF2F7" stroke="#9FB3C8" stroke-width="1.0" rx="3"/>
-<text x="51.0" y="89.5" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold">2023</text>
-<line x1="209.1" y1="93.0" x2="485.2" y2="93.0" stroke="#222" stroke-width="1.8"/>
-<line x1="485.2" y1="93.0" x2="485.2" y2="88.0" stroke="#222" stroke-width="1.8"/>
-<rect x="211.1" y="69.0" width="54.0" height="22.0" fill="#EEF2F7" stroke="#9FB3C8" stroke-width="1.0" rx="3"/>
-<text x="238.1" y="84.5" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold">2024</text>
-<line x1="501.2" y1="88.0" x2="742.2" y2="88.0" stroke="#222" stroke-width="1.8"/>
-<line x1="742.2" y1="88.0" x2="742.2" y2="83.0" stroke="#222" stroke-width="1.8"/>
-<rect x="503.2" y="64.0" width="54.0" height="22.0" fill="#EEF2F7" stroke="#9FB3C8" stroke-width="1.0" rx="3"/>
-<text x="530.2" y="79.5" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold">2025</text>
-<line x1="758.2" y1="83.0" x2="1005.1" y2="83.0" stroke="#222" stroke-width="1.8"/>
-<rect x="760.2" y="59.0" width="54.0" height="22.0" fill="#EEF2F7" stroke="#9FB3C8" stroke-width="1.0" rx="3"/>
-<text x="787.2" y="74.5" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold">2026</text>
-<line x1="22.0" y1="112.0" x2="22.0" y2="166.0" stroke="#DDD" stroke-width="1.0" stroke-dasharray="2 4"/>
-<text x="32.0" y="128.0" font-size="9.5" text-anchor="start" fill="#AAA" font-weight="normal">04</text>
-<circle cx="28.0" cy="142.2" r="3" fill="#4C78A8"/>
-<text x="34.0" y="147.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">04</text>
-<text x="50.0" y="147.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">LLaVA</text>
-<line x1="95.2" y1="112.0" x2="95.2" y2="206.0" stroke="#DDD" stroke-width="1.0" stroke-dasharray="2 4"/>
-<text x="105.2" y="128.0" font-size="9.5" text-anchor="start" fill="#AAA" font-weight="normal">08–12</text>
-<circle cx="101.2" cy="142.2" r="3" fill="#54A24B"/>
-<text x="107.2" y="147.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">08</text>
-<text x="123.2" y="147.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">Qwen-VL</text>
-<circle cx="101.2" cy="162.2" r="3" fill="#4C78A8"/>
-<text x="107.2" y="167.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">10</text>
-<text x="123.2" y="167.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">LLaVA-1.5</text>
-<circle cx="101.2" cy="182.2" r="3" fill="#B279A2"/>
-<text x="107.2" y="187.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">12</text>
-<text x="123.2" y="187.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">InternVL 1.0</text>
-<line x1="209.1" y1="107.0" x2="209.1" y2="261.0" stroke="#DDD" stroke-width="1.0" stroke-dasharray="2 4"/>
-<text x="219.1" y="123.0" font-size="9.5" text-anchor="start" fill="#AAA" font-weight="normal">01–05</text>
-<circle cx="215.1" cy="137.2" r="3" fill="#4C78A8"/>
-<text x="221.1" y="142.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">01</text>
-<text x="237.1" y="142.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">LLaVA-NeXT</text>
-<circle cx="215.1" cy="157.2" r="3" fill="#E45756"/>
-<text x="221.1" y="162.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">02</text>
-<text x="237.1" y="162.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">MiniCPM-V 1.0</text>
-<circle cx="215.1" cy="177.2" r="3" fill="#B279A2"/>
-<text x="221.1" y="182.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">04</text>
-<text x="237.1" y="182.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">InternVL 1.5</text>
-<circle cx="215.1" cy="197.2" r="3" fill="#E45756"/>
-<text x="221.1" y="202.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">04</text>
-<text x="237.1" y="202.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">MiniCPM-V 2.0</text>
-<circle cx="215.1" cy="217.2" r="3" fill="#E45756"/>
-<text x="221.1" y="222.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">05</text>
-<text x="237.1" y="222.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">MiniCPM-Llama3-V 2.5</text>
-<circle cx="215.1" cy="237.2" r="3" fill="#EECA3B"/>
-<text x="221.1" y="242.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">05</text>
-<text x="237.1" y="242.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">PaliGemma</text>
-<line x1="369.7" y1="107.0" x2="369.7" y2="301.0" stroke="#DDD" stroke-width="1.0" stroke-dasharray="2 4"/>
-<text x="379.7" y="123.0" font-size="9.5" text-anchor="start" fill="#AAA" font-weight="normal">07–12</text>
-<circle cx="375.7" cy="137.2" r="3" fill="#B279A2"/>
-<text x="381.7" y="142.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">07</text>
-<text x="397.7" y="142.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">InternVL 2.0</text>
-<circle cx="375.7" cy="157.2" r="3" fill="#4C78A8"/>
-<text x="381.7" y="162.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">08</text>
-<text x="397.7" y="162.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">LLaVA-OneVision</text>
-<circle cx="375.7" cy="177.2" r="3" fill="#E45756"/>
-<text x="381.7" y="182.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">08</text>
-<text x="397.7" y="182.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">MiniCPM-V 2.6</text>
-<circle cx="375.7" cy="197.2" r="3" fill="#54A24B"/>
-<text x="381.7" y="202.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">09</text>
-<text x="397.7" y="202.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">Qwen2-VL</text>
-<circle cx="375.7" cy="217.2" r="3" fill="#F58518"/>
-<text x="381.7" y="222.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">09</text>
-<text x="397.7" y="222.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">Molmo</text>
-<circle cx="375.7" cy="237.2" r="3" fill="#4C78A8"/>
-<text x="381.7" y="242.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">10</text>
-<text x="397.7" y="242.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">LLaVA-Video</text>
-<circle cx="375.7" cy="257.2" r="3" fill="#B279A2"/>
-<text x="381.7" y="262.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">12</text>
-<text x="397.7" y="262.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">InternVL 2.5</text>
-<circle cx="375.7" cy="277.2" r="3" fill="#EECA3B"/>
-<text x="381.7" y="282.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">12</text>
-<text x="397.7" y="282.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">PaliGemma 2</text>
-<line x1="501.2" y1="102.0" x2="501.2" y2="216.0" stroke="#DDD" stroke-width="1.0" stroke-dasharray="2 4"/>
-<text x="511.2" y="118.0" font-size="9.5" text-anchor="start" fill="#AAA" font-weight="normal">02–06</text>
-<circle cx="507.2" cy="132.2" r="3" fill="#54A24B"/>
-<text x="513.2" y="137.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">02</text>
-<text x="529.2" y="137.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">Qwen2.5-VL</text>
-<circle cx="507.2" cy="152.2" r="3" fill="#EECA3B"/>
-<text x="513.2" y="157.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">03</text>
-<text x="529.2" y="157.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">Gemma 3</text>
-<circle cx="507.2" cy="172.2" r="3" fill="#B279A2"/>
-<text x="513.2" y="177.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">04</text>
-<text x="529.2" y="177.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">InternVL3</text>
-<circle cx="507.2" cy="192.2" r="3" fill="#EECA3B"/>
-<text x="513.2" y="197.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">06</text>
-<text x="529.2" y="197.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">Gemma 3n</text>
-<line x1="603.5" y1="102.0" x2="603.5" y2="276.0" stroke="#DDD" stroke-width="1.0" stroke-dasharray="2 4"/>
-<text x="613.5" y="118.0" font-size="9.5" text-anchor="start" fill="#AAA" font-weight="normal">08–12</text>
-<circle cx="609.5" cy="132.2" r="3" fill="#B279A2"/>
-<text x="615.5" y="137.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">08</text>
-<text x="631.5" y="137.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">InternVL3.5</text>
-<circle cx="609.5" cy="152.2" r="3" fill="#E45756"/>
-<text x="615.5" y="157.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">08</text>
-<text x="631.5" y="157.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">MiniCPM-V 4.0</text>
-<circle cx="609.5" cy="172.2" r="3" fill="#E45756"/>
-<text x="615.5" y="177.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">08</text>
-<text x="631.5" y="177.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">MiniCPM-V 4.5</text>
-<circle cx="609.5" cy="192.2" r="3" fill="#F58518"/>
-<text x="615.5" y="197.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">08</text>
-<text x="631.5" y="197.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">MolmoAct</text>
-<circle cx="609.5" cy="212.2" r="3" fill="#4C78A8"/>
-<text x="615.5" y="217.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">09</text>
-<text x="631.5" y="217.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">LLaVA-OneVision-1.5</text>
-<circle cx="609.5" cy="232.2" r="3" fill="#54A24B"/>
-<text x="615.5" y="237.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">11</text>
-<text x="631.5" y="237.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">Qwen3-VL</text>
-<circle cx="609.5" cy="252.2" r="3" fill="#F58518"/>
-<text x="615.5" y="257.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">12</text>
-<text x="631.5" y="257.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">Molmo 2</text>
-<line x1="758.2" y1="97.0" x2="758.2" y2="331.0" stroke="#DDD" stroke-width="1.0" stroke-dasharray="2 4"/>
-<text x="768.2" y="113.0" font-size="9.5" text-anchor="start" fill="#AAA" font-weight="normal">02–06</text>
-<circle cx="764.2" cy="127.2" r="3" fill="#4C78A8"/>
-<text x="770.2" y="132.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">02</text>
-<text x="786.2" y="132.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">OneVision-Encoder</text>
-<circle cx="764.2" cy="147.2" r="3" fill="#54A24B"/>
-<text x="770.2" y="152.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">02</text>
-<text x="786.2" y="152.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">Qwen3.5</text>
-<circle cx="764.2" cy="167.2" r="3" fill="#F58518"/>
-<text x="770.2" y="172.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">03</text>
-<text x="786.2" y="172.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">MolmoPoint</text>
-<circle cx="764.2" cy="187.2" r="3" fill="#F58518"/>
-<text x="770.2" y="192.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">03</text>
-<text x="786.2" y="192.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">MolmoWeb</text>
-<circle cx="764.2" cy="207.2" r="3" fill="#EECA3B"/>
-<text x="770.2" y="212.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">03</text>
-<text x="786.2" y="212.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">Gemma 4</text>
-<circle cx="764.2" cy="227.2" r="3" fill="#4C78A8"/>
-<text x="770.2" y="232.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">05</text>
-<text x="786.2" y="232.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">LLaVA-OneVision-2</text>
-<circle cx="764.2" cy="247.2" r="3" fill="#E45756"/>
-<text x="770.2" y="252.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">05</text>
-<text x="786.2" y="252.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">MiniCPM-V 4.6</text>
-<circle cx="764.2" cy="267.2" r="3" fill="#F58518"/>
-<text x="770.2" y="272.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">05</text>
-<text x="786.2" y="272.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">MolmoAct2</text>
-<circle cx="764.2" cy="287.2" r="3" fill="#F58518"/>
-<text x="770.2" y="292.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">06</text>
-<text x="786.2" y="292.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">MolmoMotion</text>
-<circle cx="764.2" cy="307.2" r="3" fill="#EECA3B"/>
-<text x="770.2" y="312.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">06</text>
-<text x="786.2" y="312.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">Gemma 4 12B</text>
-<line x1="901.3" y1="97.0" x2="901.3" y2="231.0" stroke="#DDD" stroke-width="1.0" stroke-dasharray="2 4"/>
-<text x="911.3" y="113.0" font-size="9.5" text-anchor="start" fill="#AAA" font-weight="normal">08–12</text>
-<circle cx="907.3" cy="127.2" r="3" fill="#54A24B"/>
-<text x="913.3" y="132.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">08</text>
-<text x="929.3" y="132.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">Qwen3.8</text>
-<circle cx="907.3" cy="147.2" r="3" fill="#E45756"/>
-<text x="913.3" y="152.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">10</text>
-<text x="929.3" y="152.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">MiniCPM-V 4.7</text>
-<circle cx="907.3" cy="167.2" r="3" fill="#F58518"/>
-<text x="913.3" y="172.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">11</text>
-<text x="929.3" y="172.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">RoboTrack</text>
-<circle cx="907.3" cy="187.2" r="3" fill="#54A24B"/>
-<text x="913.3" y="192.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">12</text>
-<text x="929.3" y="192.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">Qwen4-35B-A3B</text>
-<circle cx="907.3" cy="207.2" r="3" fill="#F58518"/>
-<text x="913.3" y="212.0" font-size="9" text-anchor="start" fill="#AAA" font-weight="normal">12</text>
-<text x="929.3" y="212.0" font-size="10.6" text-anchor="start" fill="#4A4A4A" font-weight="normal">Molmo 3</text>
-<circle cx="22.0" cy="332.0" r="3.6" fill="#4C78A8"/>
-<text x="32.0" y="336.0" font-size="11.5" text-anchor="start" fill="#555" font-weight="normal">LLaVA</text>
-<circle cx="172.0" cy="332.0" r="3.6" fill="#54A24B"/>
-<text x="182.0" y="336.0" font-size="11.5" text-anchor="start" fill="#555" font-weight="normal">Qwen</text>
-<circle cx="322.0" cy="332.0" r="3.6" fill="#B279A2"/>
-<text x="332.0" y="336.0" font-size="11.5" text-anchor="start" fill="#555" font-weight="normal">InternVL</text>
-<circle cx="472.0" cy="332.0" r="3.6" fill="#E45756"/>
-<text x="482.0" y="336.0" font-size="11.5" text-anchor="start" fill="#555" font-weight="normal">MiniCPM</text>
-<circle cx="622.0" cy="332.0" r="3.6" fill="#F58518"/>
-<text x="632.0" y="336.0" font-size="11.5" text-anchor="start" fill="#555" font-weight="normal">Molmo</text>
-<circle cx="772.0" cy="332.0" r="3.6" fill="#EECA3B"/>
-<text x="782.0" y="336.0" font-size="11.5" text-anchor="start" fill="#555" font-weight="normal">Gemma</text>
+<rect x="16" y="14" width="1174" height="40" rx="7" fill="#192f49"/>
+<text x="29" y="41" fill="white" font-size="16" font-weight="600">模型家族</text>
+<text x="166" y="41" fill="white" font-size="19" font-weight="600">2023</text>
+<text x="424" y="41" fill="white" font-size="19" font-weight="600">2024</text>
+<text x="682" y="41" fill="white" font-size="19" font-weight="600">2025</text>
+<text x="940" y="41" fill="white" font-size="19" font-weight="600">2026</text>
+<rect x="16" y="54" width="1174" height="132" fill="#f2f6fa"/>
+<text x="29" y="81" fill="#2459ac" font-size="19" font-weight="700">LLaVA</text>
+<path d="M229.25 71 H1024.75" stroke="#2459ac" stroke-width="2" opacity=".5"/>
+<circle cx="229.25" cy="71" r="5" fill="#2459ac" stroke="white" stroke-width="1.5"/>
+<circle cx="358.25" cy="71" r="5" fill="#2459ac" stroke="white" stroke-width="1.5"/>
+<circle cx="422.75" cy="71" r="5" fill="#2459ac" stroke="white" stroke-width="1.5"/>
+<circle cx="573.25" cy="71" r="5" fill="#2459ac" stroke="white" stroke-width="1.5"/>
+<circle cx="616.25" cy="71" r="5" fill="#2459ac" stroke="white" stroke-width="1.5"/>
+<circle cx="852.75" cy="71" r="5" fill="#2459ac" stroke="white" stroke-width="1.5"/>
+<circle cx="960.25" cy="71" r="5" fill="#2459ac" stroke="white" stroke-width="1.5"/>
+<circle cx="1024.75" cy="71" r="5" fill="#2459ac" stroke="white" stroke-width="1.5"/>
+<g><title>2023-04 · LLaVA</title>
+<text x="163" y="98" fill="#2459ac" font-size="14" font-weight="600">04</text>
+<text x="190" y="98" fill="#1c3046" font-size="16" font-weight="400">LLaVA</text>
+</g>
+<g><title>2023-10 · LLaVA-1.5</title>
+<text x="163" y="120" fill="#2459ac" font-size="14" font-weight="600">10</text>
+<text x="190" y="120" fill="#1c3046" font-size="16" font-weight="400">LLaVA-1.5</text>
+</g>
+<g><title>2024-01 · LLaVA-NeXT</title>
+<text x="421" y="98" fill="#2459ac" font-size="14" font-weight="600">01</text>
+<text x="448" y="98" fill="#1c3046" font-size="16" font-weight="400">LLaVA-NeXT</text>
+<text x="448" y="120" fill="#2459ac" font-size="15" font-weight="600">↳ AnyRes 动态切片</text>
+</g>
+<g><title>2024-08 · LLaVA-OneVision</title>
+<text x="421" y="142" fill="#2459ac" font-size="14" font-weight="600">08</text>
+<text x="448" y="142" fill="#1c3046" font-size="16" font-weight="400">LLaVA-OneVision</text>
+</g>
+<g><title>2024-10 · LLaVA-Video</title>
+<text x="421" y="164" fill="#2459ac" font-size="14" font-weight="600">10</text>
+<text x="448" y="164" fill="#1c3046" font-size="16" font-weight="400">LLaVA-Video</text>
+</g>
+<g><title>2025-09 · LLaVA-OneVision-1.5</title>
+<text x="679" y="98" fill="#2459ac" font-size="14" font-weight="600">09</text>
+<text x="706" y="98" fill="#1c3046" font-size="16" font-weight="400">LLaVA-OneVision-1.5</text>
+</g>
+<g><title>2026-02 · OneVision-Encoder</title>
+<text x="937" y="98" fill="#2459ac" font-size="14" font-weight="600">02</text>
+<text x="964" y="98" fill="#1c3046" font-size="16" font-weight="400">OneVision-Encoder</text>
+</g>
+<g><title>2026-05 · LLaVA-OneVision-2</title>
+<text x="937" y="120" fill="#2459ac" font-size="14" font-weight="600">05</text>
+<text x="964" y="120" fill="#1c3046" font-size="16" font-weight="400">LLaVA-OneVision-2</text>
+<text x="964" y="142" fill="#2459ac" font-size="15" font-weight="600">↳ 长视频压缩</text>
+</g>
+<text x="29" y="213" fill="#087565" font-size="19" font-weight="700">Qwen-VL</text>
+<path d="M315.25 203 H1175.25" stroke="#087565" stroke-width="2" opacity=".5"/>
+<circle cx="315.25" cy="203" r="5" fill="#087565" stroke="white" stroke-width="1.5"/>
+<circle cx="594.75" cy="203" r="5" fill="#087565" stroke="white" stroke-width="1.5"/>
+<circle cx="702.25" cy="203" r="5" fill="#087565" stroke="white" stroke-width="1.5"/>
+<circle cx="895.75" cy="203" r="5" fill="#087565" stroke="white" stroke-width="1.5"/>
+<circle cx="960.25" cy="203" r="5" fill="#087565" stroke="white" stroke-width="1.5"/>
+<circle cx="1089.25" cy="203" r="5" fill="#087565" stroke="white" stroke-width="1.5"/>
+<circle cx="1175.25" cy="203" r="5" fill="#087565" stroke="white" stroke-width="1.5"/>
+<g><title>2023-08 · Qwen-VL</title>
+<text x="163" y="230" fill="#087565" font-size="14" font-weight="600">08</text>
+<text x="190" y="230" fill="#1c3046" font-size="16" font-weight="400">Qwen-VL</text>
+</g>
+<g><title>2024-09 · Qwen2-VL</title>
+<text x="421" y="230" fill="#087565" font-size="14" font-weight="600">09</text>
+<text x="448" y="230" fill="#1c3046" font-size="16" font-weight="400">Qwen2-VL</text>
+<text x="448" y="252" fill="#087565" font-size="15" font-weight="600">↳ 动态分辨率 · M-RoPE</text>
+</g>
+<g><title>2025-02 · Qwen2.5-VL</title>
+<text x="679" y="230" fill="#087565" font-size="14" font-weight="600">02</text>
+<text x="706" y="230" fill="#1c3046" font-size="16" font-weight="400">Qwen2.5-VL</text>
+</g>
+<g><title>2025-11 · Qwen3-VL</title>
+<text x="679" y="252" fill="#087565" font-size="14" font-weight="600">11</text>
+<text x="706" y="252" fill="#1c3046" font-size="16" font-weight="400">Qwen3-VL</text>
+<text x="706" y="274" fill="#087565" font-size="15" font-weight="600">↳ DeepStack</text>
+</g>
+<g><title>2026-02 · Qwen3.5</title>
+<text x="937" y="230" fill="#087565" font-size="14" font-weight="600">02</text>
+<text x="964" y="230" fill="#1c3046" font-size="16" font-weight="400">Qwen3.5</text>
+</g>
+<g><title>2026-08 · Qwen3.8</title>
+<text x="937" y="252" fill="#087565" font-size="14" font-weight="600">08</text>
+<text x="964" y="252" fill="#1c3046" font-size="16" font-weight="400">Qwen3.8</text>
+</g>
+<g><title>2026-12 · Qwen4-35B-A3B</title>
+<text x="937" y="274" fill="#087565" font-size="14" font-weight="600">12</text>
+<text x="964" y="274" fill="#1c3046" font-size="16" font-weight="400">Qwen4-35B-A3B</text>
+</g>
+<rect x="16" y="296" width="1174" height="132" fill="#f2f6fa"/>
+<text x="29" y="323" fill="#7142a0" font-size="19" font-weight="700">InternVL</text>
+<path d="M401.25 313 H831.25" stroke="#7142a0" stroke-width="2" opacity=".5"/>
+<circle cx="401.25" cy="313" r="5" fill="#7142a0" stroke="white" stroke-width="1.5"/>
+<circle cx="487.25" cy="313" r="5" fill="#7142a0" stroke="white" stroke-width="1.5"/>
+<circle cx="551.75" cy="313" r="5" fill="#7142a0" stroke="white" stroke-width="1.5"/>
+<circle cx="659.25" cy="313" r="5" fill="#7142a0" stroke="white" stroke-width="1.5"/>
+<circle cx="745.25" cy="313" r="5" fill="#7142a0" stroke="white" stroke-width="1.5"/>
+<circle cx="831.25" cy="313" r="5" fill="#7142a0" stroke="white" stroke-width="1.5"/>
+<g><title>2023-12 · InternVL 1.0</title>
+<text x="163" y="340" fill="#7142a0" font-size="14" font-weight="600">12</text>
+<text x="190" y="340" fill="#1c3046" font-size="16" font-weight="400">InternVL 1.0</text>
+</g>
+<g><title>2024-04 · InternVL 1.5</title>
+<text x="421" y="340" fill="#7142a0" font-size="14" font-weight="600">04</text>
+<text x="448" y="340" fill="#1c3046" font-size="16" font-weight="400">InternVL 1.5</text>
+<text x="448" y="362" fill="#7142a0" font-size="15" font-weight="600">↳ 动态切块 · 像素重排</text>
+</g>
+<g><title>2024-07 · InternVL 2.0</title>
+<text x="421" y="384" fill="#7142a0" font-size="14" font-weight="600">07</text>
+<text x="448" y="384" fill="#1c3046" font-size="16" font-weight="400">InternVL 2.0</text>
+</g>
+<g><title>2024-12 · InternVL 2.5</title>
+<text x="421" y="406" fill="#7142a0" font-size="14" font-weight="600">12</text>
+<text x="448" y="406" fill="#1c3046" font-size="16" font-weight="400">InternVL 2.5</text>
+</g>
+<g><title>2025-04 · InternVL3</title>
+<text x="679" y="340" fill="#7142a0" font-size="14" font-weight="600">04</text>
+<text x="706" y="340" fill="#1c3046" font-size="16" font-weight="400">InternVL3</text>
+</g>
+<g><title>2025-08 · InternVL3.5</title>
+<text x="679" y="362" fill="#7142a0" font-size="14" font-weight="600">08</text>
+<text x="706" y="362" fill="#1c3046" font-size="16" font-weight="400">InternVL3.5</text>
+</g>
+<text x="29" y="455" fill="#b34439" font-size="19" font-weight="700">MiniCPM-V</text>
+<path d="M444.25 445 H1132.25" stroke="#b34439" stroke-width="2" opacity=".5"/>
+<circle cx="444.25" cy="445" r="5" fill="#b34439" stroke="white" stroke-width="1.5"/>
+<circle cx="487.25" cy="445" r="5" fill="#b34439" stroke="white" stroke-width="1.5"/>
+<circle cx="508.75" cy="445" r="5" fill="#b34439" stroke="white" stroke-width="1.5"/>
+<circle cx="573.25" cy="445" r="5" fill="#b34439" stroke="white" stroke-width="1.5"/>
+<circle cx="831.25" cy="445" r="5" fill="#b34439" stroke="white" stroke-width="1.5"/>
+<circle cx="1024.75" cy="445" r="5" fill="#b34439" stroke="white" stroke-width="1.5"/>
+<circle cx="1132.25" cy="445" r="5" fill="#b34439" stroke="white" stroke-width="1.5"/>
+<g><title>2024-02 · MiniCPM-V 1.0</title>
+<text x="421" y="472" fill="#b34439" font-size="14" font-weight="600">02</text>
+<text x="448" y="472" fill="#1c3046" font-size="16" font-weight="400">MiniCPM-V 1.0</text>
+</g>
+<g><title>2024-04 · MiniCPM-V 2.0</title>
+<text x="421" y="494" fill="#b34439" font-size="14" font-weight="600">04</text>
+<text x="448" y="494" fill="#1c3046" font-size="16" font-weight="400">MiniCPM-V 2.0</text>
+<text x="448" y="516" fill="#b34439" font-size="15" font-weight="600">↳ 高分辨率切片</text>
+</g>
+<g><title>2024-05 · MiniCPM-Llama3-V 2.5</title>
+<text x="421" y="538" fill="#b34439" font-size="14" font-weight="600">05</text>
+<text x="448" y="538" fill="#1c3046" font-size="16" font-weight="400">MiniCPM-Llama3-V 2.5</text>
+</g>
+<g><title>2024-08 · MiniCPM-V 2.6</title>
+<text x="421" y="560" fill="#b34439" font-size="14" font-weight="600">08</text>
+<text x="448" y="560" fill="#1c3046" font-size="16" font-weight="400">MiniCPM-V 2.6</text>
+</g>
+<g><title>2025-08 · MiniCPM-V 4.0</title>
+<text x="679" y="472" fill="#b34439" font-size="14" font-weight="600">08</text>
+<text x="706" y="472" fill="#1c3046" font-size="16" font-weight="400">MiniCPM-V 4.0</text>
+</g>
+<g><title>2025-08 · MiniCPM-V 4.5</title>
+<text x="679" y="494" fill="#b34439" font-size="14" font-weight="600">08</text>
+<text x="706" y="494" fill="#1c3046" font-size="16" font-weight="400">MiniCPM-V 4.5</text>
+</g>
+<g><title>2026-05 · MiniCPM-V 4.6</title>
+<text x="937" y="472" fill="#b34439" font-size="14" font-weight="600">05</text>
+<text x="964" y="472" fill="#1c3046" font-size="16" font-weight="400">MiniCPM-V 4.6</text>
+</g>
+<g><title>2026-10 · MiniCPM-V 4.7</title>
+<text x="937" y="494" fill="#b34439" font-size="14" font-weight="600">10</text>
+<text x="964" y="494" fill="#1c3046" font-size="16" font-weight="400">MiniCPM-V 4.7</text>
+</g>
+<rect x="16" y="582" width="1174" height="198" fill="#f2f6fa"/>
+<text x="29" y="609" fill="#975110" font-size="19" font-weight="700">Molmo</text>
+<path d="M594.75 599 H1175.25" stroke="#975110" stroke-width="2" opacity=".5"/>
+<circle cx="594.75" cy="599" r="5" fill="#975110" stroke="white" stroke-width="1.5"/>
+<circle cx="831.25" cy="599" r="5" fill="#975110" stroke="white" stroke-width="1.5"/>
+<circle cx="917.25" cy="599" r="5" fill="#975110" stroke="white" stroke-width="1.5"/>
+<circle cx="981.75" cy="599" r="5" fill="#975110" stroke="white" stroke-width="1.5"/>
+<circle cx="1024.75" cy="599" r="5" fill="#975110" stroke="white" stroke-width="1.5"/>
+<circle cx="1046.25" cy="599" r="5" fill="#975110" stroke="white" stroke-width="1.5"/>
+<circle cx="1153.75" cy="599" r="5" fill="#975110" stroke="white" stroke-width="1.5"/>
+<circle cx="1175.25" cy="599" r="5" fill="#975110" stroke="white" stroke-width="1.5"/>
+<g><title>2024-09 · Molmo</title>
+<text x="421" y="626" fill="#975110" font-size="14" font-weight="600">09</text>
+<text x="448" y="626" fill="#1c3046" font-size="16" font-weight="400">Molmo</text>
+<text x="448" y="648" fill="#975110" font-size="15" font-weight="600">↳ PixMo 点标注</text>
+</g>
+<g><title>2025-08 · MolmoAct</title>
+<text x="679" y="626" fill="#975110" font-size="14" font-weight="600">08</text>
+<text x="706" y="626" fill="#1c3046" font-size="16" font-weight="400">MolmoAct</text>
+</g>
+<g><title>2025-12 · Molmo 2</title>
+<text x="679" y="648" fill="#975110" font-size="14" font-weight="600">12</text>
+<text x="706" y="648" fill="#1c3046" font-size="16" font-weight="400">Molmo 2</text>
+<text x="706" y="670" fill="#975110" font-size="15" font-weight="600">↳ 跨帧跟踪</text>
+</g>
+<g><title>2026-03 · MolmoPoint</title>
+<text x="937" y="626" fill="#975110" font-size="14" font-weight="600">03</text>
+<text x="964" y="626" fill="#1c3046" font-size="16" font-weight="400">MolmoPoint</text>
+</g>
+<g><title>2026-03 · MolmoWeb</title>
+<text x="937" y="648" fill="#975110" font-size="14" font-weight="600">03</text>
+<text x="964" y="648" fill="#1c3046" font-size="16" font-weight="400">MolmoWeb</text>
+</g>
+<g><title>2026-05 · MolmoAct2</title>
+<text x="937" y="670" fill="#975110" font-size="14" font-weight="600">05</text>
+<text x="964" y="670" fill="#1c3046" font-size="16" font-weight="400">MolmoAct2</text>
+</g>
+<g><title>2026-06 · MolmoMotion</title>
+<text x="937" y="692" fill="#975110" font-size="14" font-weight="600">06</text>
+<text x="964" y="692" fill="#1c3046" font-size="16" font-weight="400">MolmoMotion</text>
+</g>
+<g><title>2026-11 · RoboTrack</title>
+<text x="937" y="714" fill="#975110" font-size="14" font-weight="600">11</text>
+<text x="964" y="714" fill="#1c3046" font-size="16" font-weight="400">RoboTrack</text>
+</g>
+<g><title>2026-12 · Molmo 3</title>
+<text x="937" y="736" fill="#975110" font-size="14" font-weight="600">12</text>
+<text x="964" y="736" fill="#1c3046" font-size="16" font-weight="400">Molmo 3</text>
+</g>
+<g><title>2026-12 · MolmoWeb 2</title>
+<text x="937" y="758" fill="#975110" font-size="14" font-weight="600">12</text>
+<text x="964" y="758" fill="#1c3046" font-size="16" font-weight="400">MolmoWeb 2</text>
+</g>
+<text x="29" y="807" fill="#086988" font-size="19" font-weight="700">Gemma</text>
+<path d="M508.75 797 H1046.25" stroke="#086988" stroke-width="2" opacity=".5"/>
+<circle cx="508.75" cy="797" r="5" fill="#086988" stroke="white" stroke-width="1.5"/>
+<circle cx="659.25" cy="797" r="5" fill="#086988" stroke="white" stroke-width="1.5"/>
+<circle cx="723.75" cy="797" r="5" fill="#086988" stroke="white" stroke-width="1.5"/>
+<circle cx="788.25" cy="797" r="5" fill="#086988" stroke="white" stroke-width="1.5"/>
+<circle cx="981.75" cy="797" r="5" fill="#086988" stroke="white" stroke-width="1.5"/>
+<circle cx="1046.25" cy="797" r="5" fill="#086988" stroke="white" stroke-width="1.5"/>
+<g><title>2024-05 · PaliGemma</title>
+<text x="421" y="824" fill="#086988" font-size="14" font-weight="600">05</text>
+<text x="448" y="824" fill="#1c3046" font-size="16" font-weight="400">PaliGemma</text>
+</g>
+<g><title>2024-12 · PaliGemma 2</title>
+<text x="421" y="846" fill="#086988" font-size="14" font-weight="600">12</text>
+<text x="448" y="846" fill="#1c3046" font-size="16" font-weight="400">PaliGemma 2</text>
+</g>
+<g><title>2025-03 · Gemma 3</title>
+<text x="679" y="824" fill="#086988" font-size="14" font-weight="600">03</text>
+<text x="706" y="824" fill="#1c3046" font-size="16" font-weight="400">Gemma 3</text>
+<text x="706" y="846" fill="#086988" font-size="15" font-weight="600">↳ 视觉特征池化</text>
+</g>
+<g><title>2025-06 · Gemma 3n</title>
+<text x="679" y="868" fill="#086988" font-size="14" font-weight="600">06</text>
+<text x="706" y="868" fill="#1c3046" font-size="16" font-weight="400">Gemma 3n</text>
+</g>
+<g><title>2026-03 · Gemma 4</title>
+<text x="937" y="824" fill="#086988" font-size="14" font-weight="600">03</text>
+<text x="964" y="824" fill="#1c3046" font-size="16" font-weight="400">Gemma 4</text>
+</g>
+<g><title>2026-06 · Gemma 4 12B</title>
+<text x="937" y="846" fill="#086988" font-size="14" font-weight="600">06</text>
+<text x="964" y="846" fill="#1c3046" font-size="16" font-weight="400">Gemma 4 12B</text>
+</g>
+<path d="M154 54 V890" stroke="#dbe4ed"/>
+<path d="M412 54 V890" stroke="#dbe4ed"/>
+<path d="M670 54 V890" stroke="#dbe4ed"/>
+<path d="M928 54 V890" stroke="#dbe4ed"/>
 </svg>

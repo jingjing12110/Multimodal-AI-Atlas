@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="384" viewBox="0 0 960 384" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="16" y="16" width="252" height="350" rx="14" fill="#F8FAFD" stroke="#CAD7E6" stroke-width="1.5"/>
+<text x="142" y="54" text-anchor="middle" fill="#24364B" font-size="21" font-weight="600">原始图像 I₀</text>
+<path d="M51 251 v-130 h26 V251 Z" stroke="#89A9CE" fill="#89A9CE" stroke-width="2" />
+<text x="64" y="114" text-anchor="middle" fill="#24364B" font-size="12" font-weight="500">65</text>
+<text x="64" y="276" text-anchor="middle" fill="#24364B" font-size="16" font-weight="500">甲</text>
+<path d="M103 251 v-160 h26 V251 Z" stroke="#89A9CE" fill="#89A9CE" stroke-width="2" />
+<text x="116" y="84" text-anchor="middle" fill="#24364B" font-size="12" font-weight="500">80</text>
+<text x="116" y="276" text-anchor="middle" fill="#24364B" font-size="16" font-weight="500">乙</text>
+<path d="M155 251 v-100 h26 V251 Z" stroke="#087866" fill="#087866" stroke-width="2" />
+<text x="168" y="144" text-anchor="middle" fill="#24364B" font-size="12" font-weight="500">50</text>
+<text x="168" y="276" text-anchor="middle" fill="#24364B" font-size="16" font-weight="500">丙</text>
+<path d="M207 251 v-80 h26 V251 Z" stroke="#89A9CE" fill="#89A9CE" stroke-width="2" />
+<text x="220" y="164" text-anchor="middle" fill="#24364B" font-size="12" font-weight="500">40</text>
+<text x="220" y="276" text-anchor="middle" fill="#24364B" font-size="16" font-weight="500">丁</text>
+<path d="M36 252 H248" stroke="#9DB0C4" fill="none" stroke-width="2" />
+<path d="M145 127 H191 V184 H145 Z" stroke="#087866" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="142" y="332" text-anchor="middle" fill="#24364B" font-size="17" font-weight="500">问题 x 丨丙的数值是多少？</text>
+<rect x="363" y="40" width="302" height="122" rx="14" fill="#EAF3FF" stroke="#91B6DE" stroke-width="1.5"/>
+<text x="514" y="80" text-anchor="middle" fill="#245C9B" font-size="23" font-weight="600">MLLM 推理与决策</text>
+<text x="514" y="114" text-anchor="middle" fill="#24364B" font-size="18" font-weight="500">推理片段 u<tspan dy="4" font-size="12">t</tspan></text>
+<text x="514" y="141" text-anchor="middle" fill="#24364B" font-size="17" font-weight="500">还需要观察局部细节吗？</text>
+<rect x="772" y="40" width="168" height="122" rx="14" fill="#EDFAF6" stroke="#94CCBF" stroke-width="1.5"/>
+<text x="856" y="80" text-anchor="middle" fill="#087866" font-size="19" font-weight="600">最终答案 y</text>
+<text x="856" y="134" text-anchor="middle" fill="#087866" font-size="40" font-weight="600">50</text>
+<path d="M269 101 H353" stroke="#245C9B" fill="none" stroke-width="2" />
+<path d="M353 96 l8 5 -8 5 Z" stroke="#245C9B" fill="#245C9B" stroke-width="2" />
+<path d="M666 101 H762" stroke="#245C9B" fill="none" stroke-width="2" />
+<path d="M762 96 l8 5 -8 5 Z" stroke="#245C9B" fill="#245C9B" stroke-width="2" />
+<text x="314" y="85" text-anchor="middle" fill="#245C9B" font-size="16" font-weight="500">输入</text>
+<text x="718" y="85" text-anchor="middle" fill="#245C9B" font-size="16" font-weight="500">否，作答</text>
+<rect x="319" y="251" width="621" height="115" rx="14" fill="#F2FBF8" stroke="#94CCBF" stroke-width="1.5"/>
+<text x="429" y="289" text-anchor="middle" fill="#087866" font-size="18" font-weight="600">按选区裁剪原图</text>
+<text x="429" y="330" text-anchor="middle" fill="#24364B" font-size="17" font-weight="500">放大局部细节</text>
+<text x="541" y="315" text-anchor="middle" fill="#087866" font-size="26" font-weight="500">→</text>
+<path d="M577 261 H657 V356 H577 Z" stroke="#087866" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="617" y="292" text-anchor="middle" fill="#24364B" font-size="24" font-weight="600">50</text>
+<path d="M594 355 V303 H640 V355 Z" stroke="#087866" fill="#087866" stroke-width="2" />
+<text x="693" y="315" text-anchor="middle" fill="#087866" font-size="26" font-weight="500">→</text>
+<text x="817" y="289" text-anchor="middle" fill="#087866" font-size="18" font-weight="600">重新编码局部图像</text>
+<text x="817" y="330" text-anchor="middle" fill="#24364B" font-size="17" font-weight="500">将观测追加到上下文</text>
+<path d="M428 163 V240" stroke="#245C9B" fill="none" stroke-width="2" />
+<path d="M423 240 l5 9 5 -9 Z" stroke="#245C9B" fill="#245C9B" stroke-width="2" />
+<text x="364" y="199" text-anchor="middle" fill="#245C9B" font-size="16" font-weight="500">是，选择</text>
+<text x="364" y="222" text-anchor="middle" fill="#245C9B" font-size="16" font-weight="500">视觉动作 a<tspan dy="4" font-size="12">t</tspan></text>
+<path d="M818 250 V209 H603 V174" stroke="#087866" fill="none" stroke-width="2" />
+<path d="M598 174 l5 -9 5 9 Z" stroke="#087866" fill="#087866" stroke-width="2" />
+<text x="713" y="197" text-anchor="middle" fill="#087866" font-size="17" font-weight="600">返回新观测 o<tspan dy="4" font-size="12">t</tspan></text>
+</svg>

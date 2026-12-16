@@ -21,21 +21,49 @@ classes:
   - 外接扩散
 org: 多机构（Meta FAIR、MSRA、BAAI、上海 AI Lab、字节 Seed 等）
 years: 2023–2026
-status: draft
-updated: 2026-12-14
 latest: Beers、WeGen2、Fuxi、Unified Continuous Diffusion
-encoder: 离散码本、连续向量、像素 patch 三类并行
-connector: 无索引直入词表；嵌入或可学 query；卷积或线性投影；外接映射
-posenc: 1D RoPE 为主；双编码器与像素路线加 2D/3D
-backbone: 全共享为主；MoT 与 MoE 见于扩散路线；外接主干可全冻
-tokens_1024: 256–4096，随视觉 token 数与 patch 面积变化
-fusion: 早融合或联合预训练；外接两网分离，只传条件
-posttrain: SFT 后分叉偏好优化、策略梯度与蒸馏
+encoder:
+  - VQ-VAE / RQ-VAE
+  - VAE
+  - CLIP / SigLIP
+  - Pixel Patch Embedding
+connector:
+  - Shared Vocabulary
+  - Linear Projection
+  - MLP
+  - Convolution
+  - Learnable Queries
+backbone:
+  - Chameleon
+  - Llama
+  - Qwen2.5
+  - Qwen3
+  - Qwen3-VL
+  - Mixture of Transformers（MoT）
+  - Mixture of Experts（MoE）
+fusion: Token Concatenation + Self-Attention（外接扩散通过条件映射连接独立生成器）
+posenc:
+  - 1D RoPE
+  - 2D Position Encoding（Vision）
+  - 3D Position Encoding（Vision）
+resolution:
+  - 因模型而异
+tokens_1024: —
+posttrain:
+  - SFT
+  - Preference Optimization
+  - Policy Gradient
+  - Distillation
+status: draft
+updated: 2026-12-16
+note: 高亮表示该版本重点引入或改进的内容，— 表示未重点涉及或缺少明确依据。
 ---
 # 统一理解与生成模型演进
 
+[[#1 定义|定义]] · [[#2 离散自回归|离散自回归]] · [[#3 连续自回归|连续自回归]] · [[#4 离散扩散|离散扩散]] · [[#5 连续扩散|连续扩散]] · [[#6 像素扩散|像素扩散]] · [[#7 外接扩散|外接扩散]] · [[#8 横向对比|横向对比]] · [[#参考文献|文献]]
+
 > [!summary] TL;DR
-> 统一理解与生成模型以同一主干完成图像理解与图像生成。理解任务多数沿用常规 MLLM 的文本自回归形态，各方法的差别集中在生成任务，即如何参数化视觉 token 序列的条件分布 $p_\theta(x\mid c)$。这一选择由两条轴刻画。一是生成形式，主干内按位置链式分解的为自回归，按破坏程度（噪声级或掩码轮次）分解的为扩散，主干不分解该分布、只提供条件的外接扩散另计。二是视觉 token 的取值，分离散码本索引、连续向量与原始像素 patch 三种。按生成形式与视觉 token 取值的组合，可以把统一理解与生成模型分为六类，即离散自回归、连续自回归、离散扩散、连续扩散、像素扩散与外接扩散。
+> 统一理解与生成模型用**同一主干**处理图像理解与生成任务。多数模型在理解时仍逐个生成文本 token，各条技术路线的主要区别在于**用什么表示图像，以及如何生成这些视觉表示**。Chameleon 将图像索引与文本 token 纳入同一词表，按位置逐个预测，Emu 则沿用自回归方式，直接预测连续视觉向量。扩散模型通过多轮更新生成图像。Show-o 逐轮恢复被掩码的离散索引，Transfusion 在连续潜空间中对整幅图像去噪，Tuna-2 直接在像素 patch 上去噪。GILL 等模型的主干只提供生成条件，图像由**外接扩散模型**生成。
 
 <p align="center">
   <img src="assets/Unified-Gen/ug_quadrants.svg" alt="ug quadrants" width="1069">
@@ -69,13 +97,16 @@ $$\mathrm{Enc}(I)=u_{1:N},\qquad x_j=\arg\min_{k}\big\|u_j-e_k\big\|_2,\qquad \h
 $$\mathcal{L}_{\text{VQ}}=\|I-\hat{I}\|^2+\|\mathrm{sg}[u]-e\|^2+\beta\,\|u-\mathrm{sg}[e]\|^2$$
 式中 $e$ 为选中码字，$\mathrm{sg}[\cdot]$ 为停止梯度算子，$\beta$ 为承诺损失（commitment loss）的权重。三项依次使解码输出逼近原图、使码字靠近编码器输出、使编码器输出不偏离所选码字。
 
-> 码本按训练目标另分两类，重建型以像素重建为目标，语义信息不被显式监督，实践中多另接语义编码器作理解输入，Janus 即为此；语义型把目标换成视觉编码器特征，码字自带语义，可直接读入主干，如 LLaDA2.0-Uni，此类码本没有配套解码器，像素由另训的扩散解码器生成。
+> [!Tip] 码本按训练目标
+> 重建型以像素重建为目标，语义信息不被显式监督，实践中多另接语义编码器作理解输入，比如，Janus；
+> 语义型把目标换成视觉编码器特征，码字自带语义，可直接读入主干，如 LLaDA2.0-Uni，此类码本没有配套解码器，像素由另训的扩散解码器生成。
 
 **连续向量（continuous vector）。** 连续向量与码本索引的差别在取值不是有限的码字编号，与像素 patch 的差别在取值不是原始像素，$d$ 由设计给定。
 $$x_{1:N}=\mathrm{Enc}(I),\qquad \mathrm{Enc}=S\circ Q\circ E$$
 式中 $N$ 为位置数，$E$ 把图像映射为连续特征，$Q$ 为量化步骤，$S$ 为语义扩张，无该步骤时取恒等映射。常见的获取方式有四种。前两种取 $\mathrm{Enc}=E$，差别在 $E$ 的训练方式与有无配套解码器；后两种在 $E$ 之后分别接上量化与语义扩张。VAE 的潜变量取 $\mathrm{Enc}=E$，$E$ 与解码器以像素重建为目标联合训练，语义信息不被显式监督。预训练视觉编码器特征取 $\mathrm{Enc}=E$，$E$ 取自 CLIP 或 SigLIP 一类视觉语言预训练模型，语义由该模型直接提供。软量化所得的码字嵌入取 $\mathrm{Enc}=Q\circ E$，$Q$ 以全部码字的加权和代替最近邻，权重按编码输出与各码字的相似度经 softmax 给出，取值集合因此是 $K$ 个码字的凸包。连续潜空间 tokenizer 取 $\mathrm{Enc}=S\circ E$，$S$ 把紧凑潜变量扩张为高维语义特征，压缩与语义分两级。
 
-> 连续向量的解码随获取方式而异。VAE 与连续潜空间 tokenizer 有与编码器一同训练的解码器，其中连续潜空间 tokenizer 一项的编码器与解码器在 MingTok 中分为低层编码、语义扩张与像素重建三段；软量化继承并微调原 VQ 码本的解码器；预训练视觉编码器特征没有配套解码器，像素由另训的扩散解码器生成，以特征回归为训练目标时，它决定可恢复细节的上限。
+>[!Tip] 连续向量的解码随获取方式而异。
+> VAE 与连续潜空间 tokenizer 有与编码器一同训练的解码器，其中连续潜空间 tokenizer 一项的编码器与解码器在 MingTok 中分为低层编码、语义扩张与像素重建三段；软量化继承并微调原 VQ 码本的解码器；预训练视觉编码器特征没有配套解码器，像素由另训的扩散解码器生成，以特征回归为训练目标时，它决定可恢复细节的上限。
 
 **像素 patch（pixel patch）。** 像素 patch 与连续向量的差别在取值是原始像素，未经可学习变换，$x_j\in\mathbb{R}^{3p^{2}}$ 为一块 $p\times p$ 补丁展平后的结果，维数 $3p^{2}$ 由 patch 边长给定。
 $$\mathbf{x}=\mathrm{Patch}(I)\in\mathbb{R}^{N\times 3p^{2}},\qquad \mathbf{h}=\mathbf{x}W$$
@@ -96,7 +127,7 @@ $$\mathcal{L}_{\text{AR}}=-\sum_{k=1}^{M}\log p_\theta\!\left(s_k\mid s_{<k}\rig
   <img src="assets/Unified-Gen/dar_arch.svg" alt="dar arch" width="1180">
 </p>
 
-下表列出本类的代表工作。
+下表列出了一些离散自回归式统一理解与生成的代表工作。
 
 | 模型                                                                                        | 时间                | tokenizer                              | 主干                                     | detokenizer                    |
 | ----------------------------------------------------------------------------------------- | ----------------- | -------------------------------------- | -------------------------------------- | ------------------------------ |
@@ -128,7 +159,7 @@ $$p_{\theta,\xi}(x\mid c)=\prod_{j=1}^{N}p_\xi\!\left(x_j\mid f_{m+j-1}\right),\
   <img src="assets/Unified-Gen/car_arch.svg" alt="car arch" width="1180">
 </p>
 
-下表列出本类的代表工作。
+下表列出了一些连续自回归式统一理解与生成的代表工作。
 
 | 模型 | 时间 | tokenizer | 主干 | output head | detokenizer |
 | --- | --- | --- | --- | --- | --- |
@@ -156,7 +187,7 @@ $$p_\theta\!\left(\tilde{x}_{\mathcal{M}_r}\mid x^{(r)},c\right)=\prod_{j\in\mat
   <img src="assets/Unified-Gen/dd_arch.svg" alt="dd arch" width="1180">
 </p>
 
-下表列出本类的代表工作。
+下表列出了一些离散扩散式统一理解与生成的代表工作。
 
 | 模型 | 时间 | tokenizer | 主干 | 文本目标 | 图像解掩方式 | detokenizer |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -183,7 +214,7 @@ $$x^{(t-1)}_{1:N}\sim p_\theta\!\left(\,\cdot\mid x^{(t)}_{1:N},t,c\right),\qqua
   <img src="assets/Unified-Gen/cd_arch.svg" alt="cd arch" width="1180">
 </p>
 
-下表列出本类的代表工作。
+下表列出了一些连续扩散式统一理解与生成的代表工作。
 
 | 模型 | 时间 | tokenizer | 主干 | 图像段内的可见性 | detokenizer |
 | --- | --- | --- | --- | --- | --- |
@@ -215,7 +246,7 @@ $$\mathbf{z}_t=t\mathbf{x}+(1-t)\boldsymbol{\epsilon},\qquad \mathbf{v}_\theta(\
   <img src="assets/Unified-Gen/pd_arch.svg" alt="pd arch" width="1180">
 </p>
 
-下表列出本类的代表工作。
+下表列出了一些像素扩散式统一理解与生成的代表工作。
 
 | 模型 | 时间 | patch 尺寸与切分 | 主干 | output head |
 | --- | --- | --- | --- | --- |
@@ -242,7 +273,7 @@ $$p(x\mid c)=p_\phi\!\left(x\mid z\right),\qquad z=g_\omega\!\left(F_\theta(c)\r
   <img src="assets/Unified-Gen/ed_arch.svg" alt="ed arch" width="1180">
 </p>
 
-下表列出本类的代表工作。
+下表列出了一些外接扩散式统一理解与生成的代表工作。
 
 | 模型 | 时间 | 主干 | 映射模块 | 生成监督 | detokenizer |
 | --- | --- | --- | --- | --- | --- |
@@ -279,7 +310,7 @@ $$p(x\mid c)=p_\phi\!\left(x\mid z\right),\qquad z=g_\omega\!\left(F_\theta(c)\r
 | 文本解码         | 自回归          | 自回归                         | 自回归或分块解掩       | 自回归；UCD 非自回归              | 自回归                 | 自回归            |
 | 图像解码         | VQ 解码，可换扩散解码 | VAE、语义或扩散解码 | 码本解码，语义码本走扩散解码 | VAE 或 RAE 解码 | 无，主干直出 | 外部扩散解码 |
 
-> 注：表按各类主流做法填写，理解输入另用编码器、图像段取因果等个例见各类代表表。分块解掩即半自回归解码，块内多轮解掩、块间保持顺序；UCD 为非自回归，给定长度后整段去噪、逐位映射；语义码本由另训的扩散解码器还原。离散自回归中，ERNIE 5.0 为文本与图像分设输出头。
+> 注：分块解掩即半自回归解码，块内多轮解掩、块间保持顺序；UCD 为非自回归，给定长度后整段去噪、逐位映射。
 
 **训练范式。** 训练范式不随类固定，类内差异与类间差异相当：Chameleon 从零训练而 LaVIT 继承 LLaMA，Transfusion 从零而 BAGEL 继承 Qwen2.5，SEED-X 以 LoRA 更新主干而 OmniGen2 在大部分阶段保持主干冻结。下表给出各类的典型倾向与例外。
 
@@ -293,73 +324,74 @@ $$p(x\mid c)=p_\phi\!\left(x\mid z\right),\qquad z=g_\omega\!\left(F_\theta(c)\r
 
 > 注：warm-up 指冻结预训练部件，先训练新增的投影与输出模块，再解冻联合训练；connector 指主干到扩散模型的条件映射模块（即 $g_\omega$），部分工作称 mapper 或输出投影。
 
+
 ---
 
 ## 参考文献
 
 **离散自回归**
 
-- Yu et al. *Scaling Autoregressive Multi-Modal Models: Pretraining and Instruction Tuning*（CM3Leon）. 2023-09. [arXiv:2309.02591](https://arxiv.org/abs/2309.02591)
-- Jin et al. *Unified Language-Vision Pretraining in LLM with Dynamic Discrete Visual Tokenization*（LaVIT）. ICLR 2024. [arXiv:2309.04669](https://arxiv.org/abs/2309.04669)
-- Ge et al. *Making LLaMA SEE and Draw with SEED Tokenizer*（SEED-LLaMA）. 2023-10. [arXiv:2310.01218](https://arxiv.org/abs/2310.01218)
-- Liu et al. *World Model on Million-Length Video And Language With Blockwise RingAttention*（LWM）. 2024-02. [arXiv:2402.08268](https://arxiv.org/abs/2402.08268)
-- Chameleon Team. *Chameleon: Mixed-Modal Early-Fusion Foundation Models.* 2024-05. [arXiv:2405.09818](https://arxiv.org/abs/2405.09818)
-- Wu et al. *VILA-U: a Unified Foundation Model Integrating Visual Understanding and Generation.* ICLR 2025. [arXiv:2409.04429](https://arxiv.org/abs/2409.04429)
-- Wang et al. *Emu3: Next-Token Prediction is All You Need.* 2024-09. [arXiv:2409.18869](https://arxiv.org/abs/2409.18869)
-- Wu et al. *Janus: Decoupling Visual Encoding for Unified Multimodal Understanding and Generation.* 2024-10. [arXiv:2410.13848](https://arxiv.org/abs/2410.13848)
-- Dong et al. *TokenFlow: Unified Image Tokenizer for Multimodal Understanding and Generation.* CVPR 2025. [arXiv:2412.03069](https://arxiv.org/abs/2412.03069)
-- Chen et al. *Janus-Pro: Unified Multimodal Understanding and Generation with Data and Model Scaling.* 2025-01. [arXiv:2501.17811](https://arxiv.org/abs/2501.17811)
-- Cui et al. *Emu3.5: Native Multimodal Models are World Learners.* 2025-10. [arXiv:2510.26583](https://arxiv.org/abs/2510.26583)
-- ERNIE Team. *ERNIE 5.0 Technical Report.* 2026-02. [arXiv:2602.04705](https://arxiv.org/abs/2602.04705)
+- Yu et al. Scaling Autoregressive Multi-Modal Models: Pretraining and Instruction Tuning（CM3Leon）. 2023-09. [arXiv:2309.02591](https://arxiv.org/abs/2309.02591)
+- Jin et al. Unified Language-Vision Pretraining in LLM with Dynamic Discrete Visual Tokenization（LaVIT）. ICLR 2024. [arXiv:2309.04669](https://arxiv.org/abs/2309.04669)
+- Ge et al. Making LLaMA SEE and Draw with SEED Tokenizer（SEED-LLaMA）. 2023-10. [arXiv:2310.01218](https://arxiv.org/abs/2310.01218)
+- Liu et al. World Model on Million-Length Video And Language With Blockwise RingAttention（LWM）. 2024-02. [arXiv:2402.08268](https://arxiv.org/abs/2402.08268)
+- Chameleon Team. Chameleon: Mixed-Modal Early-Fusion Foundation Models. 2024-05. [arXiv:2405.09818](https://arxiv.org/abs/2405.09818)
+- Wu et al. VILA-U: a Unified Foundation Model Integrating Visual Understanding and Generation. ICLR 2025. [arXiv:2409.04429](https://arxiv.org/abs/2409.04429)
+- Wang et al. Emu3: Next-Token Prediction is All You Need. 2024-09. [arXiv:2409.18869](https://arxiv.org/abs/2409.18869)
+- Wu et al. Janus: Decoupling Visual Encoding for Unified Multimodal Understanding and Generation. 2024-10. [arXiv:2410.13848](https://arxiv.org/abs/2410.13848)
+- Dong et al. TokenFlow: Unified Image Tokenizer for Multimodal Understanding and Generation. CVPR 2025. [arXiv:2412.03069](https://arxiv.org/abs/2412.03069)
+- Chen et al. Janus-Pro: Unified Multimodal Understanding and Generation with Data and Model Scaling. 2025-01. [arXiv:2501.17811](https://arxiv.org/abs/2501.17811)
+- Cui et al. Emu3.5: Native Multimodal Models are World Learners. 2025-10. [arXiv:2510.26583](https://arxiv.org/abs/2510.26583)
+- ERNIE Team. ERNIE 5.0 Technical Report. 2026-02. [arXiv:2602.04705](https://arxiv.org/abs/2602.04705)
 
 **连续自回归**
 
-- Sun et al. *Emu: Generative Pretraining in Multimodality*. ICLR 2024. [arXiv:2307.05222](https://arxiv.org/abs/2307.05222)
-- Zhu et al. *VL-GPT: A Generative Pre-trained Transformer for Vision and Language Understanding and Generation*. 2023-12. [arXiv:2312.09251](https://arxiv.org/abs/2312.09251)
-- Sun et al. *Generative Multimodal Models are In-Context Learners*（Emu2）. CVPR 2024. [arXiv:2312.13286](https://arxiv.org/abs/2312.13286)
-- Kou et al. *Orthus: Autoregressive Interleaved Image-Text Generation with Modality-Specific Heads.* 2024. [arXiv:2412.00127](https://arxiv.org/abs/2412.00127)
-- Tong et al. *MetaMorph: Multimodal Understanding and Generation via Instruction Tuning.* 2024-12. [arXiv:2412.14164](https://arxiv.org/abs/2412.14164)
-- Fan et al. *Unified Autoregressive Visual Generation and Understanding with Continuous Tokens*（UniFluid）. 2025-03. [arXiv:2503.13436](https://arxiv.org/abs/2503.13436)
-- Huang et al. *Ming-UniVision: Joint Image Understanding and Generation with a Unified Continuous Tokenizer.* 2025-10. [arXiv:2510.06590](https://arxiv.org/abs/2510.06590)
+- Sun et al. Emu: Generative Pretraining in Multimodality. ICLR 2024. [arXiv:2307.05222](https://arxiv.org/abs/2307.05222)
+- Zhu et al. VL-GPT: A Generative Pre-trained Transformer for Vision and Language Understanding and Generation. 2023-12. [arXiv:2312.09251](https://arxiv.org/abs/2312.09251)
+- Sun et al. Generative Multimodal Models are In-Context Learners（Emu2）. CVPR 2024. [arXiv:2312.13286](https://arxiv.org/abs/2312.13286)
+- Kou et al. Orthus: Autoregressive Interleaved Image-Text Generation with Modality-Specific Heads. 2024. [arXiv:2412.00127](https://arxiv.org/abs/2412.00127)
+- Tong et al. MetaMorph: Multimodal Understanding and Generation via Instruction Tuning. 2024-12. [arXiv:2412.14164](https://arxiv.org/abs/2412.14164)
+- Fan et al. Unified Autoregressive Visual Generation and Understanding with Continuous Tokens（UniFluid）. 2025-03. [arXiv:2503.13436](https://arxiv.org/abs/2503.13436)
+- Huang et al. Ming-UniVision: Joint Image Understanding and Generation with a Unified Continuous Tokenizer. 2025-10. [arXiv:2510.06590](https://arxiv.org/abs/2510.06590)
 
 **离散扩散**
 
-- Xie et al. *Show-o: One Single Transformer to Unify Multimodal Understanding and Generation.* ICLR 2025. [arXiv:2408.12528](https://arxiv.org/abs/2408.12528)
-- Yang et al. *MMaDA: Multimodal Large Diffusion Language Models.* 2025-05. [arXiv:2505.15809](https://arxiv.org/abs/2505.15809)
-- Xin et al. *Lavida-O: Elastic Large Masked Diffusion Models for Unified Multimodal Understanding and Generation.* ICLR 2026. [arXiv:2509.19244](https://arxiv.org/abs/2509.19244)
-- Xin et al. *Lumina-DiMOO: An Omni Diffusion Large Language Model for Multi-Modal Generation and Understanding.* 2025-10. [arXiv:2510.06308](https://arxiv.org/abs/2510.06308)
-- Li et al. *Omni-Diffusion: Unified Multimodal Understanding and Generation with Masked Discrete Diffusion*. ICML 2026. [arXiv:2603.06577](https://arxiv.org/abs/2603.06577)
-- LLaDA2.0-Uni Team. *LLaDA2.0-Uni: Unifying Multimodal Understanding and Generation with Diffusion Large Language Model.* 2026-04. [arXiv:2604.20796](https://arxiv.org/abs/2604.20796)
+- Xie et al. Show-o: One Single Transformer to Unify Multimodal Understanding and Generation. ICLR 2025. [arXiv:2408.12528](https://arxiv.org/abs/2408.12528)
+- Yang et al. MMaDA: Multimodal Large Diffusion Language Models. 2025-05. [arXiv:2505.15809](https://arxiv.org/abs/2505.15809)
+- Xin et al. Lavida-O: Elastic Large Masked Diffusion Models for Unified Multimodal Understanding and Generation. ICLR 2026. [arXiv:2509.19244](https://arxiv.org/abs/2509.19244)
+- Xin et al. Lumina-DiMOO: An Omni Diffusion Large Language Model for Multi-Modal Generation and Understanding. 2025-10. [arXiv:2510.06308](https://arxiv.org/abs/2510.06308)
+- Li et al. Omni-Diffusion: Unified Multimodal Understanding and Generation with Masked Discrete Diffusion. ICML 2026. [arXiv:2603.06577](https://arxiv.org/abs/2603.06577)
+- LLaDA2.0-Uni Team. LLaDA2.0-Uni: Unifying Multimodal Understanding and Generation with Diffusion Large Language Model. 2026-04. [arXiv:2604.20796](https://arxiv.org/abs/2604.20796)
 
 **连续扩散**
 
-- Zhou et al. *Transfusion: Predict the Next Token and Diffuse Images with One Multi-Modal Model.* 2024-08. [arXiv:2408.11039](https://arxiv.org/abs/2408.11039)
-- Ma et al. *JanusFlow: Harmonizing Autoregression and Rectified Flow for Unified Multimodal Understanding and Generation.* CVPR 2025. [arXiv:2411.07975](https://arxiv.org/abs/2411.07975)
-- Shi et al. *LMFusion: Adapting Pretrained Language Models for Multimodal Generation.* 2024-12. [arXiv:2412.15188](https://arxiv.org/abs/2412.15188)
-- Deng et al. *BAGEL: Emerging Properties in Unified Multimodal Pretraining.* 2025-05. [arXiv:2505.14683](https://arxiv.org/abs/2505.14683)；超参见 [BAGEL-7B-MoT config.json](https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT/blob/main/config.json)
-- Xie et al. *Show-o2: Improved Native Unified Multimodal Models.* 2025-06. [arXiv:2506.15564](https://arxiv.org/abs/2506.15564)
-- HunyuanImage 3.0 Team. *HunyuanImage 3.0 Technical Report.* 2025-09. [arXiv:2509.23951](https://arxiv.org/abs/2509.23951)
-- Liu et al. *TUNA: Taming Unified Visual Representations for Native Unified Multimodal Models.* 2025-12. [arXiv:2512.02014](https://arxiv.org/abs/2512.02014)
-- Zhang et al. *Cheers: Decoupling Patch Details from Semantic Representations Enables Unified Multimodal Comprehension and Generation.* 2026-03. [arXiv:2603.12793](https://arxiv.org/abs/2603.12793)
-- Pan et al. *UniSpark: Exploring Hybrid Attention for Multimodal Understanding and Generation.* 2026-11. [arXiv:2611.16517](https://arxiv.org/abs/2611.16517)
-- Ji et al. *Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation.* 2026-12. [arXiv:2612.09674](https://arxiv.org/abs/2612.09674)
-- Park et al. *Unified Continuous Diffusion for Multimodal Modeling.* 2026-12. [arXiv:2612.06732](https://arxiv.org/abs/2612.06732)
+- Zhou et al. Transfusion: Predict the Next Token and Diffuse Images with One Multi-Modal Model. 2024-08. [arXiv:2408.11039](https://arxiv.org/abs/2408.11039)
+- Ma et al. JanusFlow: Harmonizing Autoregression and Rectified Flow for Unified Multimodal Understanding and Generation. CVPR 2025. [arXiv:2411.07975](https://arxiv.org/abs/2411.07975)
+- Shi et al. LMFusion: Adapting Pretrained Language Models for Multimodal Generation. 2024-12. [arXiv:2412.15188](https://arxiv.org/abs/2412.15188)
+- Deng et al. BAGEL: Emerging Properties in Unified Multimodal Pretraining. 2025-05. [arXiv:2505.14683](https://arxiv.org/abs/2505.14683)；超参见 [BAGEL-7B-MoT config.json](https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT/blob/main/config.json)
+- Xie et al. Show-o2: Improved Native Unified Multimodal Models. 2025-06. [arXiv:2506.15564](https://arxiv.org/abs/2506.15564)
+- HunyuanImage 3.0 Team. HunyuanImage 3.0 Technical Report. 2025-09. [arXiv:2509.23951](https://arxiv.org/abs/2509.23951)
+- Liu et al. TUNA: Taming Unified Visual Representations for Native Unified Multimodal Models. 2025-12. [arXiv:2512.02014](https://arxiv.org/abs/2512.02014)
+- Zhang et al. Cheers: Decoupling Patch Details from Semantic Representations Enables Unified Multimodal Comprehension and Generation. 2026-03. [arXiv:2603.12793](https://arxiv.org/abs/2603.12793)
+- Pan et al. UniSpark: Exploring Hybrid Attention for Multimodal Understanding and Generation. 2026-11. [arXiv:2611.16517](https://arxiv.org/abs/2611.16517)
+- Ji et al. Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation. 2026-12. [arXiv:2612.09674](https://arxiv.org/abs/2612.09674)
+- Park et al. Unified Continuous Diffusion for Multimodal Modeling. 2026-12. [arXiv:2612.06732](https://arxiv.org/abs/2612.06732)
 
 **像素扩散**
 
-- Liu et al. *Tuna-2: Pixel Embeddings Beat Vision Encoders for Multimodal Understanding and Generation.* 2026-04. [arXiv:2604.24763](https://arxiv.org/abs/2604.24763)
-- Diao et al. *SenseNova-U1: Unifying Multimodal Understanding and Generation with NEO-unify Architecture.* 2026-05. [arXiv:2605.12500](https://arxiv.org/abs/2605.12500)
-- Wei et al. *PixelUMM: Encoder-Free Unified Image and Video Understanding and Generation.* 2026-09. [arXiv:2609.38597](https://arxiv.org/abs/2609.38597)
-- Hu et al. *HiUni: Harmonizing Understanding and Generation in Shared Visual Space.* 2026-11. [arXiv:2611.26107](https://arxiv.org/abs/2611.26107)
-- Zhang et al. *Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Model.* 2026-12. [arXiv:2612.03216](https://arxiv.org/abs/2612.03216)
-- Zhuang et al. *WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation.* 2026-12. [arXiv:2612.01618](https://arxiv.org/abs/2612.01618)
+- Liu et al. Tuna-2: Pixel Embeddings Beat Vision Encoders for Multimodal Understanding and Generation. 2026-04. [arXiv:2604.24763](https://arxiv.org/abs/2604.24763)
+- Diao et al. SenseNova-U1: Unifying Multimodal Understanding and Generation with NEO-unify Architecture. 2026-05. [arXiv:2605.12500](https://arxiv.org/abs/2605.12500)
+- Wei et al. PixelUMM: Encoder-Free Unified Image and Video Understanding and Generation. 2026-09. [arXiv:2609.38597](https://arxiv.org/abs/2609.38597)
+- Hu et al. HiUni: Harmonizing Understanding and Generation in Shared Visual Space. 2026-11. [arXiv:2611.26107](https://arxiv.org/abs/2611.26107)
+- Zhang et al. Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Model. 2026-12. [arXiv:2612.03216](https://arxiv.org/abs/2612.03216)
+- Zhuang et al. WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation. 2026-12. [arXiv:2612.01618](https://arxiv.org/abs/2612.01618)
 
 **外接扩散**
 
-- Koh et al. *Generating Images with Multimodal Language Models*（GILL）. NeurIPS 2023. [arXiv:2305.17216](https://arxiv.org/abs/2305.17216)
-- Dong et al. *DreamLLM: Synergistic Multimodal Comprehension and Creation*. ICLR 2024 Spotlight. [arXiv:2309.11499](https://arxiv.org/abs/2309.11499)
-- Wu et al. *NExT-GPT: Any-to-Any Multimodal LLM*. ICML 2024 Oral. [arXiv:2309.05519](https://arxiv.org/abs/2309.05519)
-- Ge et al. *SEED-X: Multimodal Models with Unified Multi-granularity Comprehension and Generation*. 2024-04. [arXiv:2404.14396](https://arxiv.org/abs/2404.14396)
-- Pan et al. *Transfer between Modalities with MetaQueries.* 2025-04. [arXiv:2504.06256](https://arxiv.org/abs/2504.06256)
-- Chen et al. *BLIP3-o: A Family of Fully Open Unified Multimodal Models-Architecture, Training and Dataset.* 2025-05. [arXiv:2505.09568](https://arxiv.org/abs/2505.09568)
-- Wu et al. *OmniGen2: Towards Instruction-Aligned Multimodal Generation.* 2025-06. [arXiv:2506.18871](https://arxiv.org/abs/2506.18871)
+- Koh et al. Generating Images with Multimodal Language Models（GILL）. NeurIPS 2023. [arXiv:2305.17216](https://arxiv.org/abs/2305.17216)
+- Dong et al. DreamLLM: Synergistic Multimodal Comprehension and Creation. ICLR 2024 Spotlight. [arXiv:2309.11499](https://arxiv.org/abs/2309.11499)
+- Wu et al. NExT-GPT: Any-to-Any Multimodal LLM. ICML 2024 Oral. [arXiv:2309.05519](https://arxiv.org/abs/2309.05519)
+- Ge et al. SEED-X: Multimodal Models with Unified Multi-granularity Comprehension and Generation. 2024-04. [arXiv:2404.14396](https://arxiv.org/abs/2404.14396)
+- Pan et al. Transfer between Modalities with MetaQueries. 2025-04. [arXiv:2504.06256](https://arxiv.org/abs/2504.06256)
+- Chen et al. BLIP3-o: A Family of Fully Open Unified Multimodal Models-Architecture, Training and Dataset. 2025-05. [arXiv:2505.09568](https://arxiv.org/abs/2505.09568)
+- Wu et al. OmniGen2: Towards Instruction-Aligned Multimodal Generation. 2025-06. [arXiv:2506.18871](https://arxiv.org/abs/2506.18871)

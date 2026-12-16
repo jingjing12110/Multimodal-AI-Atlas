@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="480" y="34" font-size="24" font-weight="600" text-anchor="middle" fill="#24364B">三种推理空间中的三角形面积计算</text>
+<path d="M185 115 L225 55 L305 115 Z" stroke="#245C9B" fill="#E8F2FF" stroke-width="2" />
+<path d="M225 55 V115 h9 v-9 h-9" stroke="#245C9B" fill="none" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="239" y="96" font-size="16" font-weight="400" text-anchor="middle" fill="#245C9B">4</text>
+<text x="245" y="135" font-size="16" font-weight="400" text-anchor="middle" fill="#245C9B">8</text>
+<text x="590" y="98" font-size="21" font-weight="400" text-anchor="middle" fill="#24364B">已知三角形的底为 8，高为 4，求面积。</text>
+<path d="M320 158 v200" stroke="#D3DDE7" fill="none" stroke-width="2" />
+<path d="M640 158 v200" stroke="#D3DDE7" fill="none" stroke-width="2" />
+<text x="160" y="182" font-size="22" font-weight="600" text-anchor="middle" fill="#245C9B">文本空间</text>
+<text x="480" y="182" font-size="22" font-weight="600" text-anchor="middle" fill="#087866">视觉空间</text>
+<text x="800" y="182" font-size="22" font-weight="600" text-anchor="middle" fill="#704BA4">潜在空间</text>
+<text x="160" y="230" font-size="19" font-weight="400" text-anchor="middle" fill="#24364B">面积 = 底 × 高 ÷ 2</text>
+<text x="160" y="282" font-size="24" font-weight="600" text-anchor="middle" fill="#245C9B">8 × 4 ÷ 2</text>
+<text x="160" y="343" font-size="17" font-weight="400" text-anchor="middle" fill="#526579">用文本和算式逐步推导</text>
+<path d="M390 290 L450 200 L570 290 Z" stroke="#087866" fill="#DDF5EF" stroke-width="2" />
+<path d="M450 200 H630 L570 290 Z" stroke="#087866" fill="#FAEED4" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="473" y="270" font-size="20" font-weight="600" text-anchor="middle" fill="#087866">16</text>
+<text x="548" y="232" font-size="20" font-weight="600" text-anchor="middle" fill="#986109">16</text>
+<text x="480" y="343" font-size="17" font-weight="400" text-anchor="middle" fill="#526579">复制并旋转，拼成平行四边形</text>
+<path d="M682 213 h48" stroke="#704BA4" fill="none" stroke-width="2" stroke-opacity="0.3333333333333333" style="stroke-width:13"/>
+<path d="M682 231 h48" stroke="#704BA4" fill="none" stroke-width="2" stroke-opacity="1.0" style="stroke-width:13"/>
+<path d="M682 249 h48" stroke="#704BA4" fill="none" stroke-width="2" stroke-opacity="0.5" style="stroke-width:13"/>
+<path d="M682 267 h48" stroke="#704BA4" fill="none" stroke-width="2" stroke-opacity="0.8333333333333334" style="stroke-width:13"/>
+<text x="706" y="301" font-size="19" font-weight="400" text-anchor="middle" fill="#704BA4">z₁</text>
+<text x="753" y="247" font-size="24" font-weight="400" text-anchor="middle" fill="#704BA4">→</text>
+<path d="M776 213 h48" stroke="#704BA4" fill="none" stroke-width="2" stroke-opacity="0.8333333333333334" style="stroke-width:13"/>
+<path d="M776 231 h48" stroke="#704BA4" fill="none" stroke-width="2" stroke-opacity="0.3333333333333333" style="stroke-width:13"/>
+<path d="M776 249 h48" stroke="#704BA4" fill="none" stroke-width="2" stroke-opacity="0.6666666666666666" style="stroke-width:13"/>
+<path d="M776 267 h48" stroke="#704BA4" fill="none" stroke-width="2" stroke-opacity="0.16666666666666666" style="stroke-width:13"/>
+<text x="800" y="301" font-size="19" font-weight="400" text-anchor="middle" fill="#704BA4">z₂</text>
+<text x="847" y="247" font-size="24" font-weight="400" text-anchor="middle" fill="#704BA4">→</text>
+<path d="M870 213 h48" stroke="#704BA4" fill="none" stroke-width="2" stroke-opacity="0.5" style="stroke-width:13"/>
+<path d="M870 231 h48" stroke="#704BA4" fill="none" stroke-width="2" stroke-opacity="0.8333333333333334" style="stroke-width:13"/>
+<path d="M870 249 h48" stroke="#704BA4" fill="none" stroke-width="2" stroke-opacity="0.16666666666666666" style="stroke-width:13"/>
+<path d="M870 267 h48" stroke="#704BA4" fill="none" stroke-width="2" stroke-opacity="1.0" style="stroke-width:13"/>
+<text x="894" y="301" font-size="19" font-weight="400" text-anchor="middle" fill="#704BA4">z₃</text>
+<text x="800" y="343" font-size="17" font-weight="400" text-anchor="middle" fill="#526579">迭代更新连续隐状态</text>
+<path d="M36 375 H924" stroke="#D3DDE7" fill="none" stroke-width="2" />
+<text x="480" y="414" font-size="23" font-weight="600" text-anchor="middle" fill="#24364B">三角形面积 = 16</text>
+</svg>

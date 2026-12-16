@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1206" height="984" viewBox="0 0 1206 984" font-family="Arial, PingFang SC, sans-serif">
+<title>Training Pipelines</title>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="16" y="14" width="1174" height="44" rx="7" fill="#192f49" stroke="none"/>
+<text x="32" y="42" text-anchor="start" font-size="17" font-weight="600" fill="white">模型</text>
+<text x="682" y="42" text-anchor="middle" font-size="17" font-weight="600" fill="white">训练流程</text>
+<rect x="16" y="58" width="1174" height="152" rx="0" fill="#f2f6fa" stroke="none"/>
+<rect x="29" y="68" width="4" height="132" rx="2" fill="#2459ac" stroke="none"/>
+<text x="43" y="102" text-anchor="start" font-size="17" font-weight="700" fill="#2459ac">LLaVA-1.5</text>
+<rect x="192.0" y="66" width="477.0" height="60" rx="8" fill="#e9f1ff" stroke="none"/>
+<text x="430.5" y="92" text-anchor="middle" font-size="17" font-weight="600" fill="#2459ac">图文对齐</text>
+<text x="430.5" y="115" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">仅训练连接器</text>
+<rect x="695.0" y="66" width="477.0" height="60" rx="8" fill="#f1eafb" stroke="none"/>
+<text x="933.5" y="92" text-anchor="middle" font-size="17" font-weight="600" fill="#674098">视觉指令微调</text>
+<text x="933.5" y="115" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">冻结视觉编码器</text>
+<path d="M675.0 96 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<text x="43" y="178" text-anchor="start" font-size="15" font-weight="700" fill="#2459ac">LLaVA-OneVision-2</text>
+<rect x="192.0" y="142" width="225.5" height="60" rx="8" fill="#e1f4ee" stroke="none"/>
+<text x="304.75" y="168" text-anchor="middle" font-size="17" font-weight="600" fill="#096956">图文与短视频</text>
+<text x="304.75" y="191" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">最多 30 帧</text>
+<rect x="443.5" y="142" width="225.5" height="60" rx="8" fill="#fff1d6" stroke="none"/>
+<text x="556.25" y="168" text-anchor="middle" font-size="17" font-weight="600" fill="#935510">引入指令监督</text>
+<text x="556.25" y="191" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">最多 90 帧</text>
+<path d="M423.5 172 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="695.0" y="142" width="225.5" height="60" rx="8" fill="#fff1d6" stroke="none"/>
+<text x="807.75" y="168" text-anchor="middle" font-size="17" font-weight="600" fill="#935510">长视频问答</text>
+<text x="807.75" y="191" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">最多 384 帧</text>
+<path d="M675.0 172 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="946.5" y="142" width="225.5" height="60" rx="8" fill="#fff1d6" stroke="none"/>
+<text x="1059.25" y="168" text-anchor="middle" font-size="17" font-weight="600" fill="#935510">部分视频重编码</text>
+<text x="1059.25" y="191" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">384 / 768 帧</text>
+<path d="M926.5 172 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="29" y="220" width="4" height="132" rx="2" fill="#087565" stroke="none"/>
+<rect x="16" y="210" width="1174" height="1" rx="0" fill="#cedae5" stroke="none"/>
+<text x="43" y="254" text-anchor="start" font-size="17" font-weight="700" fill="#087565">Qwen2.5-VL</text>
+<rect x="192.0" y="218" width="175.2" height="60" rx="8" fill="#e1f4ee" stroke="none"/>
+<text x="279.6" y="244" text-anchor="middle" font-size="17" font-weight="600" fill="#096956">视觉预训练</text>
+<text x="279.6" y="267" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">仅训练 ViT</text>
+<rect x="393.2" y="218" width="175.2" height="60" rx="8" fill="#e1f4ee" stroke="none"/>
+<text x="480.79999999999995" y="244" text-anchor="middle" font-size="17" font-weight="600" fill="#096956">多模态联合训练</text>
+<text x="480.79999999999995" y="267" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">全参数 · 8K</text>
+<path d="M373.2 248 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="594.4" y="218" width="175.2" height="60" rx="8" fill="#fff1d6" stroke="none"/>
+<text x="682.0" y="244" text-anchor="middle" font-size="17" font-weight="600" fill="#935510">长上下文续训</text>
+<text x="682.0" y="267" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">全参数 · 32K</text>
+<path d="M574.4 248 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="795.5999999999999" y="218" width="175.2" height="60" rx="8" fill="#f1eafb" stroke="none"/>
+<text x="883.1999999999999" y="244" text-anchor="middle" font-size="17" font-weight="600" fill="#674098">指令微调</text>
+<text x="883.1999999999999" y="267" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">冻结 ViT</text>
+<path d="M775.5999999999999 248 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="996.8" y="218" width="175.2" height="60" rx="8" fill="#ffeae5" stroke="none"/>
+<text x="1084.3999999999999" y="244" text-anchor="middle" font-size="17" font-weight="600" fill="#ac392b">偏好优化</text>
+<text x="1084.3999999999999" y="267" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">DPO · 冻结 ViT</text>
+<path d="M976.8 248 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<text x="43" y="330" text-anchor="start" font-size="17" font-weight="700" fill="#087565">Qwen3-VL</text>
+<rect x="192.0" y="294" width="175.2" height="60" rx="8" fill="#e9f1ff" stroke="none"/>
+<text x="279.6" y="320" text-anchor="middle" font-size="17" font-weight="600" fill="#2459ac">连接器对齐</text>
+<text x="279.6" y="343" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">冻结 ViT 与 LLM</text>
+<rect x="393.2" y="294" width="175.2" height="60" rx="8" fill="#e1f4ee" stroke="none"/>
+<text x="480.79999999999995" y="320" text-anchor="middle" font-size="17" font-weight="600" fill="#096956">联合预训练</text>
+<text x="480.79999999999995" y="343" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">图文与视频 · 8K</text>
+<path d="M373.2 324 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="594.4" y="294" width="175.2" height="60" rx="8" fill="#fff1d6" stroke="none"/>
+<text x="682.0" y="320" text-anchor="middle" font-size="17" font-weight="600" fill="#935510">长上下文续训</text>
+<text x="682.0" y="343" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">32K → 256K</text>
+<path d="M574.4 324 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="795.5999999999999" y="294" width="175.2" height="60" rx="8" fill="#f1eafb" stroke="none"/>
+<text x="883.1999999999999" y="320" text-anchor="middle" font-size="17" font-weight="600" fill="#674098">微调与蒸馏</text>
+<text x="883.1999999999999" y="343" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">两阶段 SFT</text>
+<path d="M775.5999999999999 324 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="996.8" y="294" width="175.2" height="60" rx="8" fill="#ffeae5" stroke="none"/>
+<text x="1084.3999999999999" y="320" text-anchor="middle" font-size="17" font-weight="600" fill="#ac392b">强化学习</text>
+<text x="1084.3999999999999" y="343" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">按任务设计奖励</text>
+<path d="M976.8 324 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="16" y="362" width="1174" height="152" rx="0" fill="#f2f6fa" stroke="none"/>
+<rect x="29" y="372" width="4" height="132" rx="2" fill="#7142a0" stroke="none"/>
+<rect x="16" y="362" width="1174" height="1" rx="0" fill="#cedae5" stroke="none"/>
+<text x="43" y="406" text-anchor="start" font-size="17" font-weight="700" fill="#7142a0">InternVL 2.5</text>
+<rect x="192.0" y="370" width="309.3333333333333" height="60" rx="8" fill="#e9f1ff" stroke="none"/>
+<text x="346.66666666666663" y="396" text-anchor="middle" font-size="17" font-weight="600" fill="#2459ac">MLP 预热</text>
+<text x="346.66666666666663" y="419" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">仅训练连接器</text>
+<rect x="527.3333333333333" y="370" width="309.3333333333333" height="60" rx="8" fill="#fff1d6" stroke="none"/>
+<text x="681.9999999999999" y="396" text-anchor="middle" font-size="17" font-weight="600" fill="#935510">视觉增量训练</text>
+<text x="681.9999999999999" y="419" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">可选 · ViT + MLP</text>
+<path d="M507.33333333333326 400 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="862.6666666666666" y="370" width="309.3333333333333" height="60" rx="8" fill="#f1eafb" stroke="none"/>
+<text x="1017.3333333333333" y="396" text-anchor="middle" font-size="17" font-weight="600" fill="#674098">多任务指令微调</text>
+<text x="1017.3333333333333" y="419" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">全参数</text>
+<path d="M842.6666666666666 400 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<text x="43" y="482" text-anchor="start" font-size="17" font-weight="700" fill="#7142a0">InternVL 3.5</text>
+<rect x="192.0" y="446" width="309.3333333333333" height="60" rx="8" fill="#e1f4ee" stroke="none"/>
+<text x="346.66666666666663" y="472" text-anchor="middle" font-size="17" font-weight="600" fill="#096956">联合预训练</text>
+<text x="346.66666666666663" y="495" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">全参数</text>
+<rect x="527.3333333333333" y="446" width="309.3333333333333" height="60" rx="8" fill="#f1eafb" stroke="none"/>
+<text x="681.9999999999999" y="472" text-anchor="middle" font-size="17" font-weight="600" fill="#674098">指令微调</text>
+<text x="681.9999999999999" y="495" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">SFT</text>
+<path d="M507.33333333333326 476 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="862.6666666666666" y="446" width="309.3333333333333" height="60" rx="8" fill="#ffeae5" stroke="none"/>
+<text x="1017.3333333333333" y="472" text-anchor="middle" font-size="17" font-weight="600" fill="#ac392b">级联强化学习</text>
+<text x="1017.3333333333333" y="495" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">MPO → GSPO</text>
+<path d="M842.6666666666666 476 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="29" y="524" width="4" height="132" rx="2" fill="#b34439" stroke="none"/>
+<rect x="16" y="514" width="1174" height="1" rx="0" fill="#cedae5" stroke="none"/>
+<text x="43" y="558" text-anchor="start" font-size="17" font-weight="700" fill="#b34439">MiniCPM-V 2.6</text>
+<rect x="192" y="527" width="980" height="50" rx="7" fill="#e8edf2" stroke="none"/>
+<text x="682" y="558" text-anchor="middle" font-size="16" font-weight="400" fill="#50647b">本系列笔记未列出该版本的分阶段训练流程</text>
+<text x="43" y="634" text-anchor="start" font-size="17" font-weight="700" fill="#b34439">MiniCPM-V 4.5</text>
+<rect x="192.0" y="598" width="175.2" height="60" rx="8" fill="#e9f1ff" stroke="none"/>
+<text x="279.6" y="624" text-anchor="middle" font-size="17" font-weight="600" fill="#2459ac">图文对齐</text>
+<text x="279.6" y="647" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">2D-Resampler</text>
+<rect x="393.2" y="598" width="175.2" height="60" rx="8" fill="#e1f4ee" stroke="none"/>
+<text x="480.79999999999995" y="624" text-anchor="middle" font-size="17" font-weight="600" fill="#096956">视觉训练</text>
+<text x="480.79999999999995" y="647" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">OCR · 冻结 LLM</text>
+<path d="M373.2 628 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="594.4" y="598" width="175.2" height="60" rx="8" fill="#e1f4ee" stroke="none"/>
+<text x="682.0" y="624" text-anchor="middle" font-size="17" font-weight="600" fill="#096956">多模态联合训练</text>
+<text x="682.0" y="647" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">全参数 · 含视频</text>
+<path d="M574.4 628 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="795.5999999999999" y="598" width="175.2" height="60" rx="8" fill="#f1eafb" stroke="none"/>
+<text x="883.1999999999999" y="624" text-anchor="middle" font-size="17" font-weight="600" fill="#674098">两阶段微调</text>
+<text x="883.1999999999999" y="647" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">SFT</text>
+<path d="M775.5999999999999 628 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="996.8" y="598" width="175.2" height="60" rx="8" fill="#ffeae5" stroke="none"/>
+<text x="1084.3999999999999" y="624" text-anchor="middle" font-size="17" font-weight="600" fill="#ac392b">强化与偏好学习</text>
+<text x="1084.3999999999999" y="647" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">GRPO + RLAIF-V</text>
+<path d="M976.8 628 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="16" y="666" width="1174" height="152" rx="0" fill="#f2f6fa" stroke="none"/>
+<rect x="29" y="676" width="4" height="132" rx="2" fill="#975110" stroke="none"/>
+<rect x="16" y="666" width="1174" height="1" rx="0" fill="#cedae5" stroke="none"/>
+<text x="43" y="710" text-anchor="start" font-size="17" font-weight="700" fill="#975110">Molmo</text>
+<rect x="192.0" y="674" width="477.0" height="60" rx="8" fill="#e1f4ee" stroke="none"/>
+<text x="430.5" y="700" text-anchor="middle" font-size="17" font-weight="600" fill="#096956">图像描述预训练</text>
+<text x="430.5" y="723" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">PixMo-Cap · 联合更新</text>
+<rect x="695.0" y="674" width="477.0" height="60" rx="8" fill="#f1eafb" stroke="none"/>
+<text x="933.5" y="700" text-anchor="middle" font-size="17" font-weight="600" fill="#674098">多任务微调</text>
+<text x="933.5" y="723" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">问答、点定位与计数</text>
+<path d="M675.0 704 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<text x="43" y="786" text-anchor="start" font-size="17" font-weight="700" fill="#975110">Molmo 3</text>
+<rect x="192.0" y="750" width="477.0" height="60" rx="8" fill="#e1f4ee" stroke="none"/>
+<text x="430.5" y="776" text-anchor="middle" font-size="17" font-weight="600" fill="#096956">图像与几何预训练</text>
+<text x="430.5" y="799" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">图像描述、点定位与几何监督</text>
+<rect x="695.0" y="750" width="477.0" height="60" rx="8" fill="#f1eafb" stroke="none"/>
+<text x="933.5" y="776" text-anchor="middle" font-size="17" font-weight="600" fill="#674098">二维与三维任务联合微调</text>
+<text x="933.5" y="799" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">单图、多图与视频</text>
+<path d="M675.0 780 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="29" y="828" width="4" height="132" rx="2" fill="#086988" stroke="none"/>
+<rect x="16" y="818" width="1174" height="1" rx="0" fill="#cedae5" stroke="none"/>
+<text x="43" y="862" text-anchor="start" font-size="17" font-weight="700" fill="#086988">PaliGemma 2</text>
+<rect x="192.0" y="826" width="309.3333333333333" height="60" rx="8" fill="#e1f4ee" stroke="none"/>
+<text x="346.66666666666663" y="852" text-anchor="middle" font-size="17" font-weight="600" fill="#096956">联合预训练</text>
+<text x="346.66666666666663" y="875" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">全参数 · 224 px</text>
+<rect x="527.3333333333333" y="826" width="309.3333333333333" height="60" rx="8" fill="#fff1d6" stroke="none"/>
+<text x="681.9999999999999" y="852" text-anchor="middle" font-size="17" font-weight="600" fill="#935510">高分辨率续训</text>
+<text x="681.9999999999999" y="875" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">448 / 896 px</text>
+<path d="M507.33333333333326 856 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<rect x="862.6666666666666" y="826" width="309.3333333333333" height="60" rx="8" fill="#f1eafb" stroke="none"/>
+<text x="1017.3333333333333" y="852" text-anchor="middle" font-size="17" font-weight="600" fill="#674098">任务迁移</text>
+<text x="1017.3333333333333" y="875" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">按目标任务全参数微调</text>
+<path d="M842.6666666666666 856 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+<text x="43" y="938" text-anchor="start" font-size="17" font-weight="700" fill="#086988">Gemma 4 31B</text>
+<rect x="192.0" y="902" width="477.0" height="60" rx="8" fill="#e1f4ee" stroke="none"/>
+<text x="430.5" y="928" text-anchor="middle" font-size="17" font-weight="600" fill="#096956">多模态预训练</text>
+<text x="430.5" y="951" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">冻结视觉编码器</text>
+<rect x="695.0" y="902" width="477.0" height="60" rx="8" fill="#f1eafb" stroke="none"/>
+<text x="933.5" y="928" text-anchor="middle" font-size="17" font-weight="600" fill="#674098">指令微调</text>
+<text x="933.5" y="951" text-anchor="middle" font-size="15" font-weight="400" fill="#35485d">补充依据说明、不确定性表达与拒答样本</text>
+<path d="M675.0 932 h13 m-5 -5 l5 5 -5 5" fill="none" stroke="#60768c" stroke-width="1.8"/>
+</svg>

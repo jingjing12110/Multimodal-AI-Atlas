@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="368" viewBox="0 0 900 368" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif">
+<title>机器人动作如何生成？</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#536a80"/></marker></defs>
+<rect width="900" height="368" fill="white"/>
+<text x="450" y="27" fill="#172f46" font-size="18" font-weight="600" text-anchor="middle">机器人动作如何生成？</text>
+<text x="22" y="61" fill="#265c99" font-size="16" font-weight="600" text-anchor="start">MolmoAct   /   依次生成深度、轨迹和动作</text>
+<rect x="22" y="74" width="190" height="58" rx="8" fill="#EFF3F8" stroke="#a6b8c7"/>
+<text x="117.0" y="97" fill="#172f46" font-size="15" font-weight="600" text-anchor="middle">图像与指令</text>
+<text x="117.0" y="118" fill="#405368" font-size="13" font-weight="400" text-anchor="middle">视觉语言模型</text>
+<rect x="244" y="74" width="190" height="58" rx="8" fill="#e9f2ff" stroke="#719bd8"/>
+<text x="339.0" y="97" fill="#172f46" font-size="15" font-weight="600" text-anchor="middle">场景深度</text>
+<text x="339.0" y="118" fill="#405368" font-size="13" font-weight="400" text-anchor="middle">10 × 10 个深度 token</text>
+<path d="M212 103H241" fill="none" stroke="#536a80" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="466" y="74" width="190" height="58" rx="8" fill="#e9f2ff" stroke="#719bd8"/>
+<text x="561.0" y="97" fill="#172f46" font-size="15" font-weight="600" text-anchor="middle">夹爪轨迹</text>
+<text x="561.0" y="118" fill="#405368" font-size="13" font-weight="400" text-anchor="middle">最多 5 个二维点</text>
+<path d="M434 103H463" fill="none" stroke="#536a80" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="688" y="74" width="190" height="58" rx="8" fill="#e3f6f1" stroke="#54a99b"/>
+<text x="783.0" y="97" fill="#172f46" font-size="15" font-weight="600" text-anchor="middle">离散动作</text>
+<text x="783.0" y="118" fill="#405368" font-size="13" font-weight="400" text-anchor="middle">每维 256 档</text>
+<path d="M656 103H685" fill="none" stroke="#536a80" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M561 165V135" fill="none" stroke="#536a80" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="561" y="182" fill="#955916" font-size="14" font-weight="400" text-anchor="middle">可由用户绘制路径</text>
+<path d="M22 195H878" stroke="#ced8e1"/>
+<text x="22" y="221" fill="#265c99" font-size="16" font-weight="600" text-anchor="start">MolmoAct2   /   离散预训练与连续控制</text>
+<rect x="22" y="260" width="182" height="58" rx="8" fill="#EFF3F8" stroke="#a6b8c7"/>
+<text x="113.0" y="283" fill="#172f46" font-size="15" font-weight="600" text-anchor="middle">图像、指令与状态</text>
+<text x="113.0" y="304" fill="#405368" font-size="13" font-weight="400" text-anchor="middle">机器人当前观测</text>
+<rect x="240" y="260" width="177" height="58" rx="8" fill="#e9f2ff" stroke="#719bd8"/>
+<text x="328.5" y="283" fill="#172f46" font-size="15" font-weight="600" text-anchor="middle">Molmo2-ER</text>
+<text x="328.5" y="304" fill="#405368" font-size="13" font-weight="400" text-anchor="middle">视觉语言主干</text>
+<path d="M204 289H237" fill="none" stroke="#536a80" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M417 289H445V259H471" fill="none" stroke="#536a80" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="474" y="230" width="177" height="58" rx="8" fill="#fff3e0" stroke="#daa053"/>
+<text x="562.5" y="253" fill="#172f46" font-size="15" font-weight="600" text-anchor="middle">预训练</text>
+<text x="562.5" y="274" fill="#405368" font-size="13" font-weight="400" text-anchor="middle">自回归预测</text>
+<path d="M651 259H684" fill="none" stroke="#536a80" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="687" y="230" width="191" height="58" rx="8" fill="#fff3e0" stroke="#daa053"/>
+<text x="782.5" y="253" fill="#172f46" font-size="15" font-weight="600" text-anchor="middle">FAST 动作 token</text>
+<text x="782.5" y="274" fill="#405368" font-size="13" font-weight="400" text-anchor="middle">压缩一秒动作序列</text>
+<path d="M417 289H445V330H471" fill="none" stroke="#536a80" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="474" y="301" width="177" height="58" rx="8" fill="#e3f6f1" stroke="#54a99b"/>
+<text x="562.5" y="324" fill="#172f46" font-size="15" font-weight="600" text-anchor="middle">执行</text>
+<text x="562.5" y="345" fill="#405368" font-size="13" font-weight="400" text-anchor="middle">流匹配动作专家</text>
+<path d="M651 330H684" fill="none" stroke="#536a80" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="687" y="301" width="191" height="58" rx="8" fill="#e3f6f1" stroke="#54a99b"/>
+<text x="782.5" y="324" fill="#172f46" font-size="15" font-weight="600" text-anchor="middle">连续动作序列</text>
+<text x="782.5" y="345" fill="#405368" font-size="13" font-weight="400" text-anchor="middle">联合生成多个时刻</text>
+</svg>
