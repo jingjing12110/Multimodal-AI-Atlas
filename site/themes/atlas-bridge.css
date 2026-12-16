@@ -57,3 +57,31 @@ html[data-design=latte] .versions li div {border-color:var(--selection)}
 html[data-design=latte] .versions li div:before {background:var(--blue);box-shadow:0 0 0 3px var(--selection)}
 html[data-design=latte] .versions li:nth-child(3n+2) div:before {box-shadow:0 0 0 3px var(--panel)}
 html[data-design=latte] .versions li:nth-child(3n) div:before {box-shadow:0 0 0 3px var(--table)}
+
+/* The landing page is a dashboard, not a fixed-width reading column. */
+html[data-atlas=community] body[data-slug=index] .markdown-preview-view.portal {
+  max-width: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+html[data-atlas=community] body[data-slug=index] .portal :is(.portal-topics,.portal-tabs) button {
+  height: auto;
+  white-space: normal;
+  box-shadow: none;
+  min-width: 0;
+  align-self: stretch;
+}
+html[data-atlas=community] body[data-slug=index] .portal .portal-tabs button {
+  border-radius: 0;
+  background: transparent;
+}
+html[data-atlas=community] body[data-slug=index] .portal .portal-topics {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+html[data-atlas=community] body[data-slug=index] .portal .portal-topics button {
+  justify-content: flex-start;
+}
+html[data-atlas=community] body[data-slug=index] .portal button:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
