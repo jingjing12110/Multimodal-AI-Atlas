@@ -138,7 +138,7 @@ $$
 \cdot
 \underbrace{\frac{s+3}{4s}}_{\text{相对预算比例}} .
 $$
-当 $s=1$ 时，所有帧采用相同的池化尺度。当 $s=3$ 时，平均每帧约需前者一半的 token。实际池化时，网格的高和宽分别取整。例如，27×27 网格经步长为 2 的 2×2 无填充平均池化后得到 13×13 个 token。[^slowfast]
+当 $s=1$ 时，所有帧采用相同的池化尺度。当 $s=3$ 时，平均每帧约需前者一半的 token。实际池化时，网格的高和宽分别取整。例如，27×27 网格经步长为 2 的 2×2 无填充平均池化后得到 13×13 个 token。
 
 <p align="center">
   <img src="assets/LLaVA/llava_video_slowfast.svg" alt="LLaVA-Video 的 SlowFast 分组与视觉 token 预算" width="880">
@@ -317,8 +317,6 @@ LLaVA-OneVision-1.5 在 SFT 后引入 ==GRPO==，通过基于规则的结果奖�
 
 ---
 ## 参考文献
-
-[^slowfast]: LLaVA-Video 论文 §4.1 的配置写作 $M=679$，附录表 8 使用 $M=729$。本文按表 8 的 27×27 网格说明池化，正文公式仅估算平均预算。
 
 - Liu et al. Visual Instruction Tuning. NeurIPS 2023. [arXiv:2304.08485](https://arxiv.org/abs/2304.08485)
 - Liu et al. Improved Baselines with Visual Instruction Tuning（LLaVA-1.5）. CVPR 2024. [arXiv:2310.03744](https://arxiv.org/abs/2310.03744)

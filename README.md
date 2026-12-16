@@ -4,7 +4,7 @@
 
 🌐 **[Read Online · 在线阅读 ↗](https://jingjing12110.github.io/Multimodal-AI-Atlas/)**
 
-[🧠 MLLM Family](#mllm-family)　｜　🎯 Post-Training　｜　🤖 Multimodal Agents
+[🧠 MLLM Family](#mllm-family)｜🎯 Post-Training｜🤖 Multimodal Agents
 
 </div>
 
